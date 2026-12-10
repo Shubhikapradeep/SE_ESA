@@ -2,7 +2,7 @@
    Node: {id,x,y (centre),w,h,t:'line1\nline2',k:'rect|dia|ell|circ|actor|store|ext|note|bar',acc,dim,lab,ls}
    Edge: {a,b,l,d (dashed),both,na (no arrow),pts:[[x,y]..] (explicit polyline),s,e (sides l/r/t/b → orthogonal),lx,ly} */
 (function(){
-const C={ink:'#1d1d1f',mut:'#5f6368',line:'#6b6f76',acc:'#2f5fd0',accS:'#e8eefc',good:'#1f7a4d',goodS:'#e6f4ec',bad:'#b3261e',badS:'#fbe9e7',warnS:'#fdf1e0',fill:'#ffffff',grey:'#f3f1ec'};
+const C={ink:'#15161c',mut:'#5b6070',line:'#7c8194',acc:'#4f46e5',accS:'#eef0ff',good:'#0f8a5f',goodS:'#e3f6ee',bad:'#d23f3f',badS:'#fdeceb',warnS:'#fff4e0',fill:'#ffffff',grey:'#f3f4f8'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function tlines(x,y,t,o={}){
   const ls=String(t).split('\n'), fs=o.fs||13, lh=fs*1.28, y0=y-(ls.length-1)*lh/2+fs*0.35;

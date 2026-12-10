@@ -103,7 +103,7 @@ def shell(key, title, body, toc):
 <link rel="stylesheet" href="style.css"></head>
 <body data-page="{key}"><div id="progress"></div>
 <header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs">{NAV(key)}</div>
-<div class="tools"><button class="openSearch" type="button" title="Search the whole site">⌕ <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode">☾</button></div></div></header>
+<div class="tools"><button class="openSearch" type="button" title="Search the whole site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
 <div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl">{toc}</div></nav><main>
 {body}
 {prevnext(key)}
@@ -147,7 +147,7 @@ def build_pyq():
             m = re.match(r"(\d+)", q); u = str(min(int(m.group(1)), 4)) if m else "all"
             mk = re.search(r"\(([\d.]+) ?Marks?\)\s*$", q, re.I)
             qtxt = q[:mk.start()].strip() if mk else q
-            body.append(f'<div class="q" data-u="{u}">{html.escape(qtxt)}' + (f' <span class="m">{mk.group(1).rstrip("0").rstrip(".")} m</span>' if mk else "") + '</div>')
+            body.append(f'<div class="q" data-u="{u}"><span class="qt">{html.escape(qtxt)}</span>' + (f'<span class="m">{mk.group(1).rstrip("0").rstrip(".")} m</span>' if mk else "") + '</div>')
     body.append("""<script>
 (function(){const f=document.getElementById('qf'),c=document.getElementById('qc');let u='all';
 function run(){const t=f.value.toLowerCase().trim();let n=0;document.querySelectorAll('.q').forEach(q=>{
@@ -235,6 +235,8 @@ def main():
         body = bodies[key]
         m = re.match(r"\s*<!--title:\s*(.*?)-->", body)
         title = m.group(1) if m else label
+        kick = {"index": "UE24CS341A · Software Engineering"}.get(key, label)
+        body = re.sub(r'(<h1[^>]*>.*?</h1>\s*(?:<p class="lead">.*?</p>)?)', lambda mm: f'<header class="hero"><span class="kicker">{html.escape(kick)}</span>{mm.group(1)}</header>', body, count=1, flags=re.S)
         (ROOT / f"{key}.html").write_text(shell(key, title, body, make_toc(body)))
     print(f"built {len(PAGES)} pages · {len(diagrams)} diagram figures ({len(set(d[2] for d in diagrams))} unique) · {len(first)} abbreviations")
     if unknown:
