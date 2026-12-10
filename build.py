@@ -87,17 +87,32 @@ ABBR = {
  "NULL": None, "IOrder": None, "IPayment": None,
 }
 
-NAV = lambda cur: "".join(f'<a class="t{" on" if k == cur else ""}" href="{k}.html">{html.escape(v)}</a>' for k, v in PAGES)
+NAV = lambda cur: "".join(f'<a class="t{" on" if k == cur else ""}" data-p="{k}" href="{k}.html">{html.escape(v)}</a>' for k, v in PAGES)
+
+def prevnext(key):
+    i = [k for k, _ in PAGES].index(key); out = []
+    if i > 0: k, v = PAGES[i - 1]; out.append(f'<a class="prev" href="{k}.html"><small>← Previous <kbd>[</kbd></small>{html.escape(v)}</a>')
+    if i < len(PAGES) - 1: k, v = PAGES[i + 1]; out.append(f'<a class="next" href="{k}.html"><small>Next <kbd>]</kbd> →</small>{html.escape(v)}</a>')
+    return '<nav class="pn">' + "".join(out) + "</nav>"
 
 def shell(key, title, body, toc):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a>{NAV(key)}</div></header>
-<div class="wrap"><nav class="toc"><b>On this page</b>{toc}</nav><main>
+<title>{html.escape(title)} · SE ESA guide</title>
+<script>try{{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('se-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{}}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="{key}"><div id="progress"></div>
+<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs">{NAV(key)}</div>
+<div class="tools"><button class="openSearch" type="button" title="Search the whole site">⌕ <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode">☾</button></div></div></header>
+<div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl">{toc}</div></nav><main>
 {body}
-<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
-</main></div><script src="diagrams.js"></script></body></html>
+{prevnext(key)}
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides. Shortcuts: <kbd>/</kbd> search · <kbd>[</kbd> <kbd>]</kbd> previous/next page · <kbd>Esc</kbd> close.</p>
+</main></div>
+<button id="toTop" type="button" title="Back to top">↑</button>
+<div id="search" class="ov" hidden><div class="sbox" role="dialog" aria-label="Search"><input id="sq" type="search" placeholder="Search all pages…" autocomplete="off"><div id="sres"></div></div></div>
+<div id="zoom" class="ov" hidden><button class="zclose" type="button" aria-label="Close">✕</button><div class="zin"></div></div>
+<script src="diagrams.js"></script><script src="search-index.js"></script><script src="app.js"></script></body></html>
 """
 
 def make_toc(body):
@@ -197,6 +212,25 @@ def main():
               "document.querySelectorAll('#at tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(t)?'':'none'})}</script>")
     bodies["glossary"] = "\n".join(gl)
 
+    index, secs = [], {}
+    for key, label in PAGES:
+        body = bodies[key]
+        secs[key] = re.findall(r'<h2 id="([^"]+)"', body)
+        parts = re.split(r'(<h[23] id="[^"]+"[^>]*>.*?</h[23]>)', body, flags=re.S)
+        cur = None
+        for part in parts:
+            m = re.match(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h[23]>', part, re.S)
+            if m:
+                cur = {"p": key, "l": label, "id": m.group(2), "lvl": int(m.group(1)),
+                       "h": " ".join(html.unescape(re.sub(r"<[^>]+>", "", m.group(3))).split()), "t": ""}
+                index.append(cur)
+            elif cur is not None:
+                t = re.sub(r"<script.*?</script>", " ", part, flags=re.S)
+                t = re.sub(r'<figure class="dg"[^>]*data-dg="([^"]+)"', lambda mm: " " + dg.get(mm.group(1), {}).get("text", "") + " <x", t)
+                cur["t"] += " " + " ".join(html.unescape(re.sub(r"<[^>]+>", " ", t)).split())
+    for r in index: r["t"] = r["t"].strip()
+    (ROOT / "search-index.js").write_text("window.SE_INDEX=" + json.dumps(index, ensure_ascii=False, separators=(",", ":")) +
+                                          ";window.SE_SECTIONS=" + json.dumps({k: v for k, v in secs.items() if k not in ("pyq", "glossary")}) + ";")
     for key, label in PAGES:
         body = bodies[key]
         m = re.match(r"\s*<!--title:\s*(.*?)-->", body)

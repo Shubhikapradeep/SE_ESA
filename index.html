@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Overview · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><a class="t on" href="index.html">Overview</a><a class="t" href="numericals.html">Numericals</a><a class="t" href="diagrams.html">Diagrams</a><a class="t" href="unit1.html">Unit 1</a><a class="t" href="unit2.html">Unit 2</a><a class="t" href="unit3.html">Unit 3</a><a class="t" href="unit4.html">Unit 4</a><a class="t" href="answers.html">Answer templates</a><a class="t" href="pyq.html">PYQ bank</a><a class="t" href="glossary.html">Diagrams + abbreviations</a></div></header>
-<div class="wrap"><nav class="toc"><b>On this page</b><a href="#format">What the exam looks like</a><a href="#frequency">What gets tested, and how often</a><a href="#plan">How to use this site in the last few days</a></nav><main>
+<title>Overview · SE ESA guide</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('se-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="index"><div id="progress"></div>
+<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs"><a class="t on" data-p="index" href="index.html">Overview</a><a class="t" data-p="numericals" href="numericals.html">Numericals</a><a class="t" data-p="diagrams" href="diagrams.html">Diagrams</a><a class="t" data-p="unit1" href="unit1.html">Unit 1</a><a class="t" data-p="unit2" href="unit2.html">Unit 2</a><a class="t" data-p="unit3" href="unit3.html">Unit 3</a><a class="t" data-p="unit4" href="unit4.html">Unit 4</a><a class="t" data-p="answers" href="answers.html">Answer templates</a><a class="t" data-p="pyq" href="pyq.html">PYQ bank</a><a class="t" data-p="glossary" href="glossary.html">Diagrams + abbreviations</a></div>
+<div class="tools"><button class="openSearch" type="button" title="Search the whole site">⌕ <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode">☾</button></div></div></header>
+<div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl"><a href="#format">What the exam looks like</a><a href="#frequency">What gets tested, and how often</a><a href="#plan">How to use this site in the last few days</a></div></nav><main>
 <!--title: Overview-->
 <h1>Software Engineering ESA: concentrated study guide</h1>
 <p class="lead">For UE24CS341A. Built from 14 past papers (216 question parts, Dec 2023 to May 2026), the Unit 1 to 4 slides, study notes and the 2026 lesson plan. Everything that has been or can realistically be tested: numericals, diagrams, definitions, comparisons and scenario-answer templates.</p>
@@ -54,5 +58,10 @@
 </ol>
 <div class="box warn"><span class="h">Low priority</span>ITIL, CMM, ETVX and the "twelve ITSM processes" only appear in UE20/UE21 papers and aren't in the 2026 lesson plan. They're summarised briefly in <a href="unit4.html#old">Unit 4 extras</a>. Read that last.</div>
 
-<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
-</main></div><script src="diagrams.js"></script></body></html>
+<nav class="pn"><a class="next" href="numericals.html"><small>Next <kbd>]</kbd> →</small>Numericals</a></nav>
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides. Shortcuts: <kbd>/</kbd> search · <kbd>[</kbd> <kbd>]</kbd> previous/next page · <kbd>Esc</kbd> close.</p>
+</main></div>
+<button id="toTop" type="button" title="Back to top">↑</button>
+<div id="search" class="ov" hidden><div class="sbox" role="dialog" aria-label="Search"><input id="sq" type="search" placeholder="Search all pages…" autocomplete="off"><div id="sres"></div></div></div>
+<div id="zoom" class="ov" hidden><button class="zclose" type="button" aria-label="Close">✕</button><div class="zin"></div></div>
+<script src="diagrams.js"></script><script src="search-index.js"></script><script src="app.js"></script></body></html>

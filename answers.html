@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Answer templates · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><a class="t" href="index.html">Overview</a><a class="t" href="numericals.html">Numericals</a><a class="t" href="diagrams.html">Diagrams</a><a class="t" href="unit1.html">Unit 1</a><a class="t" href="unit2.html">Unit 2</a><a class="t" href="unit3.html">Unit 3</a><a class="t" href="unit4.html">Unit 4</a><a class="t on" href="answers.html">Answer templates</a><a class="t" href="pyq.html">PYQ bank</a><a class="t" href="glossary.html">Diagrams + abbreviations</a></div></header>
-<div class="wrap"><nav class="toc"><b>On this page</b><a href="#templates">Templates by question type</a><a href="#code">Secure-code PYQs: issues and rewrites</a><a href="#model">Short model answers for frequent questions</a><a href="#cheat">Last-day cheat sheet</a></nav><main>
+<title>Answer templates · SE ESA guide</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('se-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="answers"><div id="progress"></div>
+<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs"><a class="t" data-p="index" href="index.html">Overview</a><a class="t" data-p="numericals" href="numericals.html">Numericals</a><a class="t" data-p="diagrams" href="diagrams.html">Diagrams</a><a class="t" data-p="unit1" href="unit1.html">Unit 1</a><a class="t" data-p="unit2" href="unit2.html">Unit 2</a><a class="t" data-p="unit3" href="unit3.html">Unit 3</a><a class="t" data-p="unit4" href="unit4.html">Unit 4</a><a class="t on" data-p="answers" href="answers.html">Answer templates</a><a class="t" data-p="pyq" href="pyq.html">PYQ bank</a><a class="t" data-p="glossary" href="glossary.html">Diagrams + abbreviations</a></div>
+<div class="tools"><button class="openSearch" type="button" title="Search the whole site">⌕ <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode">☾</button></div></div></header>
+<div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl"><a href="#templates">Templates by question type</a><a href="#code">Secure-code PYQs: issues and rewrites</a><a href="#model">Short model answers for frequent questions</a><a href="#cheat">Last-day cheat sheet</a></div></nav><main>
 <!--title: Answer templates-->
 <h1>Scenario answer templates, secure-code rewrites, cheat sheet</h1>
 <p class="lead">The new papers are scored point by point: one mark per labelled, context-tied point. Use these templates to structure your answers.</p>
@@ -170,5 +174,10 @@ Goodhart: a target stops being a good measure</div>
 <div class="box"><span class="h">Cases to cite (one line each)</span>
 <b>CrowdStrike 2024:</b> untested config pushed to everyone, no canary, 8.5M PCs. <b>Therac-25:</b> software replaced interlocks, race condition, deaths. <b>Ariane 5:</b> reused code, 64→16-bit overflow, identical backup. <b>Heartbleed:</b> trusted length, no bounds check. <b>Knight Capital:</b> 7 of 8 servers deployed, dead code, $460M in 45 min. <b>VW:</b> defeat device, ≈$30B. <b>Mars Climate Orbiter:</b> unit mismatch, $327M. <b>Hawaii missile alert:</b> UI with no test/live separation. <b>Disney+:</b> tested streaming, load hit login. <b>Netflix Chaos Monkey:</b> resilience by design.</div>
 
-<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
-</main></div><script src="diagrams.js"></script></body></html>
+<nav class="pn"><a class="prev" href="unit4.html"><small>← Previous <kbd>[</kbd></small>Unit 4</a><a class="next" href="pyq.html"><small>Next <kbd>]</kbd> →</small>PYQ bank</a></nav>
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides. Shortcuts: <kbd>/</kbd> search · <kbd>[</kbd> <kbd>]</kbd> previous/next page · <kbd>Esc</kbd> close.</p>
+</main></div>
+<button id="toTop" type="button" title="Back to top">↑</button>
+<div id="search" class="ov" hidden><div class="sbox" role="dialog" aria-label="Search"><input id="sq" type="search" placeholder="Search all pages…" autocomplete="off"><div id="sres"></div></div></div>
+<div id="zoom" class="ov" hidden><button class="zclose" type="button" aria-label="Close">✕</button><div class="zin"></div></div>
+<script src="diagrams.js"></script><script src="search-index.js"></script><script src="app.js"></script></body></html>
