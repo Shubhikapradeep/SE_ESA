@@ -145,11 +145,82 @@ def shell(key, title, body, toc):
 <script src="diagrams.js"></script><script src="search-index.js"></script><script src="app.js"></script></body></html>
 """
 
+
+# ---------- presentation polish (no wording changes) ----------
+LABEL = re.compile(r"<b>[^<]{2,70}?:</b>")
+
+def dotify(frag, min_items=3):
+    """'<b>Label:</b> a · b · c' -> label + bullet list. Returns None if not a dot-list."""
+    if frag.count(" · ") < min_items - 1 or "<ul" in frag or "<table" in frag: return None
+    lead = ""
+    m = re.match(r"\s*((?:<b>[^<]*</b>\s*(?:\([^)]*\))?\s*:?)|(?:[^<·]{1,80}?:))\s*(?=\S)", frag)
+    if m and frag.find(" · ") > m.end(): lead, frag = m.group(1).strip(), frag[m.end():]
+    items = [i.strip() for i in frag.split(" · ")]
+    if any(len(i) == 0 for i in items): return None
+    tail = ""
+    mt = re.search(r"\.\s+(?=(?:<b>)?[A-Z\"])", items[-1])
+    if mt and len(re.sub(r"<[^>]+>", "", items[-1][:mt.start()])) < 90:
+        tail = items[-1][mt.end():].strip(); items[-1] = items[-1][:mt.start()]
+    items = [i.rstrip(".").strip() if i.endswith(".") and not i.endswith("..") else i for i in items]
+    short = " short" if max(len(re.sub(r"<[^>]+>", "", i)) for i in items) <= 48 else ""
+    body = f'<ul class="dots{short}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+    return (f'<p class="lead-in">{lead}</p>' if lead else "") + body + (f"<p>{tail}</p>" if tail else "")
+
+def split_labels(inner):
+    """Long paragraph with several bold 'Label:' parts -> one point per label."""
+    hits = [m.start() for m in LABEL.finditer(inner)]
+    plain = re.sub(r"<[^>]+>", "", inner)
+    if len(hits) < 2 or len(plain) < 200: return None
+    head = inner[:hits[0]].strip()
+    segs = [inner[a:b].strip() for a, b in zip(hits, hits[1:] + [len(inner)])]
+    out = (f"<p>{head}</p>" if head else "") + '<ul class="kv">'
+    for sg in segs:
+        d = dotify(sg)
+        out += f"<li>{d if d else sg}</li>"
+    return out + "</ul>"
+
+def polish(body):
+    parts = re.split(r"(<pre.*?</pre>|<figure.*?</figure>|<script.*?</script>)", body, flags=re.S)
+    for i in range(0, len(parts), 2):
+        seg = parts[i]
+        def fix_p(m):
+            attrs, inner = m.group(1), m.group(2)
+            if "lead" in attrs: return m.group(0)
+            r = split_labels(inner) or dotify(inner)
+            return r if r else m.group(0)
+        seg = re.sub(r"<p([^>]*)>(.*?)</p>", fix_p, seg, flags=re.S)
+        def fix_li(m):
+            r = dotify(m.group(2), 4)
+            return f"<li{m.group(1)}>{r}</li>" if r else m.group(0)
+        seg = re.sub(r"<li([^>]*)>((?:(?!<li|</li>|<ul|<ol).)*?)</li>", fix_li, seg, flags=re.S)
+        def fix_td(m):
+            r = dotify(m.group(2), 4)
+            return f"<td{m.group(1)}>{r}</td>" if r else m.group(0)
+        seg = re.sub(r"<td([^>]*)>((?:(?!</td>).)*?)</td>", fix_td, seg, flags=re.S)
+        def fix_box(m):
+            open_, h, inner = m.group(1), m.group(2) or "", m.group(3)
+            if "<div" in inner or inner.count("<br>") < 2: return m.group(0)
+            lines = [l.strip() for l in inner.split("<br>") if l.strip()]
+            return f'{open_}{h}<ul class="lines">' + "".join(f"<li>{dotify(l) or l}</li>" for l in lines) + "</ul></div>"
+        seg = re.sub(r'(<div class="box[^"]*">)\s*(<span class="h">.*?</span>)?((?:(?!<div|</div>).)*?)</div>', fix_box, seg, flags=re.S)
+        def fix_box1(m):
+            open_, h, inner = m.group(1), m.group(2) or "", m.group(3)
+            r = split_labels(inner) or dotify(inner)
+            return f"{open_}{h}{r}</div>" if r else m.group(0)
+        seg = re.sub(r'(<div class="box[^"]*">)\s*(<span class="h">.*?</span>)?((?:(?!<div|</div>|<ul|<p|<br>).)*?)</div>', fix_box1, seg, flags=re.S)
+        parts[i] = seg
+    return "".join(parts)
+
+def short_label(t):
+    if len(t) <= 46: return t
+    if ": " in t[:60]: t = t.split(": ")[0]
+    return t if len(t) <= 52 else t[:50].rsplit(" ", 1)[0] + "…"
+
 def make_toc(body):
     out = []
     for lvl, hid, txt in re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, re.S):
         t = html.unescape(re.sub(r"<[^>]+>", "", txt)).strip()
-        out.append(f'<a{" class=\"sub\"" if lvl == "3" else ""} href="#{hid}">{html.escape(t)}</a>')
+        out.append(f'<a{" class=\"sub\"" if lvl == "3" else ""} href="#{hid}" title="{html.escape(t)}">{html.escape(short_label(t))}</a>')
     return "".join(out)
 
 def text_of(body):
@@ -207,13 +278,21 @@ def build_solved():
         body.append(f'<h2 id="s{i}">{html.escape(code)} {html.escape(p["title"])}</h2>')
         for q in p["qs"]:
             m = re.match(r"(\d+)", q["n"]); u = str(min(int(m.group(1)), 4)) if m else "all"
-            qt = q["q"]
-            if qt.startswith(q["n"]): qt = qt[len(q["n"]):].strip()
-            qt = re.sub(r"\(\s*[\d.]+\s*Marks?\s*\)\s*$", "", qt, flags=re.I).strip()
             mk = re.sub(r"\s*marks?$", "", q["m"], flags=re.I)
+            qb = [dict(b) for b in q.get("qb") or [{"t": "p", "x": q["q"]}]]
+            if qb and qb[0]["t"] == "p" and qb[0]["x"].startswith(q["n"]): qb[0]["x"] = qb[0]["x"][len(q["n"]):].strip()
+            first = next((b["x"] for b in qb if b["t"] == "p"), "")
+            prev = first if len(first) <= 170 else first[:165].rsplit(" ", 1)[0] + "…"
+            qhtml = []
+            for b in qb:
+                if b["t"] == "code": qhtml.append(f'<pre><code>{html.escape(b["x"])}</code></pre>')
+                else:
+                    t = html.escape(b["x"]); d = dotify(t, 3)
+                    qhtml.append(d if d else f"<p>{t}</p>")
             body.append(f'<details class="sq" data-u="{u}"><summary><span class="qn">{html.escape(q["n"].rstrip("."))}</span>'
-                        f'<span class="qt">{html.escape(qt)}</span><span class="m">{html.escape(mk)} m</span></summary>'
-                        f'<div class="ans">{q["a"]}</div></details>')
+                        f'<span class="qt">{html.escape(prev)}</span><span class="m">{html.escape(mk)} marks</span></summary>'
+                        f'<div class="qfull"><span class="slbl">Question</span>{"".join(qhtml)}</div>'
+                        f'<div class="ans"><span class="slbl">Model answer</span>{q["a"]}</div></details>')
     body.append("""<script>
 (function(){const f=document.getElementById('sf'),c=document.getElementById('sc'),x=document.getElementById('sx');let u='all';
 const items=[...document.querySelectorAll('details.sq')];
@@ -233,7 +312,7 @@ def main():
     bodies = {}
     for key, _ in PAGES:
         if key in ("pyq", "solved", "glossary"): continue
-        bodies[key] = (ROOT / f"src/{key}.html").read_text()
+        bodies[key] = polish((ROOT / f"src/{key}.html").read_text())
     bodies["pyq"] = build_pyq()
     bodies["solved"] = build_solved()
 
