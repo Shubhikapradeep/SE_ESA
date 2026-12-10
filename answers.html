@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer templates · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><a class="t" href="index.html">Overview</a><a class="t" href="numericals.html">Numericals</a><a class="t" href="diagrams.html">Diagrams</a><a class="t" href="unit1.html">Unit 1</a><a class="t" href="unit2.html">Unit 2</a><a class="t" href="unit3.html">Unit 3</a><a class="t" href="unit4.html">Unit 4</a><a class="t on" href="answers.html">Answer templates</a><a class="t" href="pyq.html">PYQ bank</a><a class="t" href="glossary.html">Diagrams + abbreviations</a></div></header>
+<div class="wrap"><nav class="toc"><b>On this page</b><a href="#templates">Templates by question type</a><a href="#code">Secure-code PYQs: issues and rewrites</a><a href="#model">Short model answers for frequent questions</a><a href="#cheat">Last-day cheat sheet</a></nav><main>
+<!--title: Answer templates-->
+<h1>Scenario answer templates, secure-code rewrites, cheat sheet</h1>
+<p class="lead">The new papers are scored point by point: one mark per labelled, context-tied point. Use these templates to structure your answers.</p>
+
+<h2 id="templates">Templates by question type</h2>
+<div class="tw"><table>
+<tr><th>Question type</th><th>Template</th></tr>
+<tr><td>Pick X and justify (SDLC model, architecture, branching, inference location)</td><td><b>Decision in one line</b> → N reasons, each "<i>reason</i> → <i>because in this scenario …</i>" → trade-off you accept → (if asked) rejected alternatives: name + 2 reasons each + what change would make them acceptable</td></tr>
+<tr><td>Options for delays</td><td>Per option: what you do · <b>triangle trade-off</b> (which of scope/time/cost/quality moves) · one downstream consequence. Finish with "I pick X because safety/quality can't be traded"</td></tr>
+<tr><td>Risks</td><td>Risk statement · type (Project/Product/Business) · likelihood H/M/L · impact H/M/L · mitigation (reduce likelihood) · contingency (if it happens)</td></tr>
+<tr><td>Write requirements</td><td>ID · type · "The system <b>shall</b> … number + unit + condition" · acceptance criteria: test method + setup + pass threshold</td></tr>
+<tr><td>RTM</td><td>Definition (progressively filled, forward + backward) · a 1-row example table · the stage it helps · two linked artifact pairs · how the links are used in a CR or audit</td></tr>
+<tr><td>Code with issues</td><td>Table: line · vulnerability type · how it's exploited in <i>this</i> device · fix. Then the rewritten code</td></tr>
+<tr><td>Threats (STRIDE/LINDDUN)</td><td>Letter + name · concrete scenario in the device · one mitigation</td></tr>
+<tr><td>Compare A vs B</td><td>Two-column table (4–6 rows) + one deciding sentence for the scenario</td></tr>
+<tr><td>Metrics</td><td>Name · formula · threshold · what decision it supports · one caveat (Goodhart)</td></tr>
+<tr><td>Ethics</td><td>Decision → stakeholders and harm → ACM principles cited → severity vs probability → business impact (VW, Therac-25) → constructive path (escalate, document, interim control)</td></tr>
+<tr><td>"Explain X" (old-style, 6–10 marks)</td><td>Definition (1 line) → diagram → 6–8 labelled points → example → advantages/limitations → conclusion</td></tr>
+</table></div>
+
+<h2 id="code">Secure-code PYQs: issues and rewrites</h2>
+<h3>Dec 2025 Set 1: <code>handle_patient_request</code></h3>
+<pre><code>4 void handle_patient_request(char *patient_id, char *request_msg) {
+5   char response[32];
+6   char audit_log[64];
+7   sprintf(response, "ACK %s", patient_id);
+8   if (strlen(request_msg) &gt; 0) {
+9     strcpy(audit_log, request_msg);
+10    printf(audit_log);             // Log to system console
+11  }
+12  if (strcmp(patient_id, "admin") == 0)
+13    printf("Admin access granted!\n");
+14 }</code></pre>
+<div class="tw"><table><tr><th>Line</th><th>Issue</th><th>Exploit in the pump</th><th>Fix</th></tr>
+<tr><td>7</td><td>Stack buffer overflow (unbounded <code>sprintf</code>)</td><td>A patient ID longer than 27 characters overwrites the stack and crashes or hijacks the controller mid-infusion</td><td><code>snprintf</code> with <code>sizeof</code></td></tr>
+<tr><td>9</td><td>Buffer overflow (<code>strcpy</code> into 64 bytes)</td><td>A long network message overwrites the return address, giving remote code execution over Wi-Fi</td><td>Bounded copy + terminator, or reject over-long input</td></tr>
+<tr><td>10</td><td>Format-string vulnerability</td><td><code>%x %n</code> in the message leaks or writes memory</td><td><code>printf("%s", …)</code></td></tr>
+<tr><td>12–13</td><td>Hard-coded backdoor / broken authentication</td><td>Anyone sending ID "admin" gets admin access and can change dose limits</td><td>Real authentication + authorisation; remove the magic string</td></tr>
+<tr><td>4, 8</td><td>No NULL checks (quality)</td><td>NULL pointer crashes the pump</td><td>Validate the arguments</td></tr>
+<tr><td>9–10</td><td>Patient data logged in the clear (privacy)</td><td>PHI on the console and in logs</td><td>Log a pseudonymous ID only</td></tr></table></div>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#define MAX_ID 24
+#define MAX_MSG 63
+
+int handle_patient_request(const char *patient_id, const char *request_msg,
+                           const session_t *session) {
+    char response[32];
+    char audit_log[MAX_MSG + 1];
+
+    if (patient_id == NULL || request_msg == NULL || session == NULL) return -1;
+    if (strnlen(patient_id, MAX_ID + 1) &gt; MAX_ID) return -2;        /* reject over-long ID */
+
+    snprintf(response, sizeof response, "ACK %s", patient_id);       /* bounded */
+
+    size_t len = strnlen(request_msg, MAX_MSG + 1);
+    if (len &gt; 0) {
+        if (len &gt; MAX_MSG) return -3;                                  /* reject, don't truncate silently */
+        memcpy(audit_log, request_msg, len);
+        audit_log[len] = '\0';
+        log_event(LOG_INFO, "request from %s: %s", pseudonym(patient_id), audit_log); /* fixed format, no PHI */
+    }
+    if (is_authorised(session, ROLE_ADMIN)) {                          /* real authz, no magic string */
+        log_event(LOG_INFO, "admin session %d", session-&gt;id);
+    }
+    return 0;
+}</code></pre>
+
+<h3>Dec 2025 Set 2: <code>process_log</code></h3>
+<pre><code>01 #define MAX_LOG_LEN 64
+02 char log_temp[MAX_LOG_LEN];
+03 void process_log(int log_id, unsigned int len, char *data) {
+04   if (len &gt; MAX_LOG_LEN) { len = MAX_LOG_LEN; }
+07   char *ptr = log_temp;
+09   for (unsigned int i = 0; i &lt; len; i++) {
+10     *ptr++ = *data++;
+11   }
+12   log_to_disk(log_id, log_temp);
+13 }</code></pre>
+<div class="tw"><table><tr><th>Line</th><th>Issue</th><th>Exploit / effect on the aircraft</th></tr>
+<tr><td>4 / 9–12</td><td>Missing null terminator (off-by-one): copying 64 bytes fills the buffer with no <code>'\0'</code></td><td><code>log_to_disk</code> reads past the buffer → leaks adjacent memory or crashes the logger</td></tr>
+<tr><td>9–10</td><td>Buffer over-read of <code>data</code>: trusts the caller's <code>len</code></td><td>If <code>len</code> exceeds the real data length, it reads beyond the source and the logs are corrupted</td></tr>
+<tr><td>3</td><td>No NULL check on <code>data</code></td><td>NULL dereference crashes during forensic logging</td></tr>
+<tr><td>2</td><td>Shared global buffer, not thread-safe (race)</td><td>Two tasks interleave and fault logs are mixed up and corrupted</td></tr>
+<tr><td>4</td><td>Silent truncation</td><td>Evidence lost with no error reported</td></tr>
+<tr><td>12</td><td>No sanitisation (log injection); <code>log_id</code> not validated</td><td>Forged log lines mislead maintenance</td></tr></table></div>
+<pre><code>#define MAX_LOG_LEN 64
+
+int process_log(int log_id, const char *data, size_t len) {
+    char log_temp[MAX_LOG_LEN];                 /* local: no shared global, thread-safe */
+    if (data == NULL || log_id &lt; 0) return -1;
+    if (len &gt;= MAX_LOG_LEN) return -2;           /* reject, leave room for '\0' */
+    for (size_t i = 0; i &lt; len; i++) {
+        char c = data[i];
+        log_temp[i] = (c &gt;= 0x20 &amp;&amp; c &lt; 0x7f) ? c : '?';   /* sanitise control chars / newlines */
+    }
+    log_temp[len] = '\0';                        /* always terminated */
+    return log_to_disk(log_id, log_temp);        /* propagate the error */
+}</code></pre>
+
+<h3>Dec 2024: identify coding-characteristic issues</h3>
+<pre><code>#include &lt;stdio.h&gt;
+int uglyduck(int num1, int num2) { int sum; sum=num1+num2; return sum; }
+void printMessage() { printf("Hello, World!");
+int main() { int a=5,b=7; int result=calculateSum(a,b); printMessage(); return 0; }</code></pre>
+<p><b>Issues:</b> meaningless function name <code>uglyduck</code> · <code>calculateSum</code> is called but never defined (a compile error) · <code>printMessage</code> is missing its closing brace · no comments or docs · cramped formatting and no indentation · no newline in the output · unused <code>result</code> · no error handling or return-value checks · non-descriptive names <code>a</code>, <code>b</code> · <code>printMessage()</code> should be <code>printMessage(void)</code>.</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+/* Returns the sum of two integers. */
+static int calculate_sum(int first, int second) {
+    return first + second;
+}
+
+/* Prints a greeting to stdout. */
+static void print_message(void) {
+    printf("Hello, World!\n");
+}
+
+int main(void) {
+    int first_value = 5;
+    int second_value = 7;
+    int sum = calculate_sum(first_value, second_value);
+    printf("Sum = %d\n", sum);
+    print_message();
+    return 0;
+}</code></pre>
+
+<h2 id="model">Short model answers for frequent questions</h2>
+<details><summary>Define SE; challenges; how a systematic approach helps (6)</summary>Definition (IEEE). Challenges: complexity, changing requirements, scale and team coordination, reliability/safety, heterogeneity, maintenance. Systematic approach: requirements before code, architecture to control complexity, estimation and planning, standards and reviews, SCM, V&amp;V, metrics and risk management. Engineering makes cost, quality and risk manageable.</details>
+<details><summary>SDLC for an online exam portal (6)</summary>Requirements: students, examiners, admin; FRs (login, timed exam, auto-submit, results), NFRs (5,000 concurrent users, proctoring, security). Design: 3-tier/MVC, DB schema, APIs. Implementation: standards, reviews, CI. Testing: unit, integration, load test at peak, security, UAT with faculty. Deployment: staged pilot exam. Maintenance: fixes and new question types. Model: incremental (login + exam first, analytics later).</details>
+<details><summary>Agile/Scrum 2-markers</summary>Agile = iterative, value-driven delivery with customer collaboration. Manifesto values individuals and interactions over processes and tools. Lean eliminates waste. Main goal = early, continuous delivery of valuable working software. Primary sprint planning document = sprint backlog. Daily meeting = daily scrum/stand-up. Scrum Master makes sure the process is followed. End-of-sprint deliverable = potentially shippable increment. Process improvement event = sprint retrospective.</details>
+<details><summary>Fill-in-the-blanks (architecture)</summary>Architecture is based on <b>requirements</b> · a common client-server example is a <b>web server</b> · 4+1 describes the <b>architecture design</b> · RE uncovers <b>characteristics and constraints</b> · MS Word is <b>monolithic</b>.</details>
+<details><summary>SCM 1-markers (8)</summary>SCM = controlling and tracking changes to all software artifacts. CI = any work product under SCM control. Baseline = formally approved version, changeable only through change control. Branch management = managing parallel codelines and merges. Build management = automated, repeatable builds from controlled sources. Change management = formal request, analysis, approval, implementation and verification of changes. Release management = planning, packaging and delivering approved versions. Patch management = distributing and tracking fixes to deployed versions.</details>
+<details><summary>Note on terms: refactoring, defensive programming, measure, metric, bug (5)</summary>Refactoring = restructuring code without changing behaviour. Defensive programming = anticipating misuse and failures and handling them safely. Measure = a raw quantity (23 defects). Metric = a derived ratio (defects/KLOC). Bug = a coding fault found before shipping.</details>
+<details><summary>Configuration items, baselines, SCM directories, system building (8)</summary>See <a href="unit3.html#scm">Unit 3 → SCM</a>. System building = compiling and linking components at specified versions into an executable system, via an automated build script from a baseline, with dependency tracking.</details>
+<details><summary>Code inspection vs unit testing; race condition (2)</summary>Static human review vs dynamic execution of one unit. Inspection reasons about shared state across threads; a unit test runs one interleaving, so a race rarely appears.</details>
+<details><summary>Top-down vs bottom-up for the actuator-stall alarm (2)</summary>Top-down: control/alarm logic first with stubbed motor modules; orchestration is checked early. Bottom-up: real motor and sensor modules first with drivers; real signals are checked early. <b>Choose bottom-up</b> for this check: the alarm must fire on a <i>real</i> stall signal, so integrate Team A's module with Team B's alarm module using a driver and measure stall-to-alarm latency.</details>
+<details><summary>Explain DevOps importance (6)</summary>Automation (fewer manual errors, repeatable builds and deploys) · continuous delivery (small, frequent, low-risk releases) · quality (automated tests, monitoring, fast rollback) · business value (time to market, lower MTTR, customer feedback loop) · collaboration culture.</details>
+
+<h2 id="cheat">Last-day cheat sheet</h2>
+<div class="two">
+<div class="box key"><span class="h">Formulas</span>
+M = E − N + 2P = decisions + 1<br>
+COCOMO: E = a·KLOC<sup>b</sup>, T = 2.5·E<sup>d</sup>, P = E/T (organic 2.4/1.05/0.38 · semi 3.0/1.12/0.35 · embedded 3.6/1.20/0.32)<br>
+FP = Σ count × weight; effort = FP ÷ (FP per PM)<br>
+A = MTBF ÷ (MTBF + MTTR); λ = 1/MTBF<br>
+Defect leakage = UAT ÷ pre-UAT × 100<br>
+DRE = pre ÷ (pre + post) × 100<br>
+Statement % = executed/total; branch % = outcomes/(2 × decisions)<br>
+Halstead V = N log2 n<br>
+BVA: min−1, min, max, max+1; pairwise ≥ product of the two largest domains</div>
+<div class="box tip"><span class="h">One-liners</span>
+Verification = built right (static); validation = right product (dynamic)<br>
+Baseline = approved, change only through the CCB<br>
+GitFlow for multi-version; trunk-based for small, fast teams<br>
+Delivery = manual gate; deployment = automatic<br>
+SAST finds hard-coded passwords; DAST finds runtime/config flaws<br>
+Pentest = system + attacker logic; fuzzing = input-handling crashes<br>
+GPL viral on distribution; LGPL OK to dynamic-link; MIT/BSD/Apache permissive<br>
+Corrective/adaptive = reactive; perfective/preventive = proactive<br>
+High cohesion, low coupling; content coupling worst, data best<br>
+RACI: exactly one A<br>
+Goodhart: a target stops being a good measure</div>
+</div>
+<div class="box"><span class="h">Cases to cite (one line each)</span>
+<b>CrowdStrike 2024:</b> untested config pushed to everyone, no canary, 8.5M PCs. <b>Therac-25:</b> software replaced interlocks, race condition, deaths. <b>Ariane 5:</b> reused code, 64→16-bit overflow, identical backup. <b>Heartbleed:</b> trusted length, no bounds check. <b>Knight Capital:</b> 7 of 8 servers deployed, dead code, $460M in 45 min. <b>VW:</b> defeat device, ≈$30B. <b>Mars Climate Orbiter:</b> unit mismatch, $327M. <b>Hawaii missile alert:</b> UI with no test/live separation. <b>Disney+:</b> tested streaming, load hit login. <b>Netflix Chaos Monkey:</b> resilience by design.</div>
+
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
+</main></div><script src="diagrams.js"></script></body></html>

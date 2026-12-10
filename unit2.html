@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><a class="t" href="index.html">Overview</a><a class="t" href="numericals.html">Numericals</a><a class="t" href="diagrams.html">Diagrams</a><a class="t" href="unit1.html">Unit 1</a><a class="t on" href="unit2.html">Unit 2</a><a class="t" href="unit3.html">Unit 3</a><a class="t" href="unit4.html">Unit 4</a><a class="t" href="answers.html">Answer templates</a><a class="t" href="pyq.html">PYQ bank</a><a class="t" href="glossary.html">Diagrams + abbreviations</a></div></header>
+<div class="wrap"><nav class="toc"><b>On this page</b><a href="#pm">Project management</a><a class="sub" href="#planning">Project planning activities (8-mark PYQ)</a><a class="sub" href="#risk">Risk management</a><a class="sub" href="#raci">RACI matrix (6-mark PYQ)</a><a href="#arch">Software architecture</a><a class="sub" href="#patterns">Architectural patterns</a><a class="sub" href="#micro">Microservices and the Strangler pattern</a><a href="#design">Software design</a><a class="sub" href="#structured">Structured vs object-oriented (6–7 mark PYQ)</a><a class="sub" href="#cbse">CBSE: Component-Based Software Engineering</a><a class="sub" href="#api">APIs, ABIs, compatibility, error handling</a><a href="#usability">Usability engineering</a><a href="#quality">Software quality and cost of quality</a><a href="#debt">Technical debt and TDD</a></nav><main>
+<!--title: Unit 2-->
+<h1>Unit 2: project management, architecture, design, quality</h1>
+<p class="lead">Unit 2 usually makes up Question 2: delay options with triangle trade-offs, top risks, choosing an architecture (monolith / microservices / Strangler), technical-debt remediation, and a cohesion/coupling critique.</p>
+
+<h2 id="pm">Project management</h2>
+<ul>
+<li><b>Project:</b> a temporary effort with a unique result, a start and end, a team, budget and schedule. <b>Software project management</b> = planning, implementing, monitoring and controlling software projects.</li>
+<li><b>Project manager roles:</b> leader, liaison (between client, team and management) and mentor. Duties: define requirements, build the team, set scope and blueprint, communicate goals, allocate budget, meet stakeholder expectations.</li>
+<li>"Good management cannot guarantee success, but poor management of a significant project always leads to failure."</li>
+<li><b>Characteristics of a large project:</b> many people, many months, many stakeholders, high uncertainty, needs coordination and formal communication.</li>
+</ul>
+<figure class="dg" id="fig-pmlc-2" data-dg="pmlc"></figure>
+<figure class="dg" id="fig-triangle-2" data-dg="triangle"></figure>
+<div class="tw"><table>
+<tr><th>If this is fixed / squeezed</th><th>Typical response</th><th>Downstream consequence</th></tr>
+<tr><td>Time (deadline fixed)</td><td>Cut scope or add cost (contractors, overtime)</td><td>Integration issues, onboarding drag (Brooks' law), quality risk</td></tr>
+<tr><td>Cost (budget fixed)</td><td>Extend time or cut scope</td><td>Missed market or regulatory window</td></tr>
+<tr><td>Scope (all features required)</td><td>Add time and cost</td><td>Schedule and budget overrun</td></tr>
+<tr><td>Quality slips</td><td>The hidden 4th side</td><td>Defects, rework, safety exposure</td></tr>
+</table></div>
+
+<h3 id="planning">Project planning activities (8-mark PYQ)</h3>
+<ol>
+<li>Define scope and objectives (from the SRS)</li>
+<li><b>WBS</b>: decompose deliverables into work packages</li>
+<li><b>Estimate</b> size, effort and cost (COCOMO, function points, story points)</li>
+<li><b>Schedule</b>: dependencies, Gantt chart, critical path, milestones</li>
+<li>Resource and staffing plan; <b>RACI</b></li>
+<li><b>Risk plan</b> (RMMM)</li>
+<li>Quality plan, communication plan, metrics plan, change-control process</li>
+<li>Baseline the plan; monitor and control</li>
+</ol>
+<p><b>Project plan contents:</b> intro, deliverables, process model, organisation, standards, risks, staffing, methods, QA, work packages, budget and schedule, change control, delivery. <b>Scheduling principles:</b> compartmentalisation, interdependency, time allocation, effort validation, defined responsibilities, defined outcomes, defined milestones.</p>
+<p><b>WBS benefits (3 marks):</b> makes the whole scope visible (nothing forgotten, no gold-plating) · each work package can be estimated, costed and assigned · gives a basis for schedule, budget and progress tracking · clear deliverables and ownership.</p>
+<figure class="dg" id="fig-gantt-2" data-dg="gantt"></figure>
+<p><b>Agile planning:</b> release planning (months) + iteration planning (2–4 weeks). Stories are estimated in points, and <b>velocity</b> (points per sprint) forecasts how many sprints remain. Tasks are 4–16 h. If work doesn't fit, cut scope; never extend the sprint.</p>
+
+<h3 id="risk">Risk management</h3>
+<figure class="dg" id="fig-risk-2" data-dg="risk"></figure>
+<div class="tw"><table>
+<tr><th>Type</th><th>Affects</th><th>Examples</th></tr>
+<tr><td>Project</td><td>Schedule, resources</td><td>Staff turnover (architect leaving), hardware/test bench late, management change</td></tr>
+<tr><td>Product</td><td>Quality, performance of the software</td><td>Requirements change, size underestimate, tool underperformance, ML model below quality target</td></tr>
+<tr><td>Business</td><td>The organisation</td><td>Technology change, competitor ships first, regulatory submission missed</td></tr>
+</table></div>
+<p><b>Risk indicators:</b> missed schedules, many change requests, poor morale, late hardware, reluctance to use tools. <b>Three issues an effective strategy must deal with:</b> risk <b>avoidance</b>, risk <b>monitoring</b>, and risk <b>management and contingency planning</b>, documented in the RMMM plan (Risk Mitigation, Monitoring and Management).</p>
+<div class="box key"><span class="h">Dec 2025 pattern: "three options for the combined delays" (6 marks)</span>
+Example: the test bench is 4 weeks late and annotation needs +6 weeks, at week 8 of 24.<br>
+<b>Option A: hire contractors for annotation + rent or simulate the bench.</b> Trade-off: cost ↑, time protected. Consequence: onboarding and label-quality review overhead.<br>
+<b>Option B: descope the AI feature to advisory-only (no automatic rate change) for this release.</b> Trade-off: scope ↓, time and cost held. Consequence: clinicians lose auto-adjust; the feature moves to the next release.<br>
+<b>Option C: slip the release by 4–6 weeks.</b> Trade-off: time ↑. Consequence: missed pilot window, stakeholder demos delayed.<br>
+<b>Pick:</b> B + simulation-based testing, because safety (quality) can't be traded and the AI feature isn't core infusion.<br>
+<b>Risks:</b> (1) incomplete HIL integration testing: <i>Product</i>, likelihood High, impact High · (2) ML model misses pilot accuracy: <i>Product</i>, Med, High · (3) schedule slip erodes stakeholder trust / regulatory window: <i>Business</i>, Med, High · Architect leaving: <i>Project</i>, High, High (mitigation: knowledge transfer and documented design; contingency: an interim architect).</div>
+
+<h3 id="raci">RACI matrix (6-mark PYQ)</h3>
+<p><b>R</b>esponsible (does the work, can be several) · <b>A</b>ccountable (owns the outcome, exactly ONE, has veto) · <b>C</b>onsulted (two-way, before) · <b>I</b>nformed (one-way, after).</p>
+<div class="tw"><table><tr><th>Task: test the app</th><th>Project manager</th><th>Software developer</th><th>QA specialist</th><th>Marketing lead</th></tr>
+<tr><td>Testing</td><td><b>A</b></td><td>C (fixes bugs, explains code)</td><td><b>R</b></td><td>I</td></tr>
+<tr><td>UI design</td><td>A</td><td>C</td><td>C</td><td>C</td></tr>
+<tr><td>Deploy to store</td><td>A</td><td>R</td><td>C</td><td>I</td></tr></table></div>
+
+<h3>Monitoring, control, teamwork</h3>
+<p><b>Monitoring and control:</b> track performance against the baseline, periodic critical-path analysis, enforce change control, keep scope documents current, manage the quality triangle and team communication. <b>Teamwork:</b> cohesive groups share quality standards, learn from each other, keep knowledge when someone leaves and refactor willingly. Effectiveness depends on the people mix, group organisation and communication.</p>
+
+<h2 id="arch">Software architecture</h2>
+<p><b>Definition:</b> the top-level decomposition of a system into major components, together with how they interact, their relationships to hardware and external systems, described from multiple views.</p>
+<p><b>Importance (7–9 mark PYQ):</b> communication among stakeholders · records early design decisions and constraints · permits or precludes non-functional requirements (performance, security) · controls complexity · manages change · basis for estimation and work split · reuse · supports traceability. "Every system has an architecture. If you don't design it, it evolves by itself."</p>
+<p><b>Characteristics of good architecture:</b> right level of abstraction · separation of concerns (high cohesion, low coupling) · modularity (decomposable, composable, localised change, small span of impact) · supports quality attributes · documented in several views with legends · simple and evolvable.</p>
+<p><b>Factors influencing architecture (8+):</b> functional requirements · quality attributes/NFRs (performance, security, availability, scalability) · constraints (budget, schedule, regulation) · technology and platform · team skills and organisation structure · legacy systems and integration · business goals · deployment environment · reuse/COTS · stakeholder concerns.</p>
+<div class="tw"><table>
+<tr><th>Design questions</th><th>Architectural questions</th></tr>
+<tr><td>How do I add a menu item?</td><td>How do I extend the app with plugins?</td></tr>
+<tr><td>What lock protects this data?</td><td>What threads exist and how do they coordinate?</td></tr>
+<tr><td>Which encoder for secure communication?</td><td>Where should firewalls go?</td></tr>
+<tr><td>How does Google rank pages?</td><td>How does Google scale to billions of hits a day?</td></tr>
+</table></div>
+<p><b>Architecture vs design (PYQ):</b> architecture = high-level structure, components and their interactions, system-wide quality attributes, hard to change. Design = low-level internals of each component: algorithms, data structures, classes, patterns. Architecture is "what parts and how they connect"; design is "how each part works".</p>
+<p><b>Style vs pattern vs view:</b> a <b>style</b> is a named collection of design decisions and constraints, a vocabulary of components and connectors (layered, pipes-and-filters). A <b>pattern</b> is a reusable solution to a recurring problem in a context (MVC, Strangler). A <b>view</b> is a representation of the system from one stakeholder's perspective (logical, process).</p>
+
+<h3 id="patterns">Architectural patterns</h3>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>Idea</th><th>Example</th><th>Fits</th><th>Weakness</th></tr>
+<tr><td>Layered</td><td>Layers talk only to the adjacent layer</td><td>TCP/IP stack, banking</td><td>Security/audit boundaries, separation of concerns</td><td>Performance overhead, change can cut across layers</td></tr>
+<tr><td>Client-server</td><td>Clients request; server holds logic, data, security</td><td>Email, web server, online banking</td><td>Central control, shared data</td><td>Server is a bottleneck / single point of failure</td></tr>
+<tr><td>Pipes and filters</td><td>Data flows through independent filters with no shared state</td><td>Compilers, weather data processing</td><td>Sequential transformation</td><td>Poor for interactive systems</td></tr>
+<tr><td>MVC</td><td>Model / View / Controller</td><td>Web apps</td><td>UI separation</td><td>More components; overkill for tiny apps</td></tr>
+<tr><td>Event-driven</td><td>Publish/subscribe through an event bus</td><td>Node.js, alerting</td><td>Asynchronous, loose coupling, fault isolation</td><td>Hard to trace and test; ordering issues</td></tr>
+<tr><td>Blackboard</td><td>Knowledge sources write to a shared blackboard; a controller schedules them</td><td>Stock exchange, speech recognition</td><td>No deterministic solution</td><td>Hard to control and test</td></tr>
+<tr><td>Microservices</td><td>Small independently deployable services with their own data, talking through APIs</td><td>Netflix, Amazon, Uber</td><td>Independent scaling and deployment, team autonomy, fault isolation</td><td>Operational complexity, data consistency, testing</td></tr>
+<tr><td>SOA</td><td>Business services exposed through standard contracts on a service bus (ESB)</td><td>Enterprise integration</td><td>Reuse, interoperability</td><td>Heavy shared middleware</td></tr>
+<tr><td>Monolithic</td><td>One deployable unit</td><td><b>Microsoft Word</b></td><td>Simple to build, test, deploy at small scale</td><td>Scaling, slow releases, ripple effects</td></tr>
+</table></div>
+<figure class="dg" id="fig-mvc-2" data-dg="mvc"></figure>
+<figure class="dg" id="fig-view41-2" data-dg="view41"></figure>
+<div class="two"><div class="box"><span class="h">SOA: principles and components (5 marks)</span>Principles: standardised service contracts, loose coupling, abstraction, reusability, autonomy, statelessness, discoverability, composability. Components: service provider, service consumer, service registry, enterprise service bus (ESB), contracts (WSDL/REST). Benefits: reuse, interoperability of heterogeneous systems, agility.</div>
+<div class="box"><span class="h">SOA vs microservices</span>SOA: enterprise-wide reuse, coarse-grained services, shared ESB, often shared database. Microservices: application-level, fine-grained, independent deployment, own database each, lightweight REST/gRPC, decentralised governance.</div></div>
+<p><b>MCQ facts (PYQs):</b> architecture is based on <b>requirements</b> · web servers, mail and file servers are client-server · 4+1 describes the <b>architecture design</b> of a software-intensive system · requirements engineering uncovers <b>characteristics and constraints</b> to pick a style · <b>Microsoft Word is monolithic</b>.</p>
+<figure class="dg" id="fig-layered-2" data-dg="layered"></figure>
+<figure class="dg" id="fig-styles-2" data-dg="styles"></figure>
+
+<h3 id="micro">Microservices and the Strangler pattern</h3>
+<p><b>Why break up a monolith:</b> faster and safer deployment, components that need different update or scaling rates, codebase too big, targeted security, alignment with team structure. <b>Challenges:</b> operational complexity · inter-service communication (timeouts, retry storms) · data consistency (Saga pattern + compensating transactions) · testing and debugging · governance (camelCase vs snake_case) · DevOps overhead · versioning (renaming <code>fullName</code> breaks consumers) · security and compliance (HIPAA).</p>
+<figure class="dg" id="fig-strangler-2" data-dg="strangler"></figure>
+<div class="box key"><span class="h">Dec 2025: pick monolith / microservices now / Strangler (6 marks)</span>
+<b>Pick Strangler (C).</b> Reasons: (1) no big-bang rewrite of a safety-relevant clinic server; it stays running and each step is reversible · (2) value is delivered continuously (the AI-alert service can be the first new service) · (3) a small team without microservice ops maturity can learn gradually · (4) only migrated parts need re-validation for regulators; rollback is a routing change.<br>
+<b>Measurable success criteria + validation:</b> (1) ≥ 30% of traffic on new services by week 20 → gateway metrics · (2) p95 latency and error rate no worse than the monolith baseline → canary A/B comparison + load tests · (3) zero regression failures in the safety suite and deployment frequency ↑ from monthly to weekly → CI dashboards, contract tests.</div>
+<div class="box"><span class="h">Pick a pattern for "Critical Alert Response" (Dec 2025 Set 2, 6 marks)</span><b>Event-driven microservices</b> (publish/subscribe). (1) Fault isolation: if escalation to AMRS fails, the position-monitoring service keeps publishing. (2) Staged deployment per service (one aircraft, then the fleet). Event log + idempotent consumers give consistent alert history. <b>Rejected:</b> a layered monolith (one failure or deploy affects everything, can't stage per aircraft) and pipes-and-filters (linear and batch-like, poor for asynchronous fan-out to several consumers).</div>
+
+<h3>Secure architecture and Therac-25</h3>
+<p><b>Secure architecture:</b> reduce attack surface, separation of concerns, defence in depth, trust boundaries, TLS/mTLS between components, input-validation layers, protect assets at origin, in transit, at rest and in use, secure defaults. Outputs: annotated diagrams with trust boundaries, a review report, a threat map.</p>
+<p><b>Therac-25</b> (radiation therapy, ≥ 6 overdoses, deaths): software replaced hardware interlocks · code reused from Therac-20 assumed those interlocks · tight coupling through shared global memory · race condition on fast operator edits · an 8-bit flag overflowed 255 → 0 · cryptic "Malfunction 54" errors operators ignored · no logging · inadequate testing and risk assessment. <b>Lessons:</b> layered design with fault isolation, software and hardware interlocks, state-machine guards, defensive programming, fail-safe defaults, thorough V&amp;V. Led to IEC 62304.</p>
+
+<h2 id="design">Software design</h2>
+<p>Design further decomposes components, defines algorithms and data structures, realises interfaces, and applies design patterns with maintenance and reuse in mind. <b>Techniques:</b> abstraction · modularity · cohesion and coupling · information hiding (encapsulation, separating interface from implementation) · limiting complexity · hierarchical structure.</p>
+<p><b>Design patterns (7-mark PYQ):</b> reusable solutions to recurring design problems. Creational: <b>Singleton</b> (one config manager), <b>Factory</b> (create sensor objects by type). Structural: <b>Adapter</b> (wrap a legacy API), <b>Facade</b> (simple interface to a subsystem). Behavioural: <b>Observer</b> (alarms notify UI and logger), <b>Strategy</b> (swap infusion algorithms).</p>
+<figure class="dg" id="fig-cohcoup-2" data-dg="cohcoup"></figure>
+<div class="two">
+<div class="tw"><table><tr><th>Cohesion (weak → strong)</th><th>Example</th></tr>
+<tr><td>Coincidental</td><td>Utility class of unrelated routines</td></tr><tr><td>Logical</td><td>All input routines together</td></tr><tr><td>Temporal</td><td>Initialisation module</td></tr><tr><td>Procedural</td><td>Read datum → search table → print</td></tr><tr><td>Communicational</td><td>Operate on the same data</td></tr><tr><td>Sequential</td><td>Output of one = input of next</td></tr><tr><td>Functional</td><td>One single function (sqrt)</td></tr></table></div>
+<div class="tw"><table><tr><th>Coupling (tight → loose)</th><th>Meaning</th></tr>
+<tr><td>Content</td><td>Modifies another's internals (never do this)</td></tr><tr><td>Common</td><td>Shared global data</td></tr><tr><td>External</td><td>Shared external file/device format</td></tr><tr><td>Control</td><td>Passes flags that steer another</td></tr><tr><td>Stamp</td><td>Passes whole structures</td></tr><tr><td>Data</td><td>Passes only needed data (best)</td></tr></table></div></div>
+<figure class="dg" id="fig-pump-2" data-dg="pump"></figure>
+<div class="box key"><span class="h">PumpManager (Dec 2025, 3 marks)</span><b>Cohesion:</b> low (coincidental/logical). Four unrelated responsibilities (sensor I/O, computation, formatting, networking) give it four reasons to change. <b>Coupling:</b> tight to hardware, the CSV format and the Wi-Fi stack, so you can't unit-test the flow calculation without hardware and network, and a log-format change risks the safety calculation. <b>Fix:</b> split into SensorReader, FlowCalculator, LogFormatter and LogTransport behind interfaces, with a thin coordinator. Each is functionally cohesive, loosely coupled (data coupling) and testable with stubs.</div>
+
+<h3 id="structured">Structured vs object-oriented (6–7 mark PYQ)</h3>
+<div class="tw"><table><tr><th>Structured</th><th>Object-oriented</th></tr>
+<tr><td>Organised around functions/procedures</td><td>Organised around objects/classes</td></tr>
+<tr><td>Data and functions separate</td><td>Data + behaviour encapsulated together</td></tr>
+<tr><td>Top-down functional decomposition</td><td>Models domain entities and relationships (bottom-up)</td></tr>
+<tr><td>Tools: DFD, structure charts, ER diagrams</td><td>Tools: UML class, sequence, use-case diagrams</td></tr>
+<tr><td>Reuse through functions/modules</td><td>Reuse through inheritance, composition, polymorphism</td></tr>
+<tr><td>Change to shared data ripples widely</td><td>Encapsulation localises change</td></tr>
+<tr><td>Suits transformation-heavy, stable systems</td><td>Suits large, evolving, interacting-entity domains</td></tr></table></div>
+<p><b>DFD rules:</b> external entity = square; process = circle/rounded box, numbered; data store = open rectangle; arrows carry <b>data</b> (nouns). Level 0 = context (one process). Level 1 = major processes plus stores. Purpose: shows how data moves and is transformed, defines the system boundary, a communication tool with users, the basis for structured design.</p>
+<figure class="dg" id="fig-dfd0-2" data-dg="dfd0"></figure>
+<figure class="dg" id="fig-dfd1-2" data-dg="dfd1"></figure>
+
+<h3 id="cbse">CBSE: Component-Based Software Engineering</h3>
+<p><b>Three elements of a component model:</b> <b>interfaces</b> (provided and required) · <b>usage/composition</b> information (naming, metadata, how components are composed) · <b>deployment</b> (packaging, deploying, documentation and evolution). <b>Benefits:</b> faster delivery, lower cost, proven reliability, standardisation. <b>Choosing components:</b> fit to requirements, interface compatibility, quality and track record, licence, vendor support, security record. <b>Problems → fixes:</b> mismatched interfaces → adapters/wrappers · vendor lock-in or end-of-life → abstraction layer, SBOM, multi-vendor options · hidden defects or vulnerabilities → acceptance testing, sandboxing · requirement compromise → negotiate requirements early.</p>
+<figure class="dg" id="fig-component-2" data-dg="component"></figure>
+
+<h3 id="api">APIs, ABIs, compatibility, error handling</h3>
+<ul>
+<li><b>API (Application Programming Interface):</b> a contract (functions, inputs, outputs, error codes, protocol) that hides internals so teams work in parallel. Good API: clear names (<code>createUserProfile</code>), minimal surface, standard errors (JSON <code>errorCode</code> + message), versioned (<code>/v1/</code>). Types: library, IPC, REST, gRPC/Protobuf.</li>
+<li><b>Synchronous vs asynchronous:</b> sync blocks until a reply (simple, immediate answer); async returns immediately and uses callbacks or events (scalable, responsive).</li>
+<li><b>ABI (Application Binary Interface):</b> binary contract: calling convention, type sizes, symbol names. Changing a struct layout breaks it (OpenSSL 1.1.0, glibc SONAME bumps).</li>
+<li><b>Backward compatibility:</b> a new version accepts old clients. <b>Forward compatibility:</b> an old version ignores unknown new fields. <b>SemVer:</b> MAJOR.MINOR.PATCH.</li>
+<li><b>Error handling:</b> define errors in the contract, fail fast, degrade gracefully, structured logs with levels and correlation IDs, a central error-code registry, automated negative tests.</li>
+</ul>
+<div class="box key"><span class="h">Sync API for flap-setting verification (Dec 2025 Set 2, 6 marks)</span><b>Why sync:</b> (1) the configuration change must not proceed without a definite approved/denied answer (safety gate, fail-closed) · (2) a simple request-response is easier to reason about, test and certify than eventual callbacks. <b>Risks + mitigation:</b> (1) blocking or hanging if FCVS is slow → strict timeout + fail-safe "not approved, alert crew" · (2) a network outage becomes a single point of failure → retries with backoff, cached last-approved configuration with validity window, manual override procedure.</div>
+
+<h2 id="usability">Usability engineering</h2>
+<p>Design interfaces that are easy to learn, efficient and satisfying. Bad UI kills: the Hawaii false missile alert (no test/live separation, no quick cancel, 38 min to correct), the Therac-25 console. Test with real users, never just yourself. <b>Methods:</b> interviews, shadowing, lab studies, field studies, A/B tests, prototypes (paper, Wizard of Oz), heuristic evaluation, cognitive walkthroughs, <b>dogfooding</b>. <b>Usability aspects:</b> learnability, efficiency, satisfaction, errors, memorability. Make mistakes hard, actions reversible (undo) and errors descriptive.</p>
+
+<h2 id="quality">Software quality and cost of quality</h2>
+<p><b>Perspectives on quality:</b> transcendent (excellence) · user-based (fitness for use) · manufacturing-based (conformance to spec) · product-based (measurable attributes) · value-based (worth the cost). <b>Product quality views:</b> operation (correctness, reliability, efficiency, integrity, usability), revision (maintainability, testability, flexibility), transition (portability, reusability, interoperability).</p>
+<div class="tw"><table><tr><th>Cost of good quality (conformance)</th><th>Cost of poor quality (non-conformance)</th></tr>
+<tr><td><b>Prevention:</b> training, standards, quality planning, design reviews, TDD</td><td><b>Internal failure:</b> rework, scrap, re-testing, delays before release</td></tr>
+<tr><td><b>Appraisal:</b> inspections, testing, audits, static analysis</td><td><b>External failure:</b> support calls, patches, recalls, penalties, lawsuits, lost reputation (Heartbleed, CrowdStrike, Knight Capital $460M)</td></tr>
+<tr><td><b>Management control:</b> contract reviews, release gates</td><td>Management failures, technical debt</td></tr></table></div>
+<p><b>Cost of quality</b> = cost of good quality + cost of poor quality. Spending on prevention and appraisal lowers failure costs: "do it right or do it over again". Defects cost more the later they're found.</p>
+<p><b>SQA (Software Quality Assurance)</b> (7-mark PYQ): planned activities that monitor the process: planning, oversight, records, analysis and reporting, audits for compliance, recording deviations. SQA plan: responsibilities, document control, requirements scope, design control, development rigour, testing, risks, audits, defect management, training. <b>Who is part of QA:</b> SQA manager/lead (plan, audits, metrics), QA engineers/testers (test design and execution), developers (reviews, unit tests), reviewers/inspectors, configuration manager, the customer for acceptance. "Quality is everyone's responsibility."</p>
+<p><b>Heartbleed (2014):</b> the TLS heartbeat trusted a client-supplied length and <code>memcpy</code>'d up to 64 KB of server memory (keys, PII). Undetected for 2 years. Root causes: no code review, no boundary or fuzz tests, no quality gates.</p>
+
+<h2 id="debt">Technical debt and TDD</h2>
+<p><b>Technical debt:</b> design or implementation shortcuts that are expedient now but make future change costlier. It can be prudent or reckless, deliberate or inadvertent. <b>Examples:</b> no automated tests, duplicated code, hard-coded values, missing docs, tight coupling. <b>Causes:</b> business pressure, poor requirements, lack of process or tests, delayed refactoring, long-lived branches. <b>Effects:</b> slower development, demoralised team, turnover. <b>Manage:</b> recognise it → make it visible (backlog) → decide when to pay it (before risky changes or milestones) → prevent inadvertent debt with standards and reviews.</p>
+<div class="box key"><span class="h">Dec 2025: tech debt from fast AI prototyping (6 marks)</span>
+Three items: (1) model and feature code with no unit or regression tests · (2) hard-coded thresholds and file paths / notebook code copied into production · (3) no model versioning or data lineage, so results can't be reproduced.<br>
+<b>Remediation plan for (1), before the week-16 pilot:</b> tests for the safety-envelope clamp and input validation, plus a regression suite on recorded pump data. <b>Defer</b> (tracked tickets): full coverage of feature-engineering helpers. <b>Limit risk meanwhile:</b> run the AI in shadow mode behind a feature flag, monitor it, keep one-click rollback, require extra review on AI changes.<br>
+Set 2 version (pick the top 2): plaintext password in config (security, fix: secrets vault + rotate; prevent: secret scanning in CI) · sensor validation bypassed via a feature flag (safety and the root cause of bad telemetry, fix: turn it off, restore validation with tests; prevent: flag expiry and review) · tests disabled in CI (fix: re-enable; prevent: branch protection requiring green CI).</div>
+<p><b>Anti-patterns:</b> no or ignored QA, everyone committing to main, huge PRs, long-lived branches, slow QA, repetitive manual work. <b>Knight Capital (2012):</b> a deployment reached only 7 of 8 servers; dead 2003 test code fired orders; $460M lost in 45 minutes.</p>
+<p><b>TDD (Test-Driven Development)</b> (4-mark PYQ): write a failing automated test → write minimal code to pass → refactor → repeat (red-green-refactor). Benefits: every line has a test (coverage), an incremental regression suite, simpler debugging, tests as documentation, better design (small testable units). Part of XP.</p>
+
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
+</main></div><script src="diagrams.js"></script></body></html>

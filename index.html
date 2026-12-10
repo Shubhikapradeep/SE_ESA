@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><a class="t on" href="index.html">Overview</a><a class="t" href="numericals.html">Numericals</a><a class="t" href="diagrams.html">Diagrams</a><a class="t" href="unit1.html">Unit 1</a><a class="t" href="unit2.html">Unit 2</a><a class="t" href="unit3.html">Unit 3</a><a class="t" href="unit4.html">Unit 4</a><a class="t" href="answers.html">Answer templates</a><a class="t" href="pyq.html">PYQ bank</a><a class="t" href="glossary.html">Diagrams + abbreviations</a></div></header>
+<div class="wrap"><nav class="toc"><b>On this page</b><a href="#format">What the exam looks like</a><a href="#frequency">What gets tested, and how often</a><a href="#plan">How to use this site in the last few days</a></nav><main>
+<!--title: Overview-->
+<h1>Software Engineering ESA: concentrated study guide</h1>
+<p class="lead">For UE24CS341A. Built from 14 past papers (216 question parts, Dec 2023 to May 2026), the Unit 1 to 4 slides, study notes and the 2026 lesson plan. Everything that has been or can realistically be tested: numericals, diagrams, definitions, comparisons and scenario-answer templates.</p>
+
+<div class="cards">
+  <div class="card"><h3><a href="numericals.html">Numericals</a></h3><p>Cyclomatic complexity (3 solved PYQs with CFGs), COCOMO, function points, MTBF/availability, BVA/EP/pairwise, coverage, test metrics, burndown, semver.</p></div>
+  <div class="card"><h3><a href="diagrams.html">Diagrams</a></h3><p>Every diagram the papers ask you to "draw neatly", each with what to label and where marks go.</p></div>
+  <div class="card"><h3><a href="unit1.html">Unit 1</a></h3><p>SDLC models, SecDLC, 4 Ps, Agile/Scrum/XP, INVEST, requirements, SRS, RTM, use cases, testing basics, test planning.</p></div>
+  <div class="card"><h3><a href="unit2.html">Unit 2</a></h3><p>Project management, estimation, risk, RACI, architecture styles, 4+1, microservices, design, cohesion/coupling, APIs/ABIs, usability, quality, technical debt.</p></div>
+  <div class="card"><h3><a href="unit3.html">Unit 3</a></h3><p>AI for SE, SE for AI, coding standards, secure coding, reviews, static analysis, CI/CD, DevOps, testing principles and levels, SCM, SBOM.</p></div>
+  <div class="card"><h3><a href="unit4.html">Unit 4</a></h3><p>Metrics, STRIDE, LINDDUN, privacy, coverage, ethics, OSS licences, patents, system/integration testing, pentesting, fuzzing, maintenance.</p></div>
+  <div class="card"><h3><a href="answers.html">Answer templates</a></h3><p>How to answer the long scenario questions, model answers for the Dec 2025 sets, secure-code rewrites, last-day cheat sheet.</p></div>
+  <div class="card"><h3><a href="pyq.html">PYQ bank</a></h3><p>All 216 past questions, searchable and filterable by unit. Use it for self-testing.</p></div>
+  <div class="card"><h3><a href="glossary.html">Diagrams + abbreviations</a></h3><p>Every diagram and every abbreviation used on this site, with full forms, in order of appearance.</p></div>
+</div>
+
+<h2 id="format">What the exam looks like</h2>
+<p>The two December 2025 UE23CS341A papers ran on the same syllabus as UE24CS341A, so expect your ESA to follow them. Each one is a <b>single safety-critical scenario</b> (Set 1: a network-connected infusion pump; Set 2: an aircraft wing/actuator controller) with <b>four questions of about 25 marks each, one per unit</b>. Sub-parts are 2 to 10 marks and say exactly how many items they want ("three options", "two reasons").</p>
+<div class="box key"><span class="h">The rule that earns marks</span>Give exactly the number of items asked for, label each one, and tie each one to a fact from the scenario (safety, regulators, clinicians or pilots, multiple customers, hardware test bench, Wi-Fi logs). Generic textbook answers lose marks.</div>
+
+<h2 id="frequency">What gets tested, and how often</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>Papers (of 14)</th><th>In Dec 2025 new-format sets</th><th>Priority</th><th>Where</th></tr>
+<tr><td>Testing: levels, black/white box, V&amp;V, test planning, coverage</td><td>14</td><td>Yes, every set</td><td><span class="tag top">Top</span></td><td><a href="unit1.html#testing">U1</a>, <a href="unit3.html#testing">U3</a>, <a href="unit4.html#levels">U4</a></td></tr>
+<tr><td>SCM: activities, baselines, branching, versioning, change control</td><td>14</td><td>Yes</td><td><span class="tag top">Top</span></td><td><a href="unit3.html#scm">U3</a></td></tr>
+<tr><td>Project management: triangle, risk, WBS, Gantt, RACI, lifecycle</td><td>14</td><td>Yes (delay options + risks)</td><td><span class="tag top">Top</span></td><td><a href="unit2.html#pm">U2</a></td></tr>
+<tr><td>SDLC models and choosing one</td><td>13</td><td>Yes (pick, justify, reject two)</td><td><span class="tag top">Top</span></td><td><a href="unit1.html#sdlc">U1</a></td></tr>
+<tr><td>Requirements: RE process, FR/NFR, SRS, RTM, change management</td><td>13</td><td>Yes (RTM + 2 testable requirements)</td><td><span class="tag top">Top</span></td><td><a href="unit1.html#re">U1</a></td></tr>
+<tr><td>Architecture: styles, MVC, 4+1, SOA, microservices, Strangler</td><td>13</td><td>Yes (pick a pattern, reject two)</td><td><span class="tag top">Top</span></td><td><a href="unit2.html#arch">U2</a></td></tr>
+<tr><td>DevOps, CI/CD, build</td><td>13</td><td>Yes ("works on my machine")</td><td><span class="tag hi">High</span></td><td><a href="unit3.html#cicd">U3</a></td></tr>
+<tr><td>Coding: standards, secure coding, reviews, static analysis</td><td>12</td><td>Yes (find bugs in C, rewrite)</td><td><span class="tag top">Top</span></td><td><a href="unit3.html#coding">U3</a>, <a href="answers.html#code">Answers</a></td></tr>
+<tr><td>Quality: cost of quality, SQA, measures vs metrics</td><td>12</td><td>Partly</td><td><span class="tag med">Medium</span></td><td><a href="unit2.html#quality">U2</a>, <a href="unit4.html#metrics">U4</a></td></tr>
+<tr><td>Agile, Scrum, XP, INVEST, Lean</td><td>11</td><td>Yes (INVEST critique)</td><td><span class="tag hi">High</span></td><td><a href="unit1.html#agile">U1</a></td></tr>
+<tr><td>Maintenance types, lifecycle, re-engineering</td><td>8</td><td>No</td><td><span class="tag med">Medium</span></td><td><a href="unit4.html#maint">U4</a></td></tr>
+<tr><td>Design: cohesion, coupling, structured vs OO, DFD, APIs</td><td>7</td><td>Yes (PumpManager, sync vs async API)</td><td><span class="tag hi">High</span></td><td><a href="unit2.html#design">U2</a></td></tr>
+<tr><td>Ethics, OSS licences, IP, global SE</td><td>7</td><td>Yes (GPL, SBOM, ACM ethics)</td><td><span class="tag hi">High</span></td><td><a href="unit4.html#ethics">U4</a></td></tr>
+<tr><td>ITIL/ITSM, CMM, ETVX</td><td>7</td><td>No, and not in the 2026 lesson plan</td><td><span class="tag low">Low</span></td><td><a href="unit4.html#old">U4 extras</a></td></tr>
+<tr><td>Cyclomatic complexity numerical</td><td>3</td><td>Yes, both sets (6 marks)</td><td><span class="tag top">Top: free marks</span></td><td><a href="numericals.html#cc">Numericals</a></td></tr>
+<tr><td>Security: STRIDE, LINDDUN, pentest vs fuzzing, SAST vs DAST, SBOM</td><td>2</td><td>Yes, both sets</td><td><span class="tag top">Top: new syllabus</span></td><td><a href="unit4.html#security">U4</a></td></tr>
+<tr><td>AI/ML in a safety-critical product: guardrails, where inference runs</td><td>2</td><td>Yes, both sets</td><td><span class="tag top">Top: new syllabus</span></td><td><a href="unit3.html#ai">U3</a></td></tr>
+</table></div>
+
+<h2 id="plan">How to use this site in the last few days</h2>
+<ol>
+<li><b>Day 1:</b> <a href="numericals.html">Numericals</a> until you can do a CFG plus CC in under 8 minutes. Then <a href="answers.html">answer templates</a>.</li>
+<li><b>Day 2:</b> Units 1 and 2. Draw every diagram from <a href="diagrams.html">Diagrams</a> once from memory.</li>
+<li><b>Day 3:</b> Units 3 and 4, with a focus on the security, SCM and testing tables.</li>
+<li><b>Last evening:</b> the <a href="answers.html#cheat">cheat sheet</a>, then answer 10 random questions from the <a href="pyq.html">PYQ bank</a> out loud.</li>
+</ol>
+<div class="box warn"><span class="h">Low priority</span>ITIL, CMM, ETVX and the "twelve ITSM processes" only appear in UE20/UE21 papers and aren't in the 2026 lesson plan. They're summarised briefly in <a href="unit4.html#old">Unit 4 extras</a>. Read that last.</div>
+
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
+</main></div><script src="diagrams.js"></script></body></html>

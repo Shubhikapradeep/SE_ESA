@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Build the static site: wrap src/*.html, generate pyq.html and glossary.html into the repo root."""
+import html, json, re, pathlib, subprocess
+
+ROOT = pathlib.Path(__file__).parent
+PAGES = [("index", "Overview"), ("numericals", "Numericals"), ("diagrams", "Diagrams"),
+         ("unit1", "Unit 1"), ("unit2", "Unit 2"), ("unit3", "Unit 3"), ("unit4", "Unit 4"),
+         ("answers", "Answer templates"), ("pyq", "PYQ bank"), ("glossary", "Diagrams + abbreviations")]
+
+ABBR = {
+ "SE": "Software Engineering", "ESA": "End Semester Assessment", "ISA": "In-Semester Assessment",
+ "PYQ": "Previous Year Question", "SDLC": "Software Development Life Cycle", "SRS": "Software Requirements Specification",
+ "RTM": "Requirements Traceability Matrix", "FR": "Functional Requirement", "NFR": "Non-Functional Requirement",
+ "UML": "Unified Modeling Language", "PM": "Project Manager / Person-Months (in COCOMO)", "WBS": "Work Breakdown Structure",
+ "RACI": "Responsible, Accountable, Consulted, Informed", "COCOMO": "COnstructive COst MOdel", "KLOC": "Kilo (thousand) Lines Of Code",
+ "LOC": "Lines Of Code", "FP": "Function Points", "MVC": "Model–View–Controller", "SOA": "Service-Oriented Architecture",
+ "ESB": "Enterprise Service Bus", "CBSE": "Component-Based Software Engineering", "API": "Application Programming Interface",
+ "ABI": "Application Binary Interface", "DFD": "Data Flow Diagram", "CI": "Continuous Integration / Configuration Item (in SCM)",
+ "CD": "Continuous Delivery / Continuous Deployment", "CI/CD": "Continuous Integration / Continuous Delivery (Deployment)",
+ "SAST": "Static Application Security Testing", "DAST": "Dynamic Application Security Testing", "SBOM": "Software Bill Of Materials",
+ "SCM": "Software Configuration Management", "CCB": "Change Control Board", "CR": "Change Request",
+ "MTBF": "Mean Time Between Failures", "MTTR": "Mean Time To Repair (Recovery)", "MTTF": "Mean Time To Failure",
+ "BVA": "Boundary Value Analysis", "EP": "Equivalence Partitioning", "DRE": "Defect Removal Efficiency",
+ "UAT": "User Acceptance Testing", "STRIDE": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege",
+ "LINDDUN": "Linkability, Identifiability, Non-repudiation, Detectability, Disclosure of information, Unawareness, Non-compliance",
+ "GPL": "GNU General Public License", "LGPL": "GNU Lesser General Public License", "MIT": "Massachusetts Institute of Technology (licence)",
+ "BSD": "Berkeley Software Distribution (licence)", "ACM": "Association for Computing Machinery", "IEEE": "Institute of Electrical and Electronics Engineers",
+ "ITIL": "Information Technology Infrastructure Library", "CMM": "Capability Maturity Model", "CMMI": "Capability Maturity Model Integration",
+ "ETVX": "Entry, Task, Verification, eXit", "CFG": "Control Flow Graph", "CC": "Cyclomatic Complexity", "HLD": "High-Level Design",
+ "LLD": "Low-Level Design", "UI": "User Interface", "UX": "User Experience", "DB": "Database", "AI": "Artificial Intelligence",
+ "ML": "Machine Learning", "PR": "Pull Request", "QA": "Quality Assurance", "SQA": "Software Quality Assurance", "COQ": "Cost Of Quality",
+ "PO": "Product Owner", "SM": "Scrum Master", "INVEST": "Independent, Negotiable, Valuable, Estimable, Small, Testable",
+ "MoSCoW": "Must have, Should have, Could have, Won't have", "SMART": "Specific, Measurable, Achievable, Relevant, Time-bound",
+ "DevOps": "Development + Operations", "DevSecOps": "Development + Security + Operations", "SecDLC": "Security Development Life Cycle",
+ "SDL": "Security Development Lifecycle", "SRA": "Security Risk Assessment", "OSS": "Open-Source Software", "PbD": "Privacy by Design",
+ "PII": "Personally Identifiable Information", "PHI": "Protected Health Information", "GDPR": "General Data Protection Regulation",
+ "HIPAA": "Health Insurance Portability and Accountability Act", "DPDP": "Digital Personal Data Protection (Act, India)",
+ "OWASP": "Open Worldwide Application Security Project", "CVE": "Common Vulnerabilities and Exposures", "SQL": "Structured Query Language",
+ "XSS": "Cross-Site Scripting", "CSRF": "Cross-Site Request Forgery", "DoS": "Denial of Service", "DDoS": "Distributed Denial of Service",
+ "ASan": "AddressSanitizer", "AFL": "American Fuzzy Lop (fuzzer)", "FCA": "Functional Configuration Audit", "PCA": "Physical Configuration Audit",
+ "OSI": "Open Systems Interconnection", "TCP": "Transmission Control Protocol", "IP": "Internet Protocol / Intellectual Property",
+ "HTTP": "HyperText Transfer Protocol", "HTTPS": "HTTP Secure", "REST": "REpresentational State Transfer", "JSON": "JavaScript Object Notation",
+ "CSV": "Comma-Separated Values", "SLA": "Service Level Agreement", "SLO": "Service Level Objective", "KPI": "Key Performance Indicator",
+ "CSI": "Continual Service Improvement", "PMLC": "Project Management Life Cycle", "IDE": "Integrated Development Environment",
+ "VCS": "Version Control System", "OTA": "Over-The-Air (update)", "FDA": "Food and Drug Administration (US)", "IEC": "International Electrotechnical Commission",
+ "ISO": "International Organization for Standardization", "DO-178C": "Software Considerations in Airborne Systems and Equipment Certification",
+ "FAA": "Federal Aviation Administration", "EASA": "European Union Aviation Safety Agency", "FMEA": "Failure Mode and Effects Analysis",
+ "PHA": "Preliminary Hazard Analysis", "RCA": "Root Cause Analysis", "TDD": "Test-Driven Development", "BDD": "Behaviour-Driven Development",
+ "XP": "eXtreme Programming", "RAD": "Rapid Application Development", "MVP": "Minimum Viable Product", "PERT": "Program Evaluation and Review Technique",
+ "CPM": "Critical Path Method", "EVM": "Earned Value Management", "SV": "Schedule Variance", "CV": "Cost Variance", "SPI": "Schedule Performance Index",
+ "CPI": "Cost Performance Index", "PMI": "Project Management Institute", "PMBOK": "Project Management Body of Knowledge",
+ "SaaS": "Software as a Service", "PaaS": "Platform as a Service", "IaaS": "Infrastructure as a Service", "VM": "Virtual Machine",
+ "OS": "Operating System", "CPU": "Central Processing Unit", "RAM": "Random Access Memory", "IoT": "Internet of Things", "LLM": "Large Language Model",
+ "NLP": "Natural Language Processing", "PC": "Personal Computer", "USB": "Universal Serial Bus", "GUI": "Graphical User Interface",
+ "CLI": "Command-Line Interface", "QoS": "Quality of Service", "RPO": "Recovery Point Objective", "RTO": "Recovery Time Objective",
+ "EOL": "End Of Life", "LTS": "Long-Term Support", "SemVer": "Semantic Versioning", "DAG": "Directed Acyclic Graph", "WCAG": "Web Content Accessibility Guidelines",
+ "SUS": "System Usability Scale", "ROI": "Return On Investment", "TCO": "Total Cost of Ownership", "SOLID": "Single responsibility, Open–closed, Liskov substitution, Interface segregation, Dependency inversion",
+ "DRY": "Don't Repeat Yourself", "KISS": "Keep It Simple, Stupid", "YAGNI": "You Aren't Gonna Need It", "GoF": "Gang of Four (design patterns book)",
+ "ORM": "Object-Relational Mapping", "MCQ": "Multiple-Choice Question", "TC": "Test Case", "SUT": "System Under Test", "AUT": "Application Under Test",
+ "ECU": "Electronic Control Unit", "PLC": "Programmable Logic Controller", "RTOS": "Real-Time Operating System", "SIL": "Safety Integrity Level / Software-In-the-Loop",
+ "HIL": "Hardware-In-the-Loop", "MC/DC": "Modified Condition/Decision Coverage",
+ "ID": "Identifier", "AMRS": "Aircraft Maintenance & Records System (Dec 2025 Set 2 scenario)",
+ "NIPS": "The infusion-pump system in the Dec 2025 Set 1 scenario (the paper never expands it)",
+ "MCS": "The pump's clinic/management server in the Dec 2025 Set 1 scenario (the paper never expands it)",
+ "FCVS": "Flight Configuration Verification Service (Dec 2025 Set 2 scenario)", "TLS": "Transport Layer Security",
+ "IT": "Information Technology", "EI": "External Input (FP)", "EO": "External Output (FP)", "EQ": "External inQuiry (FP)",
+ "ILF": "Internal Logical File (FP)", "EIF": "External Interface File (FP)", "VW": "Volkswagen (emissions case)",
+ "ITSM": "IT Service Management", "RMMM": "Risk Mitigation, Monitoring and Management", "PNR": "Passenger Name Record",
+ "ACK": "Acknowledgement", "RE": "Requirements Engineering", "OO": "Object-Oriented", "CRM": "Customer Relationship Management",
+ "SCA": "Software Composition Analysis", "GNU": "GNU's Not Unix", "SA": "Software Architecture / Share-Alike (Creative Commons)",
+ "DBMS": "Database Management System", "ATM": "Automated Teller Machine", "IFPUG": "International Function Point Users Group",
+ "BA": "Business Analyst", "NATO": "North Atlantic Treaty Organization (1968 SE conference)",
+ "FLURPS": "Functionality, Localizability, Usability, Reliability, Performance, Supportability", "SMLC": "Software Maintenance Life Cycle",
+ "FDD": "Feature-Driven Development", "DSDM": "Dynamic Systems Development Method", "RUP": "Rational Unified Process",
+ "SMS": "Short Message Service", "GPS": "Global Positioning System", "COTS": "Commercial Off-The-Shelf", "MB": "Megabyte", "KB": "Kilobyte",
+ "SAD": "Software Architecture Document", "WSDL": "Web Services Description Language", "ER": "Entity–Relationship",
+ "IPC": "Inter-Process Communication", "SONAME": "Shared Object NAME (library ABI version)", "CM": "Configuration Management",
+ "TOCTOU": "Time Of Check to Time Of Use", "SPDX": "Software Package Data Exchange", "SWID": "Software IDentification (tags)",
+ "DNS": "Domain Name System", "CIA": "Confidentiality, Integrity, Availability", "RBAC": "Role-Based Access Control",
+ "FTC": "Federal Trade Commission (US)", "COPPA": "Children's Online Privacy Protection Act", "FERPA": "Family Educational Rights and Privacy Act",
+ "CCPA": "California Consumer Privacy Act", "EU": "European Union", "EHR": "Electronic Health Record", "DPIA": "Data Protection Impact Assessment",
+ "UTC": "Coordinated Universal Time", "IFU": "Instructions For Use (medical device)", "US": "United States", "GCC": "GNU Compiler Collection",
+ "PSF": "Python Software Foundation (licence)", "CLA": "Contributor Licence Agreement", "EULA": "End-User Licence Agreement",
+ "GIF": "Graphics Interchange Format", "PNG": "Portable Network Graphics", "ZAP": "Zed Attack Proxy (OWASP)",
+ "PCI": "Payment Card Industry", "DSS": "Data Security Standard", "PDF": "Portable Document Format", "MNC": "Multinational Corporation",
+ "SCI": "Software Configuration Item", "SEI": "Software Engineering Institute (Carnegie Mellon)", "MS": "Microsoft",
+ "NULL": None, "IOrder": None, "IPayment": None,
+}
+
+NAV = lambda cur: "".join(f'<a class="t{" on" if k == cur else ""}" href="{k}.html">{html.escape(v)}</a>' for k, v in PAGES)
+
+def shell(key, title, body, toc):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)} · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a>{NAV(key)}</div></header>
+<div class="wrap"><nav class="toc"><b>On this page</b>{toc}</nav><main>
+{body}
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
+</main></div><script src="diagrams.js"></script></body></html>
+"""
+
+def make_toc(body):
+    out = []
+    for lvl, hid, txt in re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, re.S):
+        t = html.unescape(re.sub(r"<[^>]+>", "", txt)).strip()
+        out.append(f'<a{" class=\"sub\"" if lvl == "3" else ""} href="#{hid}">{html.escape(t)}</a>')
+    return "".join(out)
+
+def text_of(body):
+    b = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", " ", b))
+
+# ---------- PYQ page ----------
+def build_pyq():
+    lines = (ROOT / "data/questions.txt").read_text().splitlines()
+    papers, cur = [], None
+    for ln in lines:
+        if ln.startswith("#####"):
+            cur = {"name": ln[5:].strip().split(" ", 2)[-1], "qs": []}; papers.append(cur)
+        elif ln.strip() and cur:
+            cur["qs"].append(ln.strip())
+    body = ['<!--title: PYQ bank-->', '<h1 id="top">Past-paper question bank</h1>',
+            f'<p class="lead">All {sum(len(p["qs"]) for p in papers)} questions from {len(papers)} papers, newest first. '
+            'Type to search; the unit buttons filter by question number (Q1→U1 … Q4→U4, Q5 = U4/old syllabus), which is how the papers are laid out.</p>',
+            '<div class="filter"><input id="qf" placeholder="Search e.g. cyclomatic, RTM, COCOMO, STRIDE…">'
+            + "".join(f'<button data-u="{u}"{" class=\"on\"" if u == "all" else ""}>{"All" if u == "all" else "Unit " + u}</button>' for u in ["all", "1", "2", "3", "4"])
+            + '<span id="qc"></span></div>']
+    for i, p in enumerate(papers):
+        body.append(f'<h2 id="p{i+1}">{html.escape(p["name"])}</h2>')
+        for q in p["qs"]:
+            m = re.match(r"(\d+)", q); u = str(min(int(m.group(1)), 4)) if m else "all"
+            mk = re.search(r"\(([\d.]+) ?Marks?\)\s*$", q, re.I)
+            qtxt = q[:mk.start()].strip() if mk else q
+            body.append(f'<div class="q" data-u="{u}">{html.escape(qtxt)}' + (f' <span class="m">{mk.group(1).rstrip("0").rstrip(".")} m</span>' if mk else "") + '</div>')
+    body.append("""<script>
+(function(){const f=document.getElementById('qf'),c=document.getElementById('qc');let u='all';
+function run(){const t=f.value.toLowerCase().trim();let n=0;document.querySelectorAll('.q').forEach(q=>{
+const ok=(u==='all'||q.dataset.u===u)&&(!t||q.textContent.toLowerCase().includes(t));q.style.display=ok?'':'none';if(ok)n++});
+document.querySelectorAll('main h2').forEach(h=>{let e=h.nextElementSibling,v=false;while(e&&e.tagName!=='H2'){if(e.classList.contains('q')&&e.style.display!=='none')v=true;e=e.nextElementSibling}h.style.display=v?'':'none'});
+c.textContent=n+' shown'}
+f.addEventListener('input',run);document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{u=b.dataset.u;
+document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('on',x===b));run()});run()})();
+</script>""")
+    return "\n".join(body)
+
+# ---------- main ----------
+def main():
+    dg = json.loads((ROOT / "tools/dg.json").read_text()) if (ROOT / "tools/dg.json").exists() else {}
+    bodies = {}
+    for key, _ in PAGES:
+        if key in ("pyq", "glossary"): continue
+        bodies[key] = (ROOT / f"src/{key}.html").read_text()
+    bodies["pyq"] = build_pyq()
+
+    # give every diagram figure a stable id, and collect them in order
+    diagrams, seen_dg = [], {}
+    for key, _ in PAGES:
+        if key not in bodies: continue
+        def tag(m, key=key):
+            name = m.group(1); seen_dg[name] = seen_dg.get(name, 0) + 1
+            fid = f"fig-{name}" + (f"-{seen_dg[name]}" if seen_dg[name] > 1 else "")
+            return f'<figure class="dg" id="{fid}" data-dg="{name}"'
+        bodies[key] = re.sub(r'<figure class="dg" data-dg="([A-Za-z0-9_]+)"', tag, bodies[key])
+        for fid, name, inner in re.findall(r'<figure class="dg" id="([^"]+)" data-dg="([^"]+)"[^>]*>(.*?)</figure>', bodies[key], re.S):
+            cap = re.search(r"<figcaption>(.*?)</figcaption>", inner, re.S)
+            diagrams.append((key, fid, name, dg.get(name, {}).get("title", name), html.unescape(re.sub(r"<[^>]+>", "", cap.group(1))).strip() if cap else ""))
+
+    # abbreviations in order of first appearance across pages (page order)
+    first, unknown = {}, {}
+    tok_re = re.compile(r"(?<![\w/.-])(CI/CD|MC/DC|DO-178C|[A-Z][a-z]?[A-Z][A-Za-z0-9]*|[A-Z]{2,}[0-9]*)(?![\w-])")
+    for key, label in PAGES:
+        if key not in bodies: continue
+        for m in tok_re.finditer(text_of(bodies[key])):
+            t = m.group(1)
+            if t in ABBR:
+                if ABBR[t] and t not in first: first[t] = (key, label)
+            elif re.fullmatch(r"[A-Z]{2,6}", t):
+                unknown[t] = unknown.get(t, 0) + 1
+    gl = ['<!--title: Diagrams + abbreviations-->', '<h1 id="top">Every diagram and abbreviation, in order of appearance</h1>',
+          '<p class="lead">Ordered by first appearance as you read the site tab by tab (Overview → Numericals → Diagrams → Units → Answers → PYQ bank). Click a diagram to jump to it.</p>',
+          f'<h2 id="dgs">Diagrams ({len(diagrams)})</h2><div class="tw"><table><tr><th>#</th><th>Diagram</th><th>Where</th><th>Caption / what to remember</th></tr>']
+    lab = dict(PAGES)
+    uniq, also = {}, {}
+    for key, fid, name, title, cap in diagrams:
+        if name in uniq: also[name].append((key, fid))
+        else: uniq[name] = (key, fid, name, title, cap); also[name] = []
+    gl[-1] = gl[-1].replace(f"({len(diagrams)})", f"({len(uniq)} unique)").replace("<th>Where</th>", "<th>First seen</th>")
+    for i, (key, fid, name, title, cap) in enumerate(uniq.values(), 1):
+        if also[name]: cap = cap + " · also in: " + ", ".join(lab[k] for k, _ in also[name])
+        gl.append(f'<tr><td>{i}</td><td><a href="{key}.html#{fid}">{html.escape(title)}</a></td><td>{html.escape(lab[key])}</td><td>{html.escape(cap)}</td></tr>')
+    gl.append(f'</table></div><h2 id="abbr">Abbreviations ({len(first)})</h2><div class="filter"><input id="af" placeholder="Filter abbreviations…"></div>'
+              '<div class="tw"><table id="at"><tr><th>#</th><th>Abbreviation</th><th>Full form</th><th>First seen</th></tr>')
+    for i, (t, (key, label)) in enumerate(first.items(), 1):
+        gl.append(f'<tr><td>{i}</td><td><b>{html.escape(t)}</b></td><td>{html.escape(ABBR[t])}</td><td><a href="{key}.html">{html.escape(label)}</a></td></tr>')
+    gl.append("</table></div><script>document.getElementById('af').oninput=e=>{const t=e.target.value.toLowerCase();"
+              "document.querySelectorAll('#at tr').forEach((r,i)=>{if(i)r.style.display=r.textContent.toLowerCase().includes(t)?'':'none'})}</script>")
+    bodies["glossary"] = "\n".join(gl)
+
+    for key, label in PAGES:
+        body = bodies[key]
+        m = re.match(r"\s*<!--title:\s*(.*?)-->", body)
+        title = m.group(1) if m else label
+        (ROOT / f"{key}.html").write_text(shell(key, title, body, make_toc(body)))
+    print(f"built {len(PAGES)} pages · {len(diagrams)} diagram figures ({len(set(d[2] for d in diagrams))} unique) · {len(first)} abbreviations")
+    if unknown:
+        print("UNKNOWN caps tokens:", " ".join(f"{k}({v})" for k, v in sorted(unknown.items(), key=lambda x: -x[1])))
+
+if __name__ == "__main__":
+    main()

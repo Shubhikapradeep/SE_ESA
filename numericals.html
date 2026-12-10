@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numericals · SE ESA guide</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><a class="t" href="index.html">Overview</a><a class="t on" href="numericals.html">Numericals</a><a class="t" href="diagrams.html">Diagrams</a><a class="t" href="unit1.html">Unit 1</a><a class="t" href="unit2.html">Unit 2</a><a class="t" href="unit3.html">Unit 3</a><a class="t" href="unit4.html">Unit 4</a><a class="t" href="answers.html">Answer templates</a><a class="t" href="pyq.html">PYQ bank</a><a class="t" href="glossary.html">Diagrams + abbreviations</a></div></header>
+<div class="wrap"><nav class="toc"><b>On this page</b><a href="#cc">1. Cyclomatic complexity (McCabe)</a><a class="sub" href="#cc1">PYQ May 2025 (8 marks): IF A = 25 THEN IF B &gt; C THEN A = B ELSE A = C ENDIF ENDIF; Print A; Print B; Print C</a><a class="sub" href="#cc2">PYQ Dec 2025 Set 1 (6 marks): run_calibration</a><a class="sub" href="#cc3">PYQ Dec 2025 Set 2 (6 marks): process_fault_logs</a><a href="#cocomo">2. COCOMO (Basic model)</a><a href="#fp">3. Function points</a><a href="#rel">4. Reliability: MTBF, MTTR, availability</a><a href="#bb">5. Black-box test design: BVA, EP, pairwise</a><a href="#cov">6. Code coverage</a><a href="#metrics">7. Test and quality metrics</a><a href="#agile">8. Agile numbers</a><a href="#semver">9. Semantic versioning, critical path, build order</a></nav><main>
+<!--title: Numericals-->
+<h1>Numericals: every type, with worked past-paper answers</h1>
+<p class="lead">There are only 9 kinds of numerical. Cyclomatic complexity was worth 6 marks in both December 2025 sets. Practise it until it's automatic, then learn the formulas for the rest.</p>
+
+<h2 id="cc">1. Cyclomatic complexity (McCabe)</h2>
+<div class="formula">M = E − N + 2P &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; M = (number of decisions) + 1 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; M = number of regions (planar graph)</div>
+<p>E = edges, N = nodes, P = connected components (1 for one function, 2 if two separate functions are drawn as one graph). M = the number of linearly independent paths = the minimum number of test cases for basis-path or branch coverage.</p>
+
+<h3>Method (write these steps in the exam)</h3>
+<ol>
+<li>Number the statements. Group straight-line code into one node (basic block). Add entry and exit nodes.</li>
+<li>Each <code>if</code>, <code>while</code>, <code>for</code>, <code>case</code> is <b>one decision</b>. Count each atomic condition in <code>&amp;&amp;</code> / <code>||</code> if the question says "atomic conditions".</li>
+<li><code>break</code> goes to the first statement after the loop. <code>return</code> goes to exit. <code>continue</code> goes to the loop test. <b>Draw</b> these edges; don't just count keywords.</li>
+<li>Count E and N, apply E − N + 2. <b>Cross-check</b> with decisions + 1. Showing both methods usually gets the full marks.</li>
+<li>Write the testability comment (1 mark, below).</li>
+</ol>
+<div class="tw"><table>
+<tr><th>M</th><th>Meaning</th><th>Testability comment to write</th></tr>
+<tr><td>1–10</td><td>Simple, low risk</td><td>Few paths, easy to cover fully with M tests</td></tr>
+<tr><td>11–20</td><td>Moderate / complex</td><td>More tests needed, harder to reach every path, consider refactoring</td></tr>
+<tr><td>21–50</td><td>Complex, high risk</td><td>Hard to test thoroughly; split the function</td></tr>
+<tr><td>&gt; 50</td><td>Untestable</td><td>Must refactor</td></tr>
+</table></div>
+<p class="box tip">Your slides use a slightly different scale: 1–10 simple, 10–20 complex, 20–40 very complex, &gt;40 untestable. Either scale is fine as long as you say which one you're using. <b>Limits of CC</b> (slides): it measures control complexity, not data complexity. Nesting is harder to read than CC suggests, and a long flat <code>switch</code> scores high but is easy to read.</p>
+
+<h3 id="cc1">PYQ May 2025 (8 marks): <code>IF A = 25 THEN IF B &gt; C THEN A = B ELSE A = C ENDIF ENDIF; Print A; Print B; Print C</code></h3>
+<figure class="dg" id="fig-cfgA" data-dg="cfgA"><figcaption>Nodes 6, edges 7 (1→2, 1→6, 2→3, 2→4, 3→5, 4→5, 5→6). M = 7 − 6 + 2 = 3 = 2 decisions + 1.</figcaption></figure>
+<p>Independent paths: (1) A ≠ 25 → print; (2) A = 25, B &gt; C; (3) A = 25, B ≤ C. Test data: A=10; A=25, B=5, C=3; A=25, B=1, C=3.</p>
+
+<h3 id="cc2">PYQ Dec 2025 Set 1 (6 marks): <code>run_calibration</code></h3>
+<pre><code>int run_calibration(int max_cycles, float acceptable_error) {
+  int attempts = 0;
+  for (int i = 0; i &lt; max_cycles; i++) {
+    attempts++;
+    if (attempts &gt; 5) { break; }
+    while (read_motor_speed() &lt; 100) { increase_power(); }
+    if (check_error() &lt; acceptable_error) { return 1; }
+  }
+  return 0;
+}</code></pre>
+<figure class="dg" id="fig-cfgB" data-dg="cfgB"><figcaption>10 nodes, 13 edges. M = 13 − 10 + 2 = 5. Decisions: for, if(attempts&gt;5), while, if(check_error) = 4 → 4 + 1 = 5.</figcaption></figure>
+<p><b>(i) Significance (2 marks):</b> CC is the number of linearly independent paths. It gives the minimum number of basis-path tests, flags risky or hard-to-maintain functions, and guides refactoring and review effort.</p>
+<p><b>(iii) Testability (1 mark):</b> CC = 5 is low to moderate, so it's testable with at least 5 cases. But the <code>break</code>, the early <code>return 1</code>, a <code>while</code> loop that runs zero times and the normal loop exit all need explicit tests. <code>read_motor_speed()</code> and <code>check_error()</code> are hardware reads, so stub them (hardware-in-the-loop or a simulator).</p>
+
+<h3 id="cc3">PYQ Dec 2025 Set 2 (6 marks): <code>process_fault_logs</code></h3>
+<pre><code>void process_fault_logs(int max_entries) {
+  int log_ptr = 0;
+  while (log_ptr &lt; max_entries) {
+    int critical_count = 0;
+    for (int i = 0; i &lt; 10; i++) {
+      log_ptr++;
+      if (log_ptr &gt;= max_entries) break;
+      if (read_log_priority(i) == 3) { critical_count++; }
+    }
+    if (critical_count &gt; 0) { trigger_system_shutdown(); }
+  }
+  reset_log_counters();
+}</code></pre>
+<figure class="dg" id="fig-cfgC" data-dg="cfgC"><figcaption>12 nodes, 16 edges. M = 16 − 12 + 2 = 6. Decisions: while, for, if(break), if(priority), if(critical) = 5 → 5 + 1 = 6.</figcaption></figure>
+<p><b>Testability:</b> 6 basis paths is manageable, but nested loops plus a <code>break</code> need tests for empty input (max = 0), early exhaustion (max &lt; 10), priority 3 vs not 3, and shutdown vs no shutdown. CC doesn't count loop repetitions, so add boundary tests on <code>max_entries</code>.</p>
+
+<h3>Slide examples (re-derive these yourself)</h3>
+<ul>
+<li><code>power(x, y)</code>: <code>if (y&lt;0)</code>, <code>while (power!=0)</code>, <code>if (y&lt;0)</code> → 3 decisions → <b>M = 4</b> (slide: E = 16, N = 14).</li>
+<li>Nested <code>while (i&lt;n-1)</code> / <code>while (j&lt;n)</code> / <code>if A[i]&lt;A[j] swap</code> → 3 decisions → <b>M = 4</b> (slide: E = 9, N = 7).</li>
+<li>A graph with 7 nodes and 7 edges (straight line + one loop) → M = 7 − 7 + 2 = <b>2</b>.</li>
+</ul>
+<div class="box trap"><span class="h">Traps</span>
+<ul>
+<li>Two separate functions analysed as one graph with E = 12 and N = 11 → M = 12 − 11 + 2×<b>2</b> = <b>5</b>, not 3.</li>
+<li><code>if (a &gt; 0 &amp;&amp; b &gt; 0)</code> counts as <b>2</b> decisions when atomic conditions are counted. With <code>for</code>, inner <code>if</code> and <code>while</code> also present, that gives 5 predicates → M = 6, not 5.</li>
+<li>"<code>CheckHydraulicStatus()</code> has CC = 15. Is this acceptable?" (PYQ). No for safety-critical code: it's above the usual limit of 10, needs 15 or more basis tests, is hard to reach fully and is error-prone to change. Refactor it into smaller functions.</li>
+</ul></div>
+
+<h2 id="cocomo">2. COCOMO (Basic model)</h2>
+<div class="formula">Effort E = a · (KLOC)<sup>b</sup> person-months &nbsp;&nbsp;|&nbsp;&nbsp; Time T = c · (E)<sup>d</sup> months &nbsp;&nbsp;|&nbsp;&nbsp; People P = E / T</div>
+<div class="tw"><table>
+<tr><th>Mode</th><th>a</th><th>b</th><th>c</th><th>d</th><th>How to recognise it</th></tr>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td><td>Small team, well-understood problem, nominal experience. Example: inventory management</td></tr>
+<tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td><td>Between the two. Example: OS, DBMS</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.20</td><td>2.5</td><td>0.32</td><td>Highest complexity, tight hardware constraints, large experienced team. Example: ATM, device firmware</td></tr>
+</table></div>
+<p><b>Slide worked example:</b> campus event system, 10 KLOC, organic. E = 2.4 × 10<sup>1.05</sup> = 2.4 × 11.22 = <b>26.9 PM</b>. T = 2.5 × 26.9<sup>0.38</sup> = 2.5 × 3.50 = <b>8.7 months</b>. P = 26.9 / 8.7 ≈ <b>3 people</b>. The slide rounds these to 27 PM, 8.8 months and 3 people.</p>
+<p><b>PYQ Dec 2023 (5 marks):</b> small electronic device, large team, complex, needs experienced people, 15,000 LOC.</p>
+<ol>
+<li>Type: <b>Embedded</b> (1 mark). Device software, complex, tight constraints, experienced large team.</li>
+<li>KLOC = 15. E = 3.6 × 15<sup>1.2</sup> = 3.6 × 25.78 = <b>92.8 person-months</b>.</li>
+<li>T = 2.5 × 92.8<sup>0.32</sup> = 2.5 × 4.26 = <b>10.7 months</b>.</li>
+<li>Average staffing = 92.8 / 10.7 ≈ <b>9 people</b>.</li>
+</ol>
+<div class="box tip"><span class="h">Calculator trick</span>x<sup>y</sup> = e<sup>y·ln x</sup>. For example, ln 15 = 2.708 → × 1.2 = 3.250 → e<sup>3.250</sup> = 25.78. Always convert LOC to <b>K</b>LOC first.</div>
+<div class="tw"><table>
+<tr><th>Quick check values</th><th>Organic E / T</th><th>Semi-detached E / T</th><th>Embedded E / T</th></tr>
+<tr><td>10 KLOC</td><td>26.9 / 8.7</td><td>39.6 / 9.1</td><td>57.1 / 9.1</td></tr>
+<tr><td>15 KLOC</td><td>41.2 / 10.3</td><td>62.3 / 10.6</td><td>92.8 / 10.7</td></tr>
+<tr><td>32 KLOC</td><td>91.3 / 13.9</td><td>145.5 / 14.3</td><td>230.4 / 14.3</td></tr>
+<tr><td>50 KLOC</td><td>145.9 / 16.6</td><td>239.9 / 17.0</td><td>393.6 / 16.9</td></tr>
+</table></div>
+
+<h2 id="fp">3. Function points</h2>
+<div class="formula">FP = Σ (count × weight) &nbsp;&nbsp;|&nbsp;&nbsp; Effort = FP ÷ productivity (FP per person-month)</div>
+<div class="tw"><table>
+<tr><th>Component</th><th>What it counts</th><th>Slide example</th></tr>
+<tr><td>EI: External Inputs</td><td>data-input screens / forms</td><td>registration form</td></tr>
+<tr><td>EO: External Outputs</td><td>reports, displays</td><td>event calendar view</td></tr>
+<tr><td>EQ: External Inquiries</td><td>user queries</td><td>search events</td></tr>
+<tr><td>ILF: Internal Logical Files</td><td>the system's own tables</td><td>Events, Users tables</td></tr>
+<tr><td>EIF: External Interface Files</td><td>external shared data</td><td>Google Calendar API</td></tr>
+</table></div>
+<p><b>Slide example:</b> 5 EI × 7 + 3 EO × 5 + 2 EQ × 3 + 4 ILF × 4 + 1 EIF × 3 = 35 + 15 + 6 + 16 + 3 = <b>75 FP</b>. At about 10 FP per person-month that's 7.5 person-months ("7–8 months for one developer").</p>
+<p><b>Practice:</b> 4 average EI, 2 high EO, 3 low EQ, 2 average ILF and 1 low EIF with the slide weight table (EI 7/10/15, EO 5/7/10, EQ 3/4/6, ILF 4/5/7, EIF 3/4/6). FP = 40 + 20 + 9 + 10 + 3 = <b>82 FP</b> → 8.2 person-months.</p>
+<div class="box trap"><span class="h">Weights</span>The slide's worked example doesn't match its own table, and both differ from the standard IFPUG weights (EI 3/4/6, EO 4/5/7, EQ 3/4/6, ILF 7/10/15, EIF 5/7/10). <b>Use whatever weights the question gives.</b> If none are given, write "using the course weight table" and show the multiplication.</div>
+
+<h2 id="rel">4. Reliability: MTBF, MTTR, availability</h2>
+<div class="formula">Availability A = MTBF ÷ (MTBF + MTTR) &nbsp;&nbsp;|&nbsp;&nbsp; Failure rate λ = 1 ÷ MTBF &nbsp;&nbsp;|&nbsp;&nbsp; MTBF = MTTF + MTTR</div>
+<p><b>PYQ Dec 2025 (2 marks):</b> MTBF = 14 days, MTTR = 4 hours.</p>
+<ul>
+<li><b>MTBF (Mean Time Between Failures):</b> the subsystem runs for 14 days on average between failures. Higher is better.</li>
+<li><b>MTTR (Mean Time To Repair/Restore):</b> after a failure it takes 4 hours on average to get it working again. Lower is better. For the pump, that's 4 hours where clinicians must fall back to manual monitoring.</li>
+<li>Same units first: 14 × 24 = 336 h. A = 336 / 340 = <b>98.8%</b>. λ = 1/336 ≈ <b>0.003 failures per hour</b>.</li>
+<li>Comment: 98.8% is about 8.6 hours down per month. That's too low for a safety-critical device. Cut MTTR (fail-safe mode, hot spares) and raise MTBF (fix root causes).</li>
+</ul>
+
+<h2 id="bb">5. Black-box test design: BVA, EP, pairwise</h2>
+<ul>
+<li><b>Boundary Value Analysis (BVA), 2-value form:</b> min − 1, min, max, max + 1. <b>Slide 7-value form:</b> min − 1, min, min + 1, nominal, max − 1, max, max + 1.</li>
+<li><b>PYQ Dec 2025 Set 2 (3 marks):</b> trim request range [−10°, +10°]. The four integer values are <b>−11, −10, +10, +11</b>: accept −10 and +10, reject −11 and +11. Testing 0° adds little, because off-by-one bugs (<code>&lt;</code> vs <code>&lt;=</code>, wrong clamping) only show up at the edges.</li>
+<li><b>Equivalence Partitioning (EP):</b> one value per class, valid and invalid. Age classes &lt;2, [2,17], [18,65], &gt;65 → EP set {1, 10, 40, 70}. BVA across each boundary → {1, 2, 17, 18, 65, 66} (6 values).</li>
+<li><b>Exhaustive vs pairwise:</b> parameters with 4, 3, 2 and 2 values. Exhaustive = 4 × 3 × 2 × 2 = <b>48</b> tests. Pairwise needs at least the product of the two largest, 4 × 3 = <b>12</b>. Pairwise finds about 50–90% of defects with far fewer tests.</li>
+<li><b>Registration form PYQ (4 marks):</b> password must be at least 8 characters. Write test cases with ID, precondition, data, steps and expected result:
+<div class="tw"><table><tr><th>ID</th><th>Data</th><th>Expected</th></tr>
+<tr><td>TC1</td><td>valid email, password "Abcdef1!" (8 chars), confirm matches</td><td>Account created</td></tr>
+<tr><td>TC2</td><td>password "Abcde1!" (7 chars)</td><td>Rejected: "min 8 characters"</td></tr>
+<tr><td>TC3</td><td>confirm password differs</td><td>Rejected: "passwords do not match"</td></tr>
+<tr><td>TC4</td><td>email "abc@" (invalid format)</td><td>Rejected: invalid email</td></tr></table></div></li>
+<li><b>Calculator addition PYQ (5 marks):</b> positive + positive, negative + positive, zero, decimals, very large values (overflow), non-numeric input (rejected), boundary of the maximum representable value. Cover both EP classes and BVA edges.</li>
+</ul>
+
+<h2 id="cov">6. Code coverage</h2>
+<div class="formula">Statement coverage = statements executed ÷ total statements × 100 &nbsp;&nbsp;|&nbsp;&nbsp; Branch (decision) coverage = outcomes exercised ÷ (2 × decisions) × 100</div>
+<ul>
+<li><b>Example:</b> <code>if (x &gt; 0) y = 1; z = y / x;</code> with one test, x = 5. Statement coverage is <b>100%</b>, branch coverage is <b>50%</b>. The untested false branch (x = 0) divides by zero.</li>
+<li><b>Strength order:</b> statement &lt; decision/branch &lt; condition/decision &lt; MC/DC (Modified Condition/Decision Coverage, used in avionics) &lt; path. Branch coverage subsumes statement coverage. Condition coverage alone does <b>not</b> guarantee decision coverage.</li>
+<li><b>Condition vs decision:</b> a condition is atomic (<code>a &gt; 0</code>). A decision is the whole boolean expression (<code>a &gt; 0 &amp;&amp; b &gt; 0</code>). Condition coverage = every atomic condition is both true and false at least once.</li>
+<li><b>Logic error that statement coverage misses (PYQ):</b> <code>if (pressure &gt; LIMIT) alarm(); log();</code> tested only with a high pressure gives 100% statements but never tests the "no alarm" path. A wrong <code>&gt;</code> vs <code>&gt;=</code> at the boundary is only caught by branch tests at the boundary.</li>
+</ul>
+<div class="box key"><span class="h">Why 82% (or even 100%) coverage isn't enough (3-mark PYQ, both sets)</span>
+<ol>
+<li><b>No oracle:</b> coverage shows the code ran, not that the output was checked. A test with no assertions still raises coverage.</li>
+<li><b>Missing code or requirements are invisible:</b> a safety check that was never written has nothing to cover.</li>
+<li><b>Input values and data-dependent faults:</b> running the flow-rate line with typical values misses the zero-flow or overflow case. Example: the alarm-on-battery-death-at-dose-start bug.</li>
+<li><b>Timing, concurrency, hardware, integration</b> and non-functional properties (alarm latency) aren't measured.</li>
+<li>The uncovered 18% may be exactly the error-handling paths. The <b>coverage paradox</b>: once suite size is controlled for, coverage barely predicts how many bugs a suite finds.</li>
+</ol>Better evidence: mutation score, requirement and hazard traceability, BVA and negative tests, fault injection, hardware-in-the-loop (HIL) tests.</div>
+
+<h2 id="metrics">7. Test and quality metrics</h2>
+<div class="tw"><table>
+<tr><th>Metric</th><th>Formula</th><th>Worked example</th></tr>
+<tr><td>Defect leakage (slide calls it "test efficiency")</td><td>defects found in UAT ÷ defects found before UAT × 100</td><td>12 in UAT, 108 before: 12/108 = <b>11.1%</b>. Trap: 12/120 = 10% is wrong</td></tr>
+<tr><td>Fault density</td><td>faults ÷ size (KLOC)</td><td>30 faults in 15 KLOC = 2 per KLOC</td></tr>
+<tr><td>Defect density of modules (slide)</td><td>faults in module ÷ total faults in product</td><td>12 of 60 = 20%</td></tr>
+<tr><td>Failure rate</td><td>1 ÷ MTBF</td><td>MTBF 500 h → 0.002 per hour</td></tr>
+<tr><td>Defect distribution</td><td>% of defects attributed to each SDLC phase</td><td>40% requirements, 30% design …</td></tr>
+<tr><td>Defects per test case</td><td>defects ÷ test cases executed</td><td>PYQ: 5/50 = <b>0.1</b> (10 per 100 tests)</td></tr>
+<tr><td>Defect Removal Efficiency (DRE)</td><td>removed before release ÷ (before + after) × 100</td><td>95 before, 5 after = 95%</td></tr>
+<tr><td>Chained detection</td><td>survivors = N × (1 − p1) × (1 − p2)</td><td>200 defects, inspection 60%, then integration 45%: 200 × 0.4 × 0.55 = <b>44</b></td></tr>
+<tr><td>Halstead volume</td><td>V = N × log2(n)</td><td>N = 120 total, n = 32 distinct: 120 × 5 = <b>600</b></td></tr>
+<tr><td>Review savings</td><td>(before − after) per 100 LOC × size/100</td><td>(4.5 − 0.82) × 100 = <b>368</b> errors in 10 KLOC</td></tr>
+<tr><td>Mean vs percentile</td><td>weighted mean</td><td>0.95×200 + 0.04×1000 + 0.01×30000 = <b>530 ms</b>. The mean hides 30 s timeouts; use p99 or p99.9</td></tr>
+</table></div>
+<p><b>PYQ (5 marks):</b> 50 test cases executed, 5 defects found. <b>Measures</b> are raw counts: 50 tests and 5 defects. <b>Metric</b> = 5/50 = 0.1 defects per test case, a 10% defect yield. It shows how productive the testing run was. It doesn't prove the module is good or bad without knowing severity and coverage.</p>
+<p><b>"Give 3 quantitative test metrics with thresholds" (3 marks):</b> branch coverage ≥ 90% (100% on safety modules) · requirement-to-test traceability 100% · critical open defects = 0 at release · safety-test pass rate 100% · defect leakage &lt; 5% · DRE &gt; 95% · mutation score &gt; 80% · alarm latency p99 &lt; 1 s.</p>
+<div class="box tip"><span class="h">Measure vs metric (frequent 3-mark question)</span>A measure is a single quantitative indication (number of errors = 23). A metric is a quantitative degree to which a system has an attribute, usually a ratio of two measures (errors per KLOC, errors per person-hour). Good metrics are quantitative, understandable, repeatable, economical, language-independent and usable at every stage.</div>
+
+<h2 id="agile">8. Agile numbers</h2>
+<ul>
+<li><b>Burndown:</b> 120 points over 10 days is an ideal burn of 12 per day. On day 6 the ideal remaining is 120 − 72 = 48. Actual remaining is 70, so the team is <b>22 points behind</b> and needs 70 ÷ 4 = <b>17.5 points per day</b>.</li>
+<li><b>Velocity:</b> points completed per sprint. Sprints left = ⌈remaining ÷ velocity⌉. For example, 60 points at 30 per sprint = 2 sprints. Before measurement turned SE into engineering, the answer was "when will it be done? When it's done." After: "velocity 20 points per sprint → 8 weeks".</li>
+<li><b>Story tasks</b> are 4–16 hours. If work doesn't fit the iteration, cut scope; never extend the sprint.</li>
+</ul>
+
+<h2 id="semver">9. Semantic versioning, critical path, build order</h2>
+<ul>
+<li><b>MAJOR.MINOR.PATCH:</b> PATCH = bug fix, MINOR = backward-compatible feature, MAJOR = breaking change. Starting at v3.4.2: dosage fix → 3.4.3, compatible export feature → 3.5.0, label typo → 3.5.1, incompatible API → <b>4.0.0</b>. A MAJOR bump resets MINOR and PATCH to 0.</li>
+<li><b>Release vs version vs revision (PYQ):</b> a release is a version formally distributed to customers. A version has different functionality. A revision only fixes errors.</li>
+<li><b>Critical path</b> = the longest chain of dependent tasks. Its tasks have zero slack, so any delay on it delays the project. Example: A (3 d) → B (5 d) → D (2 d) = 10 d, and A → C (4 d) → D = 9 d. The critical path is A-B-D, and C has <b>1 day of slack</b>. See the <a href="diagrams.html#gantt">Gantt diagram</a>.</li>
+<li><b>Build DAG:</b> a valid build order is any topological order. With edges fetch → compile, fetch → lint, compile → test, dbsetup → test, test → package, the order "fetch, compile, test, dbsetup, …" is <b>invalid</b> because dbsetup must come before test.</li>
+</ul>
+
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides.</p>
+</main></div><script src="diagrams.js"></script></body></html>

@@ -1,0 +1,90 @@
+<!--title: Diagrams-->
+<h1>Every diagram you may be asked to draw</h1>
+<p class="lead">Papers say "with a neat diagram" for SDLC, Waterfall/V, Scrum, project lifecycle, constraint triangle, 4+1, MVC, DFD, the testing tree, the DevOps pipeline and more. In the exam, draw boxes and arrows, label every box, add a one-line caption and write 3–5 explanation points next to it. The CFGs for the numericals are on the <a href="numericals.html#cc">Numericals</a> page.</p>
+
+<h2 id="u1">Unit 1</h2>
+<h3 id="sdlc">SDLC phases</h3>
+<figure class="dg" data-dg="sdlc"><figcaption>Asked as "phases of SDLC with benefits, neat diagram" (7 marks). Benefits: a clear order of work, visibility, a deliverable and review per phase, team coordination, early risk tracking.</figcaption></figure>
+<h3 id="waterfall">Waterfall</h3>
+<figure class="dg" data-dg="waterfall"><figcaption>For "include PM stages / entry and exit criteria" (Dec 2023): write under each box its entry criterion (previous phase signed off), deliverable and owner (BA → architect → developers → QA → ops).</figcaption></figure>
+<h3 id="vmodel">V-model</h3>
+<figure class="dg" data-dg="vmodel"><figcaption>The left side writes the test plans and the right side executes them bottom-up. Tight coupling between them gives early defect detection, traceability and audit evidence. This is the go-to model for medical devices and avionics.</figcaption></figure>
+<h3 id="itinc">Iterative vs incremental</h3>
+<figure class="dg" data-dg="itinc"><figcaption>"Compare iterative and incremental, depict with diagrams" (Dec 2023, 6 marks; May/July 2025, 9–10 marks).</figcaption></figure>
+<h3 id="spiral">Spiral</h3>
+<figure class="dg" data-dg="spiral"><figcaption>Four quadrants repeated per loop. Best for high technical or safety risk and new technology. Needs risk expertise and is heavy to run.</figcaption></figure>
+<h3 id="scrum">Scrum framework</h3>
+<figure class="dg" data-dg="scrum"><figcaption>Draw this for "Scrum with people, events, artifacts" (8–9 marks). Artifacts: product backlog, sprint backlog, increment. Events: sprint, planning, daily scrum, review, retrospective.</figcaption></figure>
+<h3 id="secdlc">Security Development Life Cycle</h3>
+<figure class="dg" data-dg="secdlc"><figcaption>Security added to every SDLC phase (Microsoft SDL style, as in the slides).</figcaption></figure>
+<h3 id="re">Requirements engineering process</h3>
+<figure class="dg" data-dg="reprocess"><figcaption>"Requirements phase in proper sequence + deliverables" (Dec 2023). Deliverables: feasibility report, SRS, RTM, approved requirements baseline.</figcaption></figure>
+<h3 id="change">Change control workflow</h3>
+<figure class="dg" data-dg="change"><figcaption>"Formal change-control workflow for an approved safety requirement" (Dec 2025, 2 marks). Draw it, or write it as 8 numbered steps.</figcaption></figure>
+<h3 id="usecase">Use-case diagram</h3>
+<figure class="dg" data-dg="usecase"><figcaption>Actors outside the system boundary, use cases as ovals. «include» = always performed (base → included). «extend» = optional or conditional (extension → base).</figcaption></figure>
+<h3 id="testtree">Testing tree (broad categorisation)</h3>
+<figure class="dg" data-dg="testtree"><figcaption>"With a diagram, the broad categorisation of software testing" (8 marks); "draw a tree of types of testing" (Dec 2023).</figcaption></figure>
+
+<h2 id="u2">Unit 2</h2>
+<h3 id="triangle">Project constraint triangle</h3>
+<figure class="dg" data-dg="triangle"><figcaption>"Draw and describe; why keep equilibrium; who maintains it" (6 marks). Equilibrium keeps quality intact. The project manager maintains it, with the sponsor agreeing to trade-offs.</figcaption></figure>
+<h3 id="pmlc">Project management life cycle</h3>
+<figure class="dg" data-dg="pmlc"><figcaption>Asked in 6 papers. Add: need for PM (coordination, estimates, risk, communication) and characteristics of large projects (many people, months long, high uncertainty, many stakeholders).</figcaption></figure>
+<h3 id="risk">Risk management</h3>
+<figure class="dg" data-dg="risk"><figcaption>RMMM = Risk Mitigation, Monitoring and Management plan (Dec 2023). Label each risk as project, product or business risk with likelihood and impact.</figcaption></figure>
+<h3 id="gantt">Gantt chart and critical path</h3>
+<figure class="dg" data-dg="gantt"><figcaption>"What is scheduling; how Gantt charts help" (6 marks). They show start, duration, overlap, dependencies and the end date, and make slack and the critical path visible.</figcaption></figure>
+<h3 id="mvc">MVC (Model-View-Controller)</h3>
+<figure class="dg" data-dg="mvc"><figcaption>Asked in 5 papers (6–8 marks). Example: login. The view shows the form, the controller validates and calls <code>User.authenticate()</code>, the model checks the DB and the view shows the result. Benefits: separation of concerns, parallel work, testable logic, multiple views.</figcaption></figure>
+<h3 id="view41">Kruchten 4+1 views</h3>
+<figure class="dg" data-dg="view41"><figcaption>MVC fits the logical view (model classes) and development view (separate modules); scenarios like "user logs in" walk through all views.</figcaption></figure>
+<h3 id="layered">Layered architecture</h3>
+<figure class="dg" data-dg="layered"><figcaption>Also used for "three-tier" questions: presentation, logic, data.</figcaption></figure>
+<h3 id="styles">Pipes-and-filters, client-server, event-driven</h3>
+<figure class="dg" data-dg="styles"><figcaption>Pick-a-pattern questions: draw your choice small, then reject two others in one line each.</figcaption></figure>
+<h3 id="strangler">Strangler pattern (monolith → microservices)</h3>
+<figure class="dg" data-dg="strangler"><figcaption>Dec 2025 asked you to choose between hardening the monolith, migrating to microservices now, or the Strangler pattern. The Strangler pattern is usually the defensible pick for a safety-critical product.</figcaption></figure>
+<h3 id="component">UML component diagram</h3>
+<figure class="dg" data-dg="component"><figcaption>Lab 3 and Unit 2: provided interface (lollipop), required interface (socket), assembly connector, port.</figcaption></figure>
+<h3 id="cohcoup">Cohesion and coupling scales</h3>
+<figure class="dg" data-dg="cohcoup"><figcaption>"List and explain four levels of cohesion" (4 marks): pick Coincidental, Logical, Temporal and Functional, each with an example.</figcaption></figure>
+<h3 id="pump">Refactoring a low-cohesion class</h3>
+<figure class="dg" data-dg="pump"><figcaption>PumpManager PYQ (3 marks): coincidental/logical cohesion (four unrelated reasons to change), tight coupling to hardware, format and network. Fix: single-responsibility classes behind interfaces.</figcaption></figure>
+<h3 id="dfd">Data flow diagrams (levels 0 and 1)</h3>
+<figure class="dg" data-dg="dfd0"><figcaption>Level 0 (context diagram): ONE process (0), external entities as squares, labelled data flows in and out.</figcaption></figure>
+<figure class="dg" data-dg="dfd1"><figcaption>Level 1: split into numbered processes (1.0–6.0), add data stores (D1–D3, open rectangles). Every flow is labelled with data (nouns), never actions. Flows balance with level 0. The railway PYQ follows the same pattern: register, login, book ticket, PNR status, cancel ticket, with stores for Users, Trains and Bookings.</figcaption></figure>
+<h3 id="aiguard">AI guardrails in a safety-critical device</h3>
+<figure class="dg" data-dg="aiguard"><figcaption>Draw this for "where would you run inference / two guardrails / three runtime guardrails" (Dec 2025, 4–6 marks).</figcaption></figure>
+<h3 id="mlsys">ML system vs ML model</h3>
+<figure class="dg" data-dg="mlsys"><figcaption>Sculley's "hidden technical debt" picture: most of an ML system is not the model.</figcaption></figure>
+
+<h2 id="u3">Unit 3</h2>
+<h3 id="cicd">CI/CD pipeline</h3>
+<figure class="dg" data-dg="cicd"><figcaption>Continuous delivery has a manual release gate. Continuous deployment has no gate. A medical or aviation product uses continuous delivery with formal approval.</figcaption></figure>
+<h3 id="devops">DevOps lifecycle (infinity loop)</h3>
+<figure class="dg" data-dg="devops"><figcaption>Asked in 9 papers ("with a neat diagram explain DevOps pipeline", 8–12 marks). Write one line per stage and name tools: Git, Jenkins/GitHub Actions, Maven, JUnit/Selenium, Docker, Kubernetes, Prometheus.</figcaption></figure>
+<h3 id="gitflow">GitFlow branching</h3>
+<figure class="dg" data-dg="gitflow"><figcaption>For "three hospital customers, custom patches, overwritten fixes, unapproved releases" (Dec 2025): release + hotfix branches, a tagged baseline per customer, protected main.</figcaption></figure>
+<h3 id="scm">SCM activities</h3>
+<figure class="dg" data-dg="scm"><figcaption>FCA = functional configuration audit, PCA = physical configuration audit.</figcaption></figure>
+<h3 id="defect">Defect lifecycle</h3>
+<figure class="dg" data-dg="defect"><figcaption>Severity = impact on the system. Priority = urgency of fixing it.</figcaption></figure>
+<h3 id="integration">Integration strategies</h3>
+<figure class="dg" data-dg="integration"><figcaption>Sandwich = both at once, the agile default. The Dec 2025 actuator-stall alarm question: bottom-up first (real sensor/motor module + driver), then top-down end to end.</figcaption></figure>
+<h3 id="inspection">Code inspection procedure</h3>
+<figure class="dg" data-dg="inspection"><figcaption>"Steps of the inspection procedure in proper sequence [10 steps]" (Dec 2023).</figcaption></figure>
+
+<h2 id="u4">Unit 4</h2>
+<h3 id="pentest">Penetration testing</h3>
+<figure class="dg" data-dg="pentest"><figcaption>White-box (full knowledge), black-box (outsider), grey-box (partial knowledge).</figcaption></figure>
+<h3 id="fuzz">Fuzzing loop</h3>
+<figure class="dg" data-dg="fuzz"><figcaption>Mutation-based (alter seeds) vs generation-based (from a grammar). Run continuously in CI.</figcaption></figure>
+<h3 id="maint">Maintenance life cycle</h3>
+<figure class="dg" data-dg="maint"><figcaption>Asked in 6 papers (5–9 marks). Pair it with the four maintenance types and cost factors.</figcaption></figure>
+<h3 id="reeng">Re-engineering process</h3>
+<figure class="dg" data-dg="reeng"><figcaption>Reverse engineering = recover design from code (understand). Re-engineering = rebuild it better (reverse + restructure + forward).</figcaption></figure>
+<h3 id="itil">ITIL service lifecycle (old syllabus)</h3>
+<figure class="dg" data-dg="itil"><figcaption>Only in UE20/UE21 papers. Low priority.</figcaption></figure>
+<h3 id="cmm">CMM maturity levels (old syllabus)</h3>
+<figure class="dg" data-dg="cmm"><figcaption>Only in UE21/UE22 papers. Low priority.</figcaption></figure>

@@ -1,0 +1,4 @@
+tools/*.png
+tools/*.html
+tools/svg/
+.DS_Store

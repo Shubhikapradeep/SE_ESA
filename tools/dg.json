@@ -1,0 +1,174 @@
+{
+ "sdlc": {
+  "title": "SDLC: six phases, each with entry/exit criteria and a deliverable",
+  "text": "SDLC: six phases, each with entry/exit criteria and a deliverable \n 1. Requirements\nSRS, RTM \n 2. Design\narchitecture + detailed design \n 3. Implementation\ncode + unit tests \n 4. Testing\nintegration, system, acceptance \n 5. Deployment\nrelease, install \n 6. Maintenance\ncorrective, adaptive, perfective \n Run through every phase:\nproject management · SCM · QA / reviews\n(feasibility study comes before phase 1) \n  \n  \n  \n  \n  \n next version "
+ },
+ "waterfall": {
+  "title": "Waterfall: sequential, each phase signed off and frozen",
+  "text": "Waterfall: sequential, each phase signed off and frozen \n Requirements\nSRS signed off \n System design\narchitecture doc \n Implementation\nsource code \n Integration + test\ntest report \n Deployment\nrelease \n Maintenance \n Use when: stable, well-known requirements,\nshort project, regulated domain.\nWeak when: requirements change; users see\nworking software only at the end. \n  \n  \n  \n  \n  "
+ },
+ "vmodel": {
+  "title": "V-model: each left-side phase writes the test plan executed on the right",
+  "text": "V-model: each left-side phase writes the test plan executed on the right \n User requirements \n System requirements \n Architecture / HLD \n Detailed design / LLD \n Coding \n Unit testing \n Integration testing \n System testing \n Acceptance testing \n ← Verification (static:\nreviews, inspections) \n Validation (dynamic:\nexecute tests) → \n  \n  \n  \n  \n  \n  \n  \n  \n acceptance test plan \n system test plan \n integration test plan \n unit test plan "
+ },
+ "itinc": {
+  "title": "Incremental adds new parts; iterative refines the whole",
+  "text": "Incremental adds new parts; iterative refines the whole \n Incremental \n Release 1\nmodule A \n Release 2\nA + B \n Release 3\nA + B + C \n Iterative \n Iteration 1\nrough whole system \n Iteration 2\nrefined whole \n Iteration 3\npolished whole \n Incremental: never rework delivered parts · Iterative: revisit and refine everything, leverages learning \n  \n  \n  \n  "
+ },
+ "spiral": {
+  "title": "Spiral (Boehm): every loop = one phase; risk analysis each time round",
+  "text": "Spiral (Boehm): every loop = one phase; risk analysis each time round    1. Determine objectives,  alternatives, constraints  2. Evaluate alternatives;  identify + resolve RISKS (prototype)  3. Develop and test  the next-level product  4. Plan the next iteration  (review with customer)  radius = cumulative  cost; risk falls as  the spiral grows "
+ },
+ "scrum": {
+  "title": "Scrum: one sprint (1-4 weeks) from backlog to increment",
+  "text": "Scrum: one sprint (1-4 weeks) from backlog to increment \n Product\nbacklog \n Sprint planning\n(what + how) \n Sprint\nbacklog \n Sprint\n1-4 weeks \n Potentially\nshippable\nincrement \n Daily scrum, 15 min\ndone / next / blockers \n Sprint review\n(demo to PO) \n Sprint retrospective\nwell / improve \n Roles: Product Owner (owns + orders backlog) · Scrum Master (servant leader, removes blockers) · Developers (self-organising) \n  \n  \n  \n  \n  \n every day \n  \n  \n next sprint "
+ },
+ "reprocess": {
+  "title": "Requirements engineering: iterative, ends in an approved baseline",
+  "text": "Requirements engineering: iterative, ends in an approved baseline \n Feasibility\nGO / NO-GO \n Elicitation\ninterviews, ethnography \n Analysis\nmodel, prioritise\n(MoSCoW), resolve \n Specification\nSRS (IEEE 830) \n Validation\nreviews, prototypes \n Requirements management: baseline + RTM + formal change control (CR → impact → CCB) \n  \n  \n  \n  \n  \n iterate "
+ },
+ "change": {
+  "title": "Formal change control for an approved (safety) requirement",
+  "text": "Formal change control for an approved (safety) requirement \n 1. Change request\nrationale, hazard ref \n 2. Log + ID\nin tracker \n 3. Impact analysis\nvia RTM + safety\nre-assessment \n 4. CCB\ndecision \n 5. Implement on\nbranch with CR ID \n Reject / defer → inform requester \n 6. Verify\nrerun tests + regression \n 7. Update baseline,\nRTM, documents \n 8. Release notes +\ncommunicate; audit trail \n  \n  \n  \n approve \n  \n  \n  \n  "
+ },
+ "usecase": {
+  "title": "Use-case diagram: online exam portal",
+  "text": "Use-case diagram: online exam portal \n Student \n Examiner \n Log in \n Take exam \n View result \n Request re-evaluation \n Create exam \n Evaluate answers \n  \n  \n  \n  \n  \n «include» \n «include» \n «extend»   Online Exam Portal "
+ },
+ "testtree": {
+  "title": "Broad categories of testing (draw this tree)",
+  "text": "Broad categories of testing (draw this tree) \n Testing \n Static = verification\n(no execution) \n Dynamic = validation\n(execute code) \n Reviews,\nwalkthroughs \n Inspections \n Static\nanalysis, SAST \n Black box\nEP, BVA, decision\ntable, state trans. \n White box\nstatement, branch,\npath, CC \n Non-functional\nperformance, load,\nstress, security \n Levels: unit → integration → system → acceptance (alpha, beta, UAT) \n  \n  \n  \n  \n  \n  \n  \n  "
+ },
+ "secdlc": {
+  "title": "Security Development Life Cycle: security in every phase",
+  "text": "Security Development Life Cycle: security in every phase \n 0. Training\nthreat modelling,\nsecure coding \n 1. Requirements\nthreat model + SRA\n→ security reqs \n 2. Design\nattack-surface reduction,\ndefence in depth \n 3. Implementation\nban unsafe APIs,\nstatic analysis \n 4. Verification\ndynamic analysis, fuzzing \n 5. Release\nFinal Security Review,\nincident response plan \n 6. Response\nservice + patch \n  \n  \n  \n  \n  \n  "
+ },
+ "triangle": {
+  "title": "Triple constraint: change one side and the others must give",
+  "text": "Triple constraint: change one side and the others must give   SCOPE (features)  TIME (schedule)  COST (budget)  QUALITY  (the hidden 4th side)  PM owns the balance.  Fixed deadline → cut scope  or add cost (contractors).  Squeeze all three → quality  slips: defects, rework. "
+ },
+ "pmlc": {
+  "title": "Project management life cycle",
+  "text": "Project management life cycle \n 1. Initiation\ncharter, feasibility,\nstakeholders \n 2. Planning\nWBS, estimates, schedule,\nrisk plan, RACI \n 3. Execution\nbuild, team, comms \n 5. Closure\nhandover, lessons,\nrelease resources \n 4. Monitoring + control (runs alongside)\ntrack vs baseline, critical path, change control \n  \n  \n  \n  \n  "
+ },
+ "risk": {
+  "title": "Risk management process (continuous loop)",
+  "text": "Risk management process (continuous loop) \n 1. Identify\nproject / product / business\nrisks → risk register \n 2. Analyse\nlikelihood (H/M/L) ×\nimpact (H/M/L) \n 3. Plan\navoid / minimise /\ncontingency \n 4. Monitor\nwatch indicators, reassess every sprint \n  \n  \n  \n  "
+ },
+ "gantt": {
+  "title": "Gantt chart with critical path",
+  "text": "Gantt chart with critical path   0   1   2   3   4   5   6   7   8   9   10   11  Requirements   Design   Backend   Frontend    slack  Testing   Deployment   weeks → · blue = critical path (zero slack): Req → Design → Backend → Testing → Deploy = 11 weeks "
+ },
+ "mvc": {
+  "title": "MVC: Model = data + rules, View = UI, Controller = handles input",
+  "text": "MVC: Model = data + rules, View = UI, Controller = handles input \n User \n View\nrenders UI (login page) \n Controller\nvalidates input, calls model \n Model\ndata + business logic (User,\nauthenticate()), talks to DB \n  \n user action (submit) \n select view \n update / query \n notify / data "
+ },
+ "view41": {
+  "title": "Kruchten 4+1 view model",
+  "text": "Kruchten 4+1 view model \n +1 Scenarios\n(use cases tie\nthe views together) \n Logical view\nfunctionality for end users\nclass / object diagrams \n Development view\nmodules for programmers\ncomponent / package diagrams \n Process view\nconcurrency, performance\nfor integrators: activity, sequence \n Physical view\nhardware mapping for sys eng.\ndeployment diagram \n  \n  \n  \n  "
+ },
+ "layered": {
+  "title": "Layered style: each layer only calls the one below",
+  "text": "Layered style: each layer only calls the one below \n Presentation (UI) \n Business / application logic \n Persistence / data access \n Database \n + separation of concerns,\n  swap a layer, testable\n− overhead per layer\nExamples: OSI / TCP-IP stack,\nbanking (audit + security\nboundaries per layer) \n  \n  \n  "
+ },
+ "styles": {
+  "title": "Three more styles to sketch in 30 seconds",
+  "text": "Three more styles to sketch in 30 seconds \n Pipes and filters (compiler, weather data) \n source \n lexer \n parser \n code gen \n output \n Client-server (email, online banking) \n client \n client \n server \n DB \n Event-driven (Node.js) \n producer \n event\nbus \n consumer \n pipe \n  \n  \n  \n  \n  \n  \n publish \n subscribe "
+ },
+ "strangler": {
+  "title": "Strangler pattern: migrate a monolith one feature at a time",
+  "text": "Strangler pattern: migrate a monolith one feature at a time \n Clients \n Facade / API gateway\nroutes each request \n Legacy monolith\n(shrinks over time) \n New microservices\neach owns its data \n Anti-corruption\nlayer (translate) \n Incremental + reversible: the system keeps running; flip routes back if a new service misbehaves \n  \n old features \n migrated features \n  \n  "
+ },
+ "component": {
+  "title": "UML component diagram: provided (ball) and required (socket) interfaces",
+  "text": "UML component diagram: provided (ball) and required (socket) interfaces                «component»  OrderService  «component»  PaymentService  IOrder  (provided)  requires IPayment  provides IPayment  Ball inside socket = assembly connector. Dashed «use» arrow = usage dependency. Port = small square on the boundary. "
+ },
+ "cohcoup": {
+  "title": "Cohesion and coupling scales",
+  "text": "Cohesion and coupling scales  Cohesion (within a module): weakest → strongest   Coincidental   Logical   Temporal   Procedural   Communicational   Sequential   Functional  Coupling (between modules): tightest (bad) → loosest (good)   Content   Common   External   Control   Stamp   Data  Mnemonic (weak → strong): \"Coincidentally Lazy Tigers Prefer Comfy Sofas, Fine\" = C L T P C S F · Goal: HIGH cohesion, LOW coupling "
+ },
+ "pump": {
+  "title": "Refactor a low-cohesion, tightly-coupled class (PumpManager PYQ)",
+  "text": "Refactor a low-cohesion, tightly-coupled class (PumpManager PYQ) \n PumpManager\n(before)\n• readVoltage()\n• calcFlowRate()\n• toCSV()\n• sendOverWiFi() \n PumpMonitor\nthin coordinator \n SensorReader\nbehind IMotorSensor \n FlowCalculator\npure function, easy test \n LogFormatter (CSV) \n LogTransport\nbehind ILogSender (Wi-Fi) \n split \n  \n  \n  \n  "
+ },
+ "dfd0": {
+  "title": "DFD level 0 (context): hotel reservation system",
+  "text": "DFD level 0 (context): hotel reservation system \n Guest \n Admin \n 0\nHotel Reservation\nSystem \n search, booking, payment \n availability, confirmation, invoice \n rooms, rates, login \n booking + occupancy reports "
+ },
+ "dfd1": {
+  "title": "DFD level 1: hotel reservation system",
+  "text": "DFD level 1: hotel reservation system \n Guest \n Admin \n 1.0 Register /\nlog in \n 2.0 Search\nrooms \n 3.0 Book\nroom \n 4.0 Process\npayment \n 5.0 Manage\nrooms + rates \n 6.0 Generate\nreports \n Guests \n Rooms \n Bookings \n details \n  \n criteria \n availability \n room chosen \n mark booked \n  \n amount \n payment / receipt \n room data \n  \n  \n reports "
+ },
+ "aiguard": {
+  "title": "AI in a safety-critical device: the model only suggests",
+  "text": "AI in a safety-critical device: the model only suggests \n Sensors\nflow, pressure \n Deterministic controller\npre-set profiles,\nthreshold alarms (baseline) \n Safety envelope\nhard limits, rate-of-change\nclamp (doer-checker) \n Actuator\n(pump motor) \n AI predictor\non-device or hybrid;\nshadow mode first \n Clinician confirms\n(human in the loop),\nsmall + reversible steps \n Watchdog: if AI fails → controller continues alone \n  \n  \n  \n  \n suggests \n approved change "
+ },
+ "mlsys": {
+  "title": "The ML model is a small box inside a large system (hidden technical debt)",
+  "text": "The ML model is a small box inside a large system (hidden technical debt) \n Data collection \n Data verification \n Feature extraction \n Configuration \n ML model \n Serving infra \n Monitoring (drift) \n Resource mgmt \n Analysis tools  "
+ },
+ "cicd": {
+  "title": "CI/CD pipeline: every commit is built, tested and packaged",
+  "text": "CI/CD pipeline: every commit is built, tested and packaged \n Commit / PR \n Build\ncompile, lint \n Unit tests\n+ SAST, secrets \n Integration +\nregression tests \n Versioned artifact\n+ SBOM \n Staging\nsystem + DAST \n Release\ngate? \n Production\ncanary rollout \n Monitor\nrollback on alerts \n  \n  \n  \n  \n  \n  \n approve \n  \n feedback \n fail → fix (never break main) "
+ },
+ "devops": {
+  "title": "DevOps lifecycle: one continuous loop",
+  "text": "DevOps lifecycle: one continuous loop    PLAN  CODE  BUILD  TEST  RELEASE  DEPLOY  OPERATE  MONITOR  DEV  OPS  Pillars: collaboration · affinity · tools · scaling. DevSecOps = security checks at every stage (shift left). "
+ },
+ "gitflow": {
+  "title": "GitFlow branching (multi-version product with patches)",
+  "text": "GitFlow branching (multi-version product with patches)  main  hotfix/*  release/*  develop  feature/*                            v1.0.0  v1.1.0  v1.1.1  Release branches isolate versions; hotfixes patch main and merge back to develop; protect main (PR + review + green CI). "
+ },
+ "scm": {
+  "title": "SCM: four core activities around a controlled baseline",
+  "text": "SCM: four core activities around a controlled baseline \n SCM plan + CCB\nbaselines in a repository \n Identification\nwhich items are CIs, naming,\nversions, baselines \n Version + change control\nwho may change what;\nCR → impact → CCB \n Status accounting\nrecord + report the state\nof every CI and change \n Configuration audit\ndoes the build match what\nwas approved? (FCA / PCA) \n  \n  \n  \n  "
+ },
+ "defect": {
+  "title": "Defect / bug lifecycle (slide version)",
+  "text": "Defect / bug lifecycle (slide version) \n Discover \n Report \n Validate \n Analyse\nseverity + priority \n Assign \n Fix \n Verify \n Close \n Release \n  \n  \n  \n  \n  \n  \n  \n passes \n  \n fails → reopen \n invalid / duplicate → reject "
+ },
+ "integration": {
+  "title": "Integration strategies: top-down needs stubs, bottom-up needs drivers",
+  "text": "Integration strategies: top-down needs stubs, bottom-up needs drivers \n M1 (UI / main) \n M2 \n M3 \n M4 (DB) \n M5 \n M6 (sensor) \n TOP-DOWN ↓\nstart at M1;\nSTUBS stand in\nfor M2, M3 …\nUI flaws found early \n BOTTOM-UP ↑\nstart at M4-M6;\nDRIVERS call them\nreal hardware/data\nchecked early \n  \n  \n  \n  \n  "
+ },
+ "inspection": {
+  "title": "Code inspection procedure (formal, moderator-led)",
+  "text": "Code inspection procedure (formal, moderator-led) \n 1. Plan, pick\nwork product \n 2. Assign roles\nmoderator, author,\nreader, inspectors \n 3. Distribute code\n+ checklist \n 4. Overview /\nkick-off \n 5. Individual\npreparation \n 6. Inspection\nmeeting \n 7. Log + classify\ndefects (no fixing) \n 8. Author\nreworks \n 9. Follow-up\nverify fixes \n 10. Close, record\nmetrics \n  \n  \n  \n  \n  \n  \n  \n  \n  "
+ },
+ "pentest": {
+  "title": "Penetration testing process",
+  "text": "Penetration testing process \n Reconnaissance\npublic info \n Scanning\nNmap, ports \n Vulnerability\nassessment \n Exploitation\nMetasploit \n Report\n+ fixes \n  \n  \n  \n  "
+ },
+ "fuzz": {
+  "title": "Coverage-guided fuzzing loop (AFL++, libFuzzer)",
+  "text": "Coverage-guided fuzzing loop (AFL++, libFuzzer) \n Seed corpus\nvalid inputs \n Mutate / generate\nmalformed inputs \n Run target under\nsanitiser (ASan) \n Crash /\nhang? \n Save input → bug report \n New code covered?\nkeep input in corpus \n  \n  \n  \n yes \n coverage info \n feedback "
+ },
+ "maint": {
+  "title": "Software maintenance life cycle",
+  "text": "Software maintenance life cycle \n 1. Request /\nincident logged \n 2. Classify + prioritise\ncorrective / adaptive /\nperfective / preventive \n 3. Impact analysis\n(SCM, RTM) \n 4. Approve + plan\n(CCB) \n 5. Modify design\n+ code \n 6. Regression +\nacceptance test \n 7. Release +\nupdate docs/config \n 8. Monitor,\nclose request \n  \n  \n  \n  \n  \n  \n  \n  "
+ },
+ "reeng": {
+  "title": "Software re-engineering: six-activity cyclic model",
+  "text": "Software re-engineering: six-activity cyclic model \n 1. Inventory analysis\ncatalogue apps, pick\ncandidates \n 2. Document\nrestructuring \n 3. Reverse engineering\nrecover design from code \n 4. Code refactoring \n 5. Data refactoring \n 6. Forward engineering\nrebuild in better form \n  \n  \n  \n  \n  \n  "
+ },
+ "itil": {
+  "title": "ITIL v3 service lifecycle (old syllabus)",
+  "text": "ITIL v3 service lifecycle (old syllabus) \n Service strategy\nwhat + for whom \n Service design\nSLAs, capacity, availability \n Service transition\nchange, release, deploy \n Service operation\nincident, problem, request \n Continual service\nimprovement (CSI) \n  \n  \n  \n  \n  "
+ },
+ "cmm": {
+  "title": "CMM: five maturity levels (old syllabus)",
+  "text": "CMM: five maturity levels (old syllabus) \n 1 Initial\nad hoc, heroics \n 2 Repeatable\nbasic PM, tracking \n 3 Defined\nstandard org process \n 4 Managed\nquantitative control \n 5 Optimising\ncontinuous improvement \n  \n  \n  \n  "
+ },
+ "cfgA": {
+  "title": "CFG: IF A = 25 … (May 2025 PYQ) → M = 7 − 6 + 2 = 3",
+  "text": "CFG: IF A = 25 … (May 2025 PYQ) → M = 7 − 6 + 2 = 3 \n A = 25 ? \n B > C ? \n A = B \n A = C \n end inner IF \n Print A, B, C → end \n T \n T \n F \n  \n  \n  \n F "
+ },
+ "cfgB": {
+  "title": "CFG: run_calibration (Dec 2025 Set 1) → M = 13 − 10 + 2 = 5",
+  "text": "CFG: run_calibration (Dec 2025 Set 1) → M = 13 − 10 + 2 = 5 \n attempts = 0; i = 0 \n for: i < max_cycles ? \n attempts++; attempts > 5 ? \n while: speed < 100 ? \n increase_power() \n check_error() < acceptable ? \n return 1 \n i++ \n return 0 \n exit \n  \n T \n F \n T \n  \n F \n T \n F \n  \n F \n break \n next iteration \n  "
+ },
+ "cfgC": {
+  "title": "CFG: process_fault_logs (Dec 2025 Set 2) → M = 16 − 12 + 2 = 6",
+  "text": "CFG: process_fault_logs (Dec 2025 Set 2) → M = 16 − 12 + 2 = 6 \n log_ptr = 0 \n while: log_ptr < max ? \n critical = 0; i = 0 \n for: i < 10 ? \n log_ptr++; ptr >= max ? \n priority(i) == 3 ? \n critical++ \n i++ \n critical > 0 ? \n shutdown() \n reset_log_counters() \n exit \n  \n T \n F \n  \n T \n F \n T (break) \n F \n T \n F \n  \n  \n T \n F \n  \n  "
+ }
+}

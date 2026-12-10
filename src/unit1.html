@@ -1,0 +1,169 @@
+<!--title: Unit 1-->
+<h1>Unit 1: SE basics, SDLC, Agile, requirements, testing intro</h1>
+<p class="lead">Unit 1 usually makes up Question 1 of the paper (≈25 marks): choose and justify a lifecycle, write an RTM, write testable requirements, plan test levels and critique user stories.</p>
+
+<h2 id="intro">What SE is and why it exists</h2>
+<ul>
+<li><b>Software</b> = programs + documentation + configuration data needed to run them. <b>Software product</b> = built and maintained for a user base. Generic (sold to anyone) vs custom/bespoke (one customer). System software vs application software.</li>
+<li><b>Software engineering</b> = "the application of a systematic, disciplined, quantifiable approach to the development, operation and maintenance of software" (IEEE).</li>
+<li><b>Software crisis</b> (1968 NATO conference): projects over budget and late, low quality, not meeting requirements, hard to maintain, sometimes never delivered. Roots: complexity, expectations, change. The Standish Group found about 66% of projects partially or totally fail; only 1 in 3 truly succeeds.</li>
+<li><b>Drivers of SE</b> (6-mark PYQ: "list four"): software is expensive; life- and mission-critical software; heterogeneity (distributed systems); security and trust; scale; business and social change. Industrial-strength software must be operational, maintainable, portable, documented and nearly bug-free.</li>
+<li><b>Quality attributes, FLURPS:</b> Functionality, Localizability, Usability, Reliability, Performance, Security/Supportability.</li>
+<li><b>Failure cases</b> to cite: Ariane 5 (reused code overflowed), Boeing 737 MAX, Therac-25, Knight Capital, Heartbleed, CrowdStrike.</li>
+</ul>
+<h3 id="crowdstrike">Case study: CrowdStrike (July 2024)</h3>
+<p>A Falcon content update with a corrupted file was pushed to every customer at once. 8.5M Windows machines crashed; Delta cancelled more than 7,000 flights (≈ $550M loss).</p>
+<div class="two"><div class="box trap"><span class="h">What went wrong</span>Inadequate staging and testing · no canary or phased rollout · config changes treated as less risky than code (no CCB, no impact analysis) · no integrity check on the upstream file · weak monitoring, no automatic rollback.</div>
+<div class="box key"><span class="h">How to avoid it</span>Canary releases + feature flags · automated tests against real configs in CI · classify changes by <b>risk</b>, not type · release-readiness gates (coverage, fault injection, security scans) · telemetry + automatic rollback · semantic versioning + release branches.</div></div>
+
+<h2 id="sdlc">SDLC models</h2>
+<p>A <b>software process</b> is a structured set of activities. Each activity has <b>entry criteria, tasks, deliverables, exit criteria, an owner, dependencies and constraints</b> (that's ETVX thinking). Configuration and change management run through all of it. Levels of abstraction: requirements = what · architecture = high-level how · design = mid-level how · code = low-level how.</p>
+<figure class="dg" data-dg="sdlc"></figure>
+<div class="tw"><table>
+<tr><th>Model</th><th>Idea</th><th>Best when</th><th>Advantages</th><th>Limitations</th></tr>
+<tr><td>Waterfall</td><td>Sequential, non-overlapping phases, each signed off and frozen; each produces a document</td><td>Stable, well-known requirements; short projects; regulated domains</td><td>Simple; clear phases and deliverables; easy to manage and track; good documentation</td><td>Can't absorb change; working software only at the end; testing late; high risk on long projects</td></tr>
+<tr><td>V-model</td><td>Waterfall plus a matching test level for each development phase; test design starts early</td><td>Safety-critical work that needs verification evidence and traceability</td><td>Early test planning; traceability; defects found in specs/design; higher success rate</td><td>Rigid; no early prototype; a change ripples into test documents</td></tr>
+<tr><td>Incremental</td><td>Deliver the system in parts; each increment adds features</td><td>Core requirements clear, early delivery wanted (e.g. a banking app with login first)</td><td>Early value; easier testing of small pieces; lower initial cost; customer feedback per release</td><td>Needs a good up-front architecture; total cost can be higher; integration issues</td></tr>
+<tr><td>Iterative</td><td>Build a rough whole, refine it every iteration</td><td>Requirements partly unknown</td><td>Leverages learning; risk found early</td><td>Rework; hard to estimate; architecture drift</td></tr>
+<tr><td>Prototype</td><td>Build a throwaway or evolving mock to clarify requirements</td><td>Unclear UI or requirements</td><td>Users see something early; reduces misunderstanding</td><td>Users may think the prototype is the product; scope creep</td></tr>
+<tr><td>Spiral (Boehm)</td><td>Each loop: objectives → risk analysis/prototype → develop and test → plan next</td><td>High technical or safety risk, new technology</td><td>Risks addressed early; allows change</td><td>Complex, costly; needs risk expertise</td></tr>
+<tr><td>Agile (Scrum, XP)</td><td>Short iterations, working software, customer collaboration</td><td>Changing requirements, close customer</td><td>Fast feedback, adaptability</td><td>Weak formal documentation and pre-delivery analysis for critical systems; hard for large distributed teams</td></tr>
+</table></div>
+<div class="two">
+<div class="box"><span class="h">Iterative vs incremental (9–10 mark PYQ)</span>
+<b>Iterative:</b> revisit and refine everything · focus on details · leverages learning.<br><b>Incremental:</b> never changes what's already delivered · focuses on what isn't built yet · doesn't reuse experience.<br>In practice most projects are both: iterative and incremental.</div>
+<div class="box"><span class="h">Verification vs validation in the V-model</span><b>Verification</b> = "are we building the product right?" Static checks against the spec: reviews, walkthroughs, inspections, desk-checking. Done by QA.<br><b>Validation</b> = "are we building the right product?" Dynamic: executes code against user needs (black box, system, acceptance). Done by the testing team.</div></div>
+<div class="box key"><span class="h">"Choose an SDLC model" (Dec 2025, 4–10 marks)</span>For a medical pump or aircraft controller pick the <b>V-model</b>, or a <b>hybrid: V-model outer shell with agile iterations inside</b>. Reasons tied to the context: (1) regulators need documented verification evidence at every stage; (2) late defects are catastrophic, so early test planning and reviews pay off; (3) traceability from hazards → requirements → tests. <b>Discarded:</b> pure Waterfall (testing too late, can't absorb the AI-feature change; fix: add per-phase reviews and early test plans). Pure Scrum (weak up-front safety analysis and documentation; fix: add a hazard-analysis sprint 0 and a formal design baseline per release).<br><b>Verification per stage:</b> requirements → requirement reviews + acceptance test plan · high-level design/architecture → design inspection + system and integration test plans · detailed design/implementation → code review, static analysis, unit test plan.</div>
+<figure class="dg" data-dg="vmodel"></figure>
+<p><b>Scenario PYQ (Dec 2024):</b> a CRM where requirements are signed off, then design, then code, then test, then deploy, new features are deferred to the next release, and the team can't go back to coding during testing. That's the <b>Waterfall model</b>: sequential, frozen phases, no going back.</p>
+
+<h3 id="product">Product lifecycle</h3>
+<p>UX view (slides): Brainstorm → Define → Design (wireframes, prototypes) → Test (alpha internal, beta external) → Launch → cycle back for the next version. For "four stages", merge brainstorm and define into Discovery: <b>Discovery → Design → Test → Launch/evolve</b>. Market view: Introduction → Growth → Maturity → Decline. Related lifecycles: PMLC (project management) and SMLC (software maintenance).</p>
+
+<h3 id="secdlc">Security Development Life Cycle (SecDLC)</h3>
+<figure class="dg" data-dg="secdlc"></figure>
+
+<h3 id="4ps">The 4 Ps (4-mark PYQ)</h3>
+<ul>
+<li><b>People:</b> team, stakeholders (sponsors, clients, users, vendors), project manager. Collaboration and leadership drive success.</li>
+<li><b>Process:</b> methodology (agile to waterfall), lifecycle (initiation → closure), change management.</li>
+<li><b>Product:</b> the deliverable: defined scope, quality, managed boundaries.</li>
+<li><b>Project (environment):</b> internal culture and policy, external market and regulation, risk management.</li>
+</ul>
+
+<h2 id="agile">Agile, Scrum, XP, Lean</h2>
+<h3>Agile Manifesto: 4 values (we value the left more)</h3>
+<ol><li><b>Individuals and interactions</b> over processes and tools</li><li><b>Working software</b> over comprehensive documentation</li><li><b>Customer collaboration</b> over contract negotiation</li><li><b>Responding to change</b> over following a plan</li></ol>
+<p><b>Five principles (slides):</b> customer involvement · incremental delivery · people, not process · embrace change · maintain simplicity. Agile is an umbrella of values, not a process. Its methods include XP, Scrum, FDD, DSDM and RUP. <b>Main goal:</b> deliver working, valuable software early and continuously, adapting to change.</p>
+<p><b>Lean-agile principles (9-mark PYQ):</b> eliminate waste (partially done work, extra features, handoffs, waiting, defects) · amplify learning · decide as late as possible · deliver as fast as possible · empower the team · build integrity in · see the whole. Lean aims to <b>eliminate waste</b>.</p>
+
+<h3 id="scrum">Scrum</h3>
+<figure class="dg" data-dg="scrum"></figure>
+<div class="tw"><table>
+<tr><th>Element</th><th>Details (2 marks each in PYQs)</th></tr>
+<tr><td>Product Owner</td><td>Owns and orders the product backlog, represents the customer, accepts or rejects work</td></tr>
+<tr><td>Scrum Master</td><td>Servant leader who makes sure Scrum is followed, removes blockers, facilitates events, shields the team</td></tr>
+<tr><td>Development team</td><td>Self-organising, cross-functional, builds the increment</td></tr>
+<tr><td>Product backlog</td><td>Ordered list of everything the product needs: user stories, features, bugs, technical work, with estimates</td></tr>
+<tr><td>Sprint backlog</td><td>Items picked for this sprint plus the plan to deliver them. <b>Primary planning document of a sprint</b></td></tr>
+<tr><td>Increment</td><td>Potentially shippable working software at the end of every sprint (meets the Definition of Done)</td></tr>
+<tr><td>Sprint</td><td>Time-box of 1–4 weeks</td></tr>
+<tr><td>Sprint planning</td><td>30–60 min (the slides say biweekly): what can be delivered, and how. Produces the sprint backlog</td></tr>
+<tr><td>Daily scrum / stand-up</td><td>15 min: what I did yesterday, what I'll do today, blockers</td></tr>
+<tr><td>Sprint review</td><td>Demo the increment to the PO and stakeholders, get feedback</td></tr>
+<tr><td>Sprint retrospective</td><td>Team inspects its own <b>process</b>: what went well, what to improve, action items</td></tr>
+</table></div>
+<p><b>Agile pros:</b> fast feedback, adaptability, customer satisfaction. <b>Cons:</b> weak for critical systems needing pre-delivery analysis, large distributed teams, heavy documentation and regulatory needs; risk of scope creep.</p>
+
+<h3>XP: 12 practices</h3>
+<p>Planning game · simple design (spikes) · <b>TDD</b> · coding standards · refactoring · pair programming (pilot and navigator) · collective code ownership · continuous integration · small releases · system metaphor · on-site customer · sustainable pace.</p>
+
+<h3 id="invest">User stories and INVEST</h3>
+<p>Format: <i>As a &lt;persona&gt;, I want &lt;goal&gt; so that &lt;benefit&gt;.</i></p>
+<div class="tw"><table>
+<tr><th>Letter</th><th>Meaning</th><th>Violation example (slides)</th></tr>
+<tr><td>I: Independent</td><td>Self-contained</td><td>"Register for events" that depends on the "create profile" story</td></tr>
+<tr><td>N: Negotiable</td><td>A starting point, not a contract</td><td>"Must receive SMS for every registration" (too rigid)</td></tr>
+<tr><td>V: Valuable</td><td>Delivers value to the user</td><td>"Show the college logo on the home screen"</td></tr>
+<tr><td>E: Estimable</td><td>Clear enough to size</td><td>"App loads extremely fast and secure"</td></tr>
+<tr><td>S: Small</td><td>Fits in one iteration</td><td>"View events, register and see history" in one story</td></tr>
+<tr><td>T: Testable</td><td>Has acceptance criteria</td><td>"App is fun and easy to use"</td></tr>
+</table></div>
+<p><b>Dec 2025 PYQ (pick 3 of 6):</b></p>
+<ul>
+<li><b>Story 1</b> "As a user I want logs so we can debug later": vague persona ("user"), <b>not Valuable or Testable</b>. Which logs, what is the acceptance criterion?</li>
+<li><b>Story 2</b> "immediate alarms and automatic trim adjustments": <b>not Small</b> (two features), <b>not Estimable or Testable</b> ("immediate" isn't defined), and it's a safety issue.</li>
+<li><b>Story 4</b> "upload to AMRS whenever Wi-Fi available": <b>not Testable</b> (no latency or retry criteria), and it depends on the AMRS API (<b>not Independent</b>).</li>
+<li><b>Story 5</b> "fancy UI that shows everything": not Small, Estimable or Testable, and the value is unclear.</li>
+<li>Stories 3 and 6 are reasonably good. Just add acceptance criteria.</li>
+</ul>
+
+<h2 id="re">Requirements engineering</h2>
+<p>A <b>requirement</b> is a property the software must exhibit to solve a problem. It states externally visible behaviour (<b>what</b>, not how). Requirement errors are the most expensive to fix, and the cost of repair rises steeply over time.</p>
+<figure class="dg" data-dg="reprocess"></figure>
+<ul>
+<li><b>Feasibility study</b> (7-mark PYQ): a short, low-cost study <b>before</b> the project starts, ending in GO or NO-GO. Covers technical, economic (cost/benefit), operational, schedule and legal feasibility, plus market, scope, high-level solution, risks, assumptions and alternatives.</li>
+<li><b>Elicitation:</b> interviews (open, closed), facilitated meetings, role-play, prototypes, <b>ethnography</b> (observe real work, e.g. Flipkart delivery ride-alongs that found address and cash-on-delivery problems GPS data couldn't show), personas, scenarios (active techniques) · questionnaires, documents, use cases, workflow analysis (passive techniques). Problems: domain jargon, <b>tacit knowledge</b>.</li>
+<li><b>Analysis</b> (6-mark PYQ "process of requirement analysis"): classify and cluster · model (fishbone, use cases) · resolve conflicts and negotiate · prioritise with <b>MoSCoW</b> (Must, Should, Could, Won't) · identify risks · build vs buy (COTS).</li>
+<li><b>Specification:</b> SRS (Software Requirements Specification), IEEE 830.</li>
+<li><b>Validation:</b> right problem? Reviews, prototyping, model validation, acceptance-criteria checks. <b>Verification</b> of requirements = are they specified correctly?</li>
+<li><b>Management:</b> the SRS becomes the baseline, tracked through the RTM, with formal change control.</li>
+</ul>
+<div class="box tip"><span class="h">Definitions (4–5 mark PYQ)</span><b>Requirement analysis:</b> the process of studying, refining, modelling, prioritising and resolving conflicts in elicited needs to understand exactly what the system must do. <b>Requirements specification:</b> documenting the agreed requirements precisely, unambiguously and verifiably (the SRS) as the basis for design, testing and contract.</div>
+
+<h3 id="frnfr">FR, NFR, security requirements</h3>
+<ul>
+<li><b>Functional:</b> services and behaviour for given inputs ("send a confirmation email whenever an order is placed"). Can also state what the system must not do.</li>
+<li><b>Non-functional:</b> qualities and constraints. Often system-wide and architecture-shaping. Types: <b>product</b> (speed, reliability), <b>organisational</b> (process standards), <b>external</b> (legislation, interoperability). NFR metrics: transactions/s, response time, MB, training time, MTTF, availability, time to restart, % target-dependent statements.</li>
+<li><b>User vs system vs domain requirements:</b> natural language for customers vs detailed and structured vs from the domain (e.g. IEC 60601 for medical electrical equipment).</li>
+<li><b>Security requirements</b> come from a Security Risk Assessment (assets → threats → likelihood × impact → mitigations) and become SMART objectives (Specific, Measurable, Achievable, Relevant, Time-bound): e.g. "encrypt backups with AES-256 by Q3", "max 5 login attempts per hour".</li>
+</ul>
+<p><b>Properties of a good requirement:</b> concise (one property), clear, unambiguous, <b>verifiable/measurable</b>, feasible, traceable, consistent, complete. <b>Slide transformations:</b> "screens appear quickly" → "any screen appears within 2 s"; "user friendly" → "menu-driven UI with dialog boxes, help screens, radio buttons, drop-downs"; split a "batch end report <i>and</i> discrepancy report" into two requirements.</p>
+<div class="box key"><span class="h">Writing 2 testable requirements (Dec 2025, 4 marks)</span>
+<div class="tw"><table><tr><th>ID</th><th>Type</th><th>Requirement</th><th>Acceptance criteria</th></tr>
+<tr><td>NIPS-FR-012</td><td>Functional (safety)</td><td>The pump <b>shall</b> stop infusion and sound an audible alarm of at least 65 dB within 2 s of detecting downstream occlusion pressure above 300 mmHg.</td><td>On a hardware-in-the-loop bench, inject 310 mmHg in 50 trials; infusion stops and the alarm sounds within 2 s in 50/50 trials.</td></tr>
+<tr><td>NIPS-NFR-004</td><td>Non-functional (security)</td><td>All log data sent over Wi-Fi <b>shall</b> be encrypted with TLS 1.2 or higher and contain no patient identifiers.</td><td>Packet capture over 24 h shows only TLS ≥ 1.2 traffic; automated scan of 10,000 log records finds 0 patient IDs.</td></tr></table></div>
+Ethnography for aircraft requirements: shadow maintenance engineers in the hangar during a fault-isolation task, and observe pilots in the simulator during a jam drill. <b>Limitation:</b> the observer effect and safety/confidentiality limits. <b>Mitigation:</b> repeated sessions, consent, anonymised notes, and no interference with live operations.</div>
+<p><b>Airline reservation PYQ (3 FR + 3 NFR):</b> FR: search flights by route and date; book a seat with payment and get a PNR; cancel a booking and get a refund per policy. NFR: search results in ≤ 3 s for 95% of queries at 1,000 concurrent users; 99.9% monthly availability; card data handled to PCI-DSS with no full card numbers stored.</p>
+
+<h3 id="srs">SRS (IEEE 830) and its role in the SDLC</h3>
+<p>Outline: 1 Introduction (purpose, scope, definitions, references, overview) · 2 Overall description (product perspective, functions, user characteristics, constraints, assumptions and dependencies) · 3 Specific requirements (external interfaces, functional, non-functional, design constraints) · appendices, index.</p>
+<p><b>How a good SRS influences each phase:</b> basis for estimation and planning; design derives from it; developers code against it; testers derive test cases and acceptance criteria from it; it's the contract and the change baseline; maintenance uses it to understand intent.</p>
+
+<h3 id="rtm">RTM: Requirements Traceability Matrix (4 marks, both Dec 2025 sets)</h3>
+<p>A document that links each requirement to the artifacts derived from it. It's <b>filled progressively in every SDLC phase</b>. <b>Forward tracing:</b> requirement → design → code → test. <b>Backward tracing:</b> artifact → its requirement (exposes gold-plating).</p>
+<div class="tw"><table><tr><th>Req ID</th><th>Hazard</th><th>Architecture section</th><th>Design / module</th><th>Code file</th><th>Test ID</th><th>Status</th></tr>
+<tr><td>NIPS-FR-012</td><td>HAZ-03 occlusion</td><td>SAD 4.2 alarm subsystem</td><td>OcclusionMonitor</td><td>occlusion.c</td><td>UT-031, IT-12, ST-07</td><td>Pass</td></tr></table></div>
+<p><b>How it helps (pick one stage):</b> in <b>testing</b>, it shows which tests verify each requirement, so gaps are found before release. During a <b>change request</b>, follow the links to find every affected design element, code file and test (impact analysis), then re-run only those tests. During an <b>audit</b>, it's evidence that every safety requirement is implemented and verified.</p>
+<p><b>Change control</b> for an approved safety requirement: see the <a href="diagrams.html#change">diagram</a>. The steps: CR → log → impact analysis via RTM + hazard re-assessment → CCB (safety, QA, clinical, regulatory) → implement on a branch → verify + regression → update baseline and RTM → communicate.</p>
+
+<h3 id="uml">UML use cases</h3>
+<figure class="dg" data-dg="usecase"></figure>
+<p><b>Writing a use case:</b> 1. actors, goal, trigger · 2. main success scenario (3–9 numbered steps) · 3. alternate flows (labelled by step, e.g. 4a invalid credentials) · 4. exceptions. Do consider how each step can fail. Don't list out-of-scope events (power outage) or remedies the system can't implement. Other techniques: personas, storyboards, paper prototyping, feature lists.</p>
+
+<h2 id="testing">Testing basics and test planning</h2>
+<ul>
+<li><b>Error</b> = a human mistake → <b>fault/defect</b> = an incorrect step or data in the program → <b>failure</b> = the system can't perform a required function (a defect that reaches the customer). <b>Bug</b> = a coding error found before shipping. <b>Issue</b> = raised by an end user when expectations aren't met. <b>Defect</b> = variance between actual and expected results.</li>
+<li>Testing shows the <b>presence</b> of defects, never their absence. Objectives: demonstration, detection, prevention.</li>
+<li><b>Levels:</b> unit (one unit in isolation) · integration (interfaces) · system (whole behaviour, end to end) · acceptance (customer decides).</li>
+<li><b>Test case fields:</b> module, test ID, tester, test data, preconditions, priority, scenario, environment, steps, expected result, actual result, pass/fail. A group of test cases for one feature = a test suite.</li>
+</ul>
+<figure class="dg" data-dg="testtree"></figure>
+<h3 id="plan">Test planning (5–6 mark PYQ)</h3>
+<ol>
+<li>Understand context and <b>scope</b> (in/out of scope)</li>
+<li><b>Test adequacy criteria</b> = when to stop: e.g. ≥ 90% branch coverage, all planned tests run, 0 critical open defects, &lt; 5 severe defects</li>
+<li><b>Test strategy</b>: mindset (demonstration, preventive, destruction, evaluation), test types, environment/test bed, automation, tools, risk analysis</li>
+<li>Deliverables (test plan, cases, reports)</li>
+<li>Schedule (from the WBS)</li>
+<li>Resources: test manager, testers, developers, admins, SQA; servers and tools</li>
+<li>Milestones</li>
+<li><b>Risk management</b>: changing direction, resources, unstable product, environment, tool problems → mitigation + contingency</li>
+<li>Measures and metrics: tests planned/run/passed, defects by severity, defects per KLOC</li>
+</ol>
+<p><b>Suspension/resumption criteria</b>, bug triage and entry/exit criteria also go into the plan. <b>Security validation plan:</b> security requirements made testable (encryption enabled, PII masked), with methods (review, pentest, fuzzing, static analysis), owner, timing and tools.</p>
+<div class="box key"><span class="h">Two test objectives per level (Dec 2025, 4 marks)</span>
+<b>Unit:</b> verify flow-rate calculation logic at boundaries · reach ≥ 90% branch coverage including error paths.<br>
+<b>Integration:</b> verify the sensor → controller → alarm interface contract and timing · verify logging to the server under network loss.<br>
+<b>System:</b> verify end-to-end infusion profiles and all alarms on target hardware · verify performance (alarm within 2 s) and security (TLS).<br>
+<b>Acceptance:</b> clinicians complete real workflows safely · stakeholders sign off on evidence (traceability, test reports).</div>
