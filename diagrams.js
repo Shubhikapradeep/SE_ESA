@@ -398,6 +398,18 @@ DG.cicd={w:760,h:250,dy:30,title:'CI/CD pipeline: every commit is built, tested 
  edges:[{a:'c',b:'b'},{a:'b',b:'u'},{a:'u',b:'i'},{a:'i',b:'ar'},{a:'ar',b:'st'},{a:'st',b:'g'},{a:'g',b:'p',l:'approve'},{a:'p',b:'m'},{a:'m',b:'c',d:1,l:'feedback'},
   {a:'u',b:'c',d:1,bad:1,pts:[[325,25],[65,25]],clipB:true,l:'fail → fix (never break main)'}]};
 
+DG.sbomflow={w:760,h:250,dy:30,title:'SBOM in practice: generated every build, queried when a CVE lands',
+ nodes:[
+  {id:'b',x:75,y:70,w:120,t:'CI build\nrelease v1.4'},
+  {id:'g',x:235,y:70,w:140,t:'Generate SBOM\nSyft / Trivy'},
+  {id:'s',x:405,y:70,w:150,t:'Store with baseline\nSPDX / CycloneDX'},
+  {id:'f',x:600,y:70,w:150,t:'Deployed fleet\nv1.2, v1.3, v1.4'},
+  {id:'c',x:600,y:185,w:150,k:'dia',h:70,t:'CVE published\nlog4j 2.14.1'},
+  {id:'q',x:410,y:185,w:170,t:'Query SBOMs (minutes)\nincl. transitive'},
+  {id:'a',x:235,y:185,w:140,t:'Affected builds\nand customers'},
+  {id:'p',x:75,y:185,w:120,t:'Patch, retest,\nstaged release',acc:1}],
+ edges:[{a:'b',b:'g'},{a:'g',b:'s'},{a:'s',b:'f'},{a:'f',b:'c',d:1,l:'months later'},{a:'c',b:'q'},{a:'q',b:'a'},{a:'a',b:'p'},{a:'p',b:'b',d:1,l:'new SBOM'}]};
+
 (function(){ // DevOps infinity
   const L=[['PLAN',140,92],['CODE',92,150],['BUILD',140,212],['TEST',300,212],['RELEASE',460,92],['DEPLOY',620,92],['OPERATE',668,150],['MONITOR',620,212]];
   let s=`<path d="M380 150 C 300 60, 120 60, 110 150 C 120 240, 300 240, 380 150 C 460 60, 640 60, 650 150 C 640 240, 460 240, 380 150 Z" fill="none" stroke="${C.acc}" stroke-width="10" stroke-opacity=".18"/>`;
