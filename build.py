@@ -96,7 +96,24 @@ ABBR = {
  "NULL": None, "IOrder": None, "IPayment": None,
 }
 
-NAV = lambda cur: "".join(f'<a class="t{" on" if k == cur else ""}" data-p="{k}" href="{k}.html">{html.escape(v)}</a>' for k, v in PAGES)
+MENU = [("index", "Overview"), ("numericals", "Numericals"), ("diagrams", "Diagrams"),
+        ("Units", [("unit1", "Unit 1"), ("unit2", "Unit 2"), ("unit3", "Unit 3"), ("unit4", "Unit 4")]),
+        ("cases", "Case studies"), ("answers", "Answers"),
+        ("PYQs", [("pyq", "Question bank"), ("solved", "Solved PYQs")]),
+        ("glossary", "Glossary")]
+
+def NAV(cur):
+    out = []
+    for k, v in MENU:
+        if isinstance(v, list):
+            on = any(kk == cur for kk, _ in v)
+            items = "".join(f'<a class="t{" on" if kk == cur else ""}" data-p="{kk}" href="{kk}.html">{html.escape(vv)}</a>' for kk, vv in v)
+            out.append(f'<div class="dd{" on" if on else ""}"><button class="t ddb" type="button" aria-expanded="false">{html.escape(k)}'
+                       f'<svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
+                       f'<div class="ddm">{items}</div></div>')
+        else:
+            out.append(f'<a class="t{" on" if k == cur else ""}" data-p="{k}" href="{k}.html">{html.escape(v)}</a>')
+    return "".join(out)
 
 def prevnext(key):
     i = [k for k, _ in PAGES].index(key); out = []
@@ -115,8 +132,8 @@ def shell(key, title, body, toc):
  onload="window.SE_math&amp;&amp;SE_math()"></script>
 <link rel="stylesheet" href="style.css"></head>
 <body data-page="{key}"><div id="progress"></div>
-<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs">{NAV(key)}</div>
-<div class="tools"><button class="openSearch" type="button" title="Search the whole site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
+<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><nav class="menu" id="menu" aria-label="Pages">{NAV(key)}</nav>
+<div class="tools"><button class="openSearch" type="button" title="Search the whole site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
 <div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl">{toc}</div></nav><main>
 {body}
 {prevnext(key)}

@@ -62,7 +62,7 @@ window.SE_math = function () {
       counter.innerHTML = `<span class="pbar"><i style="width:${(n / sections.length) * 100}%"></i></span>${n}/${sections.length} sections revised`;
     }
     // nav tab badges: pages fully revised
-    $$('.top a.t[data-p]').forEach(a => { const c = (window.SE_SECTIONS || {})[a.dataset.p]; if (!c) return;
+    $$('#menu a.t[data-p]').forEach(a => { const c = (window.SE_SECTIONS || {})[a.dataset.p]; if (!c) return;
       const n = c.filter(id => done[a.dataset.p + '#' + id]).length; a.classList.toggle('alldone', n === c.length); a.title = `${n}/${c.length} sections revised`; });
   }
   paintToc();
@@ -164,6 +164,18 @@ window.SE_math = function () {
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '[' || e.key === ']') { const a = $(e.key === '[' ? '.pn .prev' : '.pn .next'); if (a) location.href = a.href; }
   });
+
+  /* ---------- menu: dropdowns + mobile panel ---------- */
+  const menu = $('#menu'), menuBtn = $('#menuBtn');
+  const closeDD = except => $$('.dd.open').forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('.ddb').setAttribute('aria-expanded', 'false'); } });
+  $$('.dd .ddb').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); const d = b.parentElement, open = !d.classList.contains('open');
+    closeDD(d); d.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  }));
+  menuBtn && menuBtn.addEventListener('click', e => { e.stopPropagation(); const o = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); document.body.classList.toggle('menuopen', o); });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeDD();
+    if (menu && menu.classList.contains('open') && !e.target.closest('#menu')) { menu.classList.remove('open'); document.body.classList.remove('menuopen'); menuBtn.setAttribute('aria-expanded', false); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeDD(); if (menu) { menu.classList.remove('open'); document.body.classList.remove('menuopen'); } } });
 
   /* ---------- toast ---------- */
   function toast(msg) { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
