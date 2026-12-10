@@ -135,7 +135,7 @@ svg text{font-family:var(--sans)}
 .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
 .card:nth-child(1){--cardc:#4f46e5} .card:nth-child(2){--cardc:#0891b2} .card:nth-child(3){--cardc:#2563eb}
 .card:nth-child(4){--cardc:#7c3aed} .card:nth-child(5){--cardc:#0f8a5f} .card:nth-child(6){--cardc:#d97706}
-.card:nth-child(7){--cardc:#db2777} .card:nth-child(8){--cardc:#dc2626} .card:nth-child(9){--cardc:#475569}
+.card:nth-child(7){--cardc:#db2777} .card:nth-child(8){--cardc:#dc2626} .card:nth-child(9){--cardc:#475569} .card:nth-child(10){--cardc:#0d9488} .card:nth-child(11){--cardc:#9333ea}
 
 /* ---------- details (answers) ---------- */
 details{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s;padding:0 16px}
@@ -255,3 +255,38 @@ mark{background:#fde68a;color:#15161c;border-radius:3px;padding:0 2px}
   .card,.tw,.box,details,.q,figure.dg,pre{box-shadow:none}
   details summary::after{display:none}
 }
+
+/* ---------- typeset formulas ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0 20px}
+.fcard{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:30px 16px 12px;box-shadow:var(--shadow);overflow-x:auto;overflow-y:hidden;min-width:0}
+.fcard::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--grad);border-radius:var(--r) var(--r) 0 0}
+.fcard .fl{position:absolute;top:10px;left:16px;right:16px;font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.fcard .katex-display{margin:.4em 0 .2em;text-align:center}
+.fcard .katex{font-size:1.18em}
+.fbox .fgrid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fbox .fcard{background:var(--panel)}
+.fbox .fcard .katex{font-size:1.02em}
+.fnote{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.two > .fbox{grid-column:1/-1}
+td .katex{font-size:1.05em}
+td .katex .mfrac .frac-line{border-bottom-width:.05em}
+.katex{color:var(--ink)}
+
+.two:has(> .fbox){grid-template-columns:1fr}
+.fbox .fgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+
+/* ---------- solved PYQs ---------- */
+details.sq{padding:0;margin:8px 0}
+details.sq summary{display:flex;gap:12px;align-items:flex-start;padding:13px 44px 13px 14px;font-weight:500;font-size:14.5px;line-height:1.55}
+details.sq summary::after{right:18px}
+details.sq .qn{flex-shrink:0;min-width:34px;text-align:center;font:700 12px/1 var(--sans);color:var(--accent);background:var(--accent-soft);padding:6px 6px;border-radius:7px;margin-top:1px}
+details.sq .qt{flex:1;color:var(--ink)}
+details.sq .m{flex-shrink:0;font:600 11.5px/1 var(--sans);color:var(--muted);background:var(--code);padding:6px 8px;border-radius:7px;white-space:nowrap;margin-top:1px}
+details.sq[open] summary{margin-bottom:0;color:inherit;background:var(--th)}
+details.sq .ans{padding:6px 20px 16px 60px;font-size:15px}
+details.sq .ans table{margin:10px 0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+details.sq .ans td.num,details.sq .ans th.num{text-align:right}
+details.sq .ans pre{margin:12px 0}
+.math-block{overflow-x:auto;margin:10px 0}
+#sx{margin-left:auto}
+@media (max-width:960px){details.sq .ans{padding:6px 14px 14px}}

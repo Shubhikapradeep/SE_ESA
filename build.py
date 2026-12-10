@@ -4,8 +4,8 @@ import html, json, re, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).parent
 PAGES = [("index", "Overview"), ("numericals", "Numericals"), ("diagrams", "Diagrams"),
-         ("unit1", "Unit 1"), ("unit2", "Unit 2"), ("unit3", "Unit 3"), ("unit4", "Unit 4"),
-         ("answers", "Answer templates"), ("pyq", "PYQ bank"), ("glossary", "Diagrams + abbreviations")]
+         ("unit1", "Unit 1"), ("unit2", "Unit 2"), ("unit3", "Unit 3"), ("unit4", "Unit 4"), ("cases", "Case studies"),
+         ("answers", "Answer templates"), ("pyq", "PYQ bank"), ("solved", "Solved PYQs"), ("glossary", "Diagrams + abbreviations")]
 
 ABBR = {
  "SE": "Software Engineering", "ESA": "End Semester Assessment", "ISA": "In-Semester Assessment",
@@ -84,6 +84,15 @@ ABBR = {
  "GIF": "Graphics Interchange Format", "PNG": "Portable Network Graphics", "ZAP": "Zed Attack Proxy (OWASP)",
  "PCI": "Payment Card Industry", "DSS": "Data Security Standard", "PDF": "Portable Document Format", "MNC": "Multinational Corporation",
  "SCI": "Software Configuration Item", "SEI": "Software Engineering Institute (Carnegie Mellon)", "MS": "Microsoft",
+
+ "SPM": "Software Project Management", "TELOS": "Technical, Economic, Legal, Operational, Schedule (feasibility)",
+ "LLVM": "LLVM compiler infrastructure (originally Low Level Virtual Machine)", "AWS": "Amazon Web Services",
+ "NUL": "Null character ('\\0')", "AR": "Augmented Reality", "DOT": "Department of Transportation (US)",
+ "AECL": "Atomic Energy of Canada Limited (Therac-25 maker)", "SPS": "Stream Starts per Second (Netflix)",
+ "SSL": "Secure Sockets Layer", "RFC": "Request For Comments", "NYSE": "New York Stock Exchange",
+ "NASDAQ": "National Association of Securities Dealers Automated Quotations", "GDI": "Graphics Device Interface (Microsoft)",
+ "NASA": "National Aeronautics and Space Administration", "AV": "Autonomous Vehicle", "URL": "Uniform Resource Locator",
+ "CLS": "Continuous Linked Settlement (CLS Bank)", "CVE": "Common Vulnerabilities and Exposures", "OSS-Fuzz": None,
  "NULL": None, "IOrder": None, "IPayment": None,
 }
 
@@ -100,6 +109,10 @@ def shell(key, title, body, toc):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · SE ESA guide</title>
 <script>try{{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('se-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{}}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="window.SE_math&amp;&amp;SE_math()"></script>
 <link rel="stylesheet" href="style.css"></head>
 <body data-page="{key}"><div id="progress"></div>
 <header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs">{NAV(key)}</div>
@@ -159,14 +172,53 @@ document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('on',x
 </script>""")
     return "\n".join(body)
 
+# ---------- solved PYQs ----------
+def build_solved():
+    papers = json.loads((ROOT / "data/solved.json").read_text())
+    tip = papers[0]["qs"][0]["tip"] if papers and papers[0]["qs"] else ""
+    total = sum(len(p["qs"]) for p in papers)
+    body = ['<!--title: Solved PYQs-->', '<h1 id="top">Solved past papers</h1>',
+            f'<p class="lead">All {total} questions from the {len(papers)} papers, each with a worked model answer sized to its marks. '
+            'Answers start hidden so you can test yourself: read the question, plan your answer, then open it.</p>']
+    if tip:
+        body.append('<div class="box tip"><span class="h">Presenting any answer</span>' + re.sub(r"^<p><strong>Exam presentation tip:</strong>\s*", "<p>", tip) + '</div>')
+    body.append('<div class="filter"><input id="sf" placeholder="Search questions and answers…">'
+                + "".join(f'<button data-u="{u}"{" class=\"on\"" if u == "all" else ""}>{"All" if u == "all" else "Unit " + u}</button>' for u in ["all", "1", "2", "3", "4"])
+                + '<button id="sx" type="button">Open all</button><span id="sc"></span></div>')
+    for i, p in enumerate(papers, 1):
+        code = p["code"].split("·")[-1].strip()
+        body.append(f'<h2 id="s{i}">{html.escape(code)} {html.escape(p["title"])}</h2>')
+        for q in p["qs"]:
+            m = re.match(r"(\d+)", q["n"]); u = str(min(int(m.group(1)), 4)) if m else "all"
+            qt = q["q"]
+            if qt.startswith(q["n"]): qt = qt[len(q["n"]):].strip()
+            qt = re.sub(r"\(\s*[\d.]+\s*Marks?\s*\)\s*$", "", qt, flags=re.I).strip()
+            mk = re.sub(r"\s*marks?$", "", q["m"], flags=re.I)
+            body.append(f'<details class="sq" data-u="{u}"><summary><span class="qn">{html.escape(q["n"].rstrip("."))}</span>'
+                        f'<span class="qt">{html.escape(qt)}</span><span class="m">{html.escape(mk)} m</span></summary>'
+                        f'<div class="ans">{q["a"]}</div></details>')
+    body.append("""<script>
+(function(){const f=document.getElementById('sf'),c=document.getElementById('sc'),x=document.getElementById('sx');let u='all';
+const items=[...document.querySelectorAll('details.sq')];
+function run(){const t=f.value.toLowerCase().trim();let n=0;items.forEach(q=>{
+const ok=(u==='all'||q.dataset.u===u)&&(!t||q.textContent.toLowerCase().includes(t));q.style.display=ok?'':'none';if(ok)n++});
+document.querySelectorAll('main h2[id^=s]').forEach(h=>{let e=h.nextElementSibling,v=false;while(e&&e.tagName!=='H2'){if(e.classList.contains('sq')&&e.style.display!=='none')v=true;e=e.nextElementSibling}h.style.display=v?'':'none'});
+c.textContent=n+' shown'}
+f.addEventListener('input',run);document.querySelectorAll('.filter button[data-u]').forEach(b=>b.onclick=()=>{u=b.dataset.u;
+document.querySelectorAll('.filter button[data-u]').forEach(y=>y.classList.toggle('on',y===b));run()});
+x.onclick=()=>{const vis=items.filter(q=>q.style.display!=='none');const open=vis.some(q=>!q.open);vis.forEach(q=>q.open=open);x.textContent=open?'Close all':'Open all'};run()})();
+</script>""")
+    return "\n".join(body)
+
 # ---------- main ----------
 def main():
     dg = json.loads((ROOT / "tools/dg.json").read_text()) if (ROOT / "tools/dg.json").exists() else {}
     bodies = {}
     for key, _ in PAGES:
-        if key in ("pyq", "glossary"): continue
+        if key in ("pyq", "solved", "glossary"): continue
         bodies[key] = (ROOT / f"src/{key}.html").read_text()
     bodies["pyq"] = build_pyq()
+    bodies["solved"] = build_solved()
 
     # give every diagram figure a stable id, and collect them in order
     diagrams, seen_dg = [], {}
@@ -228,9 +280,16 @@ def main():
                 t = re.sub(r"<script.*?</script>", " ", part, flags=re.S)
                 t = re.sub(r'<figure class="dg"[^>]*data-dg="([^"]+)"', lambda mm: " " + dg.get(mm.group(1), {}).get("text", "") + " <x", t)
                 cur["t"] += " " + " ".join(html.unescape(re.sub(r"<[^>]+>", " ", t)).split())
-    for r in index: r["t"] = r["t"].strip()
+    def unlatex(t):
+        t = re.sub(r"\\[\(\)\[\]]", " ", t)
+        t = re.sub(r"\\(?:dfrac|frac)\{([^{}]*)\}\{([^{}]*)\}", r"\1 / \2", t)
+        t = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", r"\1", t)
+        t = t.replace("\\times", "×").replace("\\cdot", "·").replace("\\lambda", "λ").replace("\\sum", "Σ").replace("\\log", "log").replace("\\quad", " ")
+        t = re.sub(r"\\[a-zA-Z]+", " ", t).replace("{", "").replace("}", "")
+        return " ".join(t.split())
+    for r in index: r["t"] = unlatex(r["t"].strip()); r["h"] = unlatex(r["h"])
     (ROOT / "search-index.js").write_text("window.SE_INDEX=" + json.dumps(index, ensure_ascii=False, separators=(",", ":")) +
-                                          ";window.SE_SECTIONS=" + json.dumps({k: v for k, v in secs.items() if k not in ("pyq", "glossary")}) + ";")
+                                          ";window.SE_SECTIONS=" + json.dumps({k: v for k, v in secs.items() if k not in ("pyq", "solved", "glossary")}) + ";")
     for key, label in PAGES:
         body = bodies[key]
         m = re.match(r"\s*<!--title:\s*(.*?)-->", body)

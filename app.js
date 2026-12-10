@@ -1,5 +1,12 @@
 /* Usability layer: search, theme, scrollspy, revised-tracking, diagram zoom, back-to-top, shortcuts.
    Content is untouched; everything here is progressive enhancement. */
+window.SE_math = function () {
+  if (!window.renderMathInElement) return;
+  renderMathInElement(document.querySelector('main'), {
+    delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
+    throwOnError: false
+  });
+};
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PAGE = document.body.dataset.page || 'index';
@@ -37,7 +44,7 @@
     a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + h.id);
       navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => toast('Link copied')); h.scrollIntoView(); });
     h.appendChild(a);
-    if (PAGE === 'pyq' || PAGE === 'glossary') return;
+    if (PAGE === 'pyq' || PAGE === 'solved' || PAGE === 'glossary') return;
     const b = document.createElement('button');
     b.className = 'tick'; b.type = 'button';
     const paint = () => { const on = !!done[key(h.id)]; b.classList.toggle('on', on); b.textContent = on ? '✓ Revised' : 'Mark revised'; h.classList.toggle('isdone', on); };
@@ -50,7 +57,7 @@
   const counter = $('#tocCount');
   function paintToc() {
     tocLinks.forEach(a => a.classList.toggle('done', !!done[key(a.getAttribute('href').slice(1))]));
-    if (counter && sections.length && PAGE !== 'pyq' && PAGE !== 'glossary') {
+    if (counter && sections.length && PAGE !== 'pyq' && PAGE !== 'solved' && PAGE !== 'glossary') {
       const n = sections.filter(h => done[key(h.id)]).length;
       counter.innerHTML = `<span class="pbar"><i style="width:${(n / sections.length) * 100}%"></i></span>${n}/${sections.length} sections revised`;
     }
@@ -81,7 +88,7 @@
 
   /* ---------- expand / collapse all <details> ---------- */
   const det = $$('main details');
-  if (det.length > 2) {
+  if (det.length > 2 && PAGE !== 'solved') {
     const b = document.createElement('button'); b.className = 'mini'; b.type = 'button'; b.textContent = 'Expand all answers';
     b.addEventListener('click', () => { const open = det.some(d => !d.open); det.forEach(d => d.open = open); b.textContent = open ? 'Collapse all answers' : 'Expand all answers'; });
     det[0].before(b);

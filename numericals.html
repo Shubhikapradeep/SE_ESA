@@ -2,9 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Numericals · SE ESA guide</title>
 <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('se-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="window.SE_math&amp;&amp;SE_math()"></script>
 <link rel="stylesheet" href="style.css"></head>
 <body data-page="numericals"><div id="progress"></div>
-<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs"><a class="t" data-p="index" href="index.html">Overview</a><a class="t on" data-p="numericals" href="numericals.html">Numericals</a><a class="t" data-p="diagrams" href="diagrams.html">Diagrams</a><a class="t" data-p="unit1" href="unit1.html">Unit 1</a><a class="t" data-p="unit2" href="unit2.html">Unit 2</a><a class="t" data-p="unit3" href="unit3.html">Unit 3</a><a class="t" data-p="unit4" href="unit4.html">Unit 4</a><a class="t" data-p="answers" href="answers.html">Answer templates</a><a class="t" data-p="pyq" href="pyq.html">PYQ bank</a><a class="t" data-p="glossary" href="glossary.html">Diagrams + abbreviations</a></div>
+<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs"><a class="t" data-p="index" href="index.html">Overview</a><a class="t on" data-p="numericals" href="numericals.html">Numericals</a><a class="t" data-p="diagrams" href="diagrams.html">Diagrams</a><a class="t" data-p="unit1" href="unit1.html">Unit 1</a><a class="t" data-p="unit2" href="unit2.html">Unit 2</a><a class="t" data-p="unit3" href="unit3.html">Unit 3</a><a class="t" data-p="unit4" href="unit4.html">Unit 4</a><a class="t" data-p="cases" href="cases.html">Case studies</a><a class="t" data-p="answers" href="answers.html">Answer templates</a><a class="t" data-p="pyq" href="pyq.html">PYQ bank</a><a class="t" data-p="solved" href="solved.html">Solved PYQs</a><a class="t" data-p="glossary" href="glossary.html">Diagrams + abbreviations</a></div>
 <div class="tools"><button class="openSearch" type="button" title="Search the whole site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
 <div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl"><a href="#cc">1. Cyclomatic complexity (McCabe)</a><a class="sub" href="#cc1">PYQ May 2025 (8 marks): IF A = 25 THEN IF B &gt; C THEN A = B ELSE A = C ENDIF ENDIF; Print A; Print B; Print C</a><a class="sub" href="#cc2">PYQ Dec 2025 Set 1 (6 marks): run_calibration</a><a class="sub" href="#cc3">PYQ Dec 2025 Set 2 (6 marks): process_fault_logs</a><a href="#cocomo">2. COCOMO (Basic model)</a><a href="#fp">3. Function points</a><a href="#rel">4. Reliability: MTBF, MTTR, availability</a><a href="#bb">5. Black-box test design: BVA, EP, pairwise</a><a href="#cov">6. Code coverage</a><a href="#metrics">7. Test and quality metrics</a><a href="#agile">8. Agile numbers</a><a href="#semver">9. Semantic versioning, critical path, build order</a></div></nav><main>
 <!--title: Numericals-->
@@ -12,7 +16,7 @@
 <p class="lead">There are only 9 kinds of numerical. Cyclomatic complexity was worth 6 marks in both December 2025 sets. Practise it until it's automatic, then learn the formulas for the rest.</p></header>
 
 <h2 id="cc">1. Cyclomatic complexity (McCabe)</h2>
-<div class="formula">M = E − N + 2P &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; M = (number of decisions) + 1 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; M = number of regions (planar graph)</div>
+<div class="fgrid"><div class="fcard"><span class="fl">From the graph</span>\[M = E - N + 2P\]</div><div class="fcard"><span class="fl">From the code</span>\[M = \text{number of decisions} + 1\]</div><div class="fcard"><span class="fl">Planar graph</span>\[M = \text{number of regions}\]</div></div>
 <p>E = edges, N = nodes, P = connected components (1 for one function, 2 if two separate functions are drawn as one graph). M = the number of linearly independent paths = the minimum number of test cases for basis-path or branch coverage.</p>
 
 <h3>Method (write these steps in the exam)</h3>
@@ -82,7 +86,7 @@
 </ul></div>
 
 <h2 id="cocomo">2. COCOMO (Basic model)</h2>
-<div class="formula">Effort E = a · (KLOC)<sup>b</sup> person-months &nbsp;&nbsp;|&nbsp;&nbsp; Time T = c · (E)<sup>d</sup> months &nbsp;&nbsp;|&nbsp;&nbsp; People P = E / T</div>
+<div class="fgrid"><div class="fcard"><span class="fl">Effort (person-months)</span>\[E = a \cdot (\text{KLOC})^{b}\]</div><div class="fcard"><span class="fl">Time (months)</span>\[T = c \cdot E^{d}\]</div><div class="fcard"><span class="fl">People</span>\[P = \dfrac{E}{T}\]</div></div>
 <div class="tw"><table>
 <tr><th>Mode</th><th>a</th><th>b</th><th>c</th><th>d</th><th>How to recognise it</th></tr>
 <tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td><td>Small team, well-understood problem, nominal experience. Example: inventory management</td></tr>
@@ -107,7 +111,7 @@
 </table></div>
 
 <h2 id="fp">3. Function points</h2>
-<div class="formula">FP = Σ (count × weight) &nbsp;&nbsp;|&nbsp;&nbsp; Effort = FP ÷ productivity (FP per person-month)</div>
+<div class="fgrid"><div class="fcard"><span class="fl">Function points</span>\[\text{FP} = \sum (\text{count} \times \text{weight})\]</div><div class="fcard"><span class="fl">Effort (productivity = FP per person-month)</span>\[\text{Effort} = \dfrac{\text{FP}}{\text{productivity}}\]</div></div>
 <div class="tw"><table>
 <tr><th>Component</th><th>What it counts</th><th>Slide example</th></tr>
 <tr><td>EI: External Inputs</td><td>data-input screens / forms</td><td>registration form</td></tr>
@@ -121,7 +125,7 @@
 <div class="box trap"><span class="h">Weights</span>The slide's worked example doesn't match its own table, and both differ from the standard IFPUG weights (EI 3/4/6, EO 4/5/7, EQ 3/4/6, ILF 7/10/15, EIF 5/7/10). <b>Use whatever weights the question gives.</b> If none are given, write "using the course weight table" and show the multiplication.</div>
 
 <h2 id="rel">4. Reliability: MTBF, MTTR, availability</h2>
-<div class="formula">Availability A = MTBF ÷ (MTBF + MTTR) &nbsp;&nbsp;|&nbsp;&nbsp; Failure rate λ = 1 ÷ MTBF &nbsp;&nbsp;|&nbsp;&nbsp; MTBF = MTTF + MTTR</div>
+<div class="fgrid"><div class="fcard"><span class="fl">Availability</span>\[A = \dfrac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}\]</div><div class="fcard"><span class="fl">Failure rate</span>\[\lambda = \dfrac{1}{\text{MTBF}}\]</div><div class="fcard"><span class="fl">MTBF</span>\[\text{MTBF} = \text{MTTF} + \text{MTTR}\]</div></div>
 <p><b>PYQ Dec 2025 (2 marks):</b> MTBF = 14 days, MTTR = 4 hours.</p>
 <ul>
 <li><b>MTBF (Mean Time Between Failures):</b> the subsystem runs for 14 days on average between failures. Higher is better.</li>
@@ -146,7 +150,7 @@
 </ul>
 
 <h2 id="cov">6. Code coverage</h2>
-<div class="formula">Statement coverage = statements executed ÷ total statements × 100 &nbsp;&nbsp;|&nbsp;&nbsp; Branch (decision) coverage = outcomes exercised ÷ (2 × decisions) × 100</div>
+<div class="fgrid"><div class="fcard"><span class="fl">Statement coverage (%)</span>\[\dfrac{\text{statements executed}}{\text{total statements}} \times 100\]</div><div class="fcard"><span class="fl">Branch (decision) coverage (%)</span>\[\dfrac{\text{outcomes exercised}}{2 \times \text{decisions}} \times 100\]</div></div>
 <ul>
 <li><b>Example:</b> <code>if (x &gt; 0) y = 1; z = y / x;</code> with one test, x = 5. Statement coverage is <b>100%</b>, branch coverage is <b>50%</b>. The untested false branch (x = 0) divides by zero.</li>
 <li><b>Strength order:</b> statement &lt; decision/branch &lt; condition/decision &lt; MC/DC (Modified Condition/Decision Coverage, used in avionics) &lt; path. Branch coverage subsumes statement coverage. Condition coverage alone does <b>not</b> guarantee decision coverage.</li>
@@ -165,16 +169,16 @@
 <h2 id="metrics">7. Test and quality metrics</h2>
 <div class="tw"><table>
 <tr><th>Metric</th><th>Formula</th><th>Worked example</th></tr>
-<tr><td>Defect leakage (slide calls it "test efficiency")</td><td>defects found in UAT ÷ defects found before UAT × 100</td><td>12 in UAT, 108 before: 12/108 = <b>11.1%</b>. Trap: 12/120 = 10% is wrong</td></tr>
-<tr><td>Fault density</td><td>faults ÷ size (KLOC)</td><td>30 faults in 15 KLOC = 2 per KLOC</td></tr>
-<tr><td>Defect density of modules (slide)</td><td>faults in module ÷ total faults in product</td><td>12 of 60 = 20%</td></tr>
-<tr><td>Failure rate</td><td>1 ÷ MTBF</td><td>MTBF 500 h → 0.002 per hour</td></tr>
+<tr><td>Defect leakage (slide calls it "test efficiency")</td><td>\(\dfrac{\text{defects found in UAT}}{\text{defects found before UAT}} \times 100\)</td><td>12 in UAT, 108 before: 12/108 = <b>11.1%</b>. Trap: 12/120 = 10% is wrong</td></tr>
+<tr><td>Fault density</td><td>\(\dfrac{\text{faults}}{\text{size (KLOC)}}\)</td><td>30 faults in 15 KLOC = 2 per KLOC</td></tr>
+<tr><td>Defect density of modules (slide)</td><td>\(\dfrac{\text{faults in module}}{\text{total faults in product}}\)</td><td>12 of 60 = 20%</td></tr>
+<tr><td>Failure rate</td><td>\(\dfrac{1}{\text{MTBF}}\)</td><td>MTBF 500 h → 0.002 per hour</td></tr>
 <tr><td>Defect distribution</td><td>% of defects attributed to each SDLC phase</td><td>40% requirements, 30% design …</td></tr>
-<tr><td>Defects per test case</td><td>defects ÷ test cases executed</td><td>PYQ: 5/50 = <b>0.1</b> (10 per 100 tests)</td></tr>
-<tr><td>Defect Removal Efficiency (DRE)</td><td>removed before release ÷ (before + after) × 100</td><td>95 before, 5 after = 95%</td></tr>
-<tr><td>Chained detection</td><td>survivors = N × (1 − p1) × (1 − p2)</td><td>200 defects, inspection 60%, then integration 45%: 200 × 0.4 × 0.55 = <b>44</b></td></tr>
-<tr><td>Halstead volume</td><td>V = N × log2(n)</td><td>N = 120 total, n = 32 distinct: 120 × 5 = <b>600</b></td></tr>
-<tr><td>Review savings</td><td>(before − after) per 100 LOC × size/100</td><td>(4.5 − 0.82) × 100 = <b>368</b> errors in 10 KLOC</td></tr>
+<tr><td>Defects per test case</td><td>\(\dfrac{\text{defects}}{\text{test cases executed}}\)</td><td>PYQ: 5/50 = <b>0.1</b> (10 per 100 tests)</td></tr>
+<tr><td>Defect Removal Efficiency (DRE)</td><td>\(\dfrac{\text{removed before release}}{\text{before} + \text{after}} \times 100\)</td><td>95 before, 5 after = 95%</td></tr>
+<tr><td>Chained detection</td><td>\(\text{survivors} = N (1 - p_1)(1 - p_2)\)</td><td>200 defects, inspection 60%, then integration 45%: 200 × 0.4 × 0.55 = <b>44</b></td></tr>
+<tr><td>Halstead volume</td><td>\(V = N \log_2 n\)</td><td>N = 120 total, n = 32 distinct: 120 × 5 = <b>600</b></td></tr>
+<tr><td>Review savings</td><td>\((\text{before} - \text{after})_{\text{per 100 LOC}} \times \dfrac{\text{size}}{100}\)</td><td>(4.5 − 0.82) × 100 = <b>368</b> errors in 10 KLOC</td></tr>
 <tr><td>Mean vs percentile</td><td>weighted mean</td><td>0.95×200 + 0.04×1000 + 0.01×30000 = <b>530 ms</b>. The mean hides 30 s timeouts; use p99 or p99.9</td></tr>
 </table></div>
 <p><b>PYQ (5 marks):</b> 50 test cases executed, 5 defects found. <b>Measures</b> are raw counts: 50 tests and 5 defects. <b>Metric</b> = 5/50 = 0.1 defects per test case, a 10% defect yield. It shows how productive the testing run was. It doesn't prove the module is good or bad without knowing severity and coverage.</p>

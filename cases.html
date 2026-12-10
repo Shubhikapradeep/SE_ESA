@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case studies · SE ESA guide</title>
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('se-theme'))||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="window.SE_math&amp;&amp;SE_math()"></script>
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="cases"><div id="progress"></div>
+<header class="top"><div class="in"><a class="brand" href="index.html">SE ESA guide</a><div class="tabs"><a class="t" data-p="index" href="index.html">Overview</a><a class="t" data-p="numericals" href="numericals.html">Numericals</a><a class="t" data-p="diagrams" href="diagrams.html">Diagrams</a><a class="t" data-p="unit1" href="unit1.html">Unit 1</a><a class="t" data-p="unit2" href="unit2.html">Unit 2</a><a class="t" data-p="unit3" href="unit3.html">Unit 3</a><a class="t" data-p="unit4" href="unit4.html">Unit 4</a><a class="t on" data-p="cases" href="cases.html">Case studies</a><a class="t" data-p="answers" href="answers.html">Answer templates</a><a class="t" data-p="pyq" href="pyq.html">PYQ bank</a><a class="t" data-p="solved" href="solved.html">Solved PYQs</a><a class="t" data-p="glossary" href="glossary.html">Diagrams + abbreviations</a></div>
+<div class="tools"><button class="openSearch" type="button" title="Search the whole site"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> <span class="lbl">Search</span> <kbd>/</kbd></button><button id="themeBtn" type="button" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div></header>
+<div class="wrap"><nav class="toc"><button id="tocToggle" type="button">☰ On this page</button><b>On this page</b><div id="tocCount"></div><div class="tl"><a href="#index">At a glance</a><a href="#u1cases">Unit 1</a><a class="sub" href="#swstats">Software everywhere: why SE matters</a><a class="sub" href="#boeing">Boeing 737 Max</a><a class="sub" href="#ariane">Ariane 5 (4 June 1996)</a><a class="sub" href="#space">Zenit 3SL (2000) and CryoSat-1 (2005)</a><a class="sub" href="#crowdstrike">CrowdStrike (July 2024)</a><a href="#u2cases">Unit 2</a><a class="sub" href="#alice">Alice&#x27;s team: building team spirit</a><a class="sub" href="#therac">Therac-25 (1980s)</a><a class="sub" href="#patterns">Which architecture pattern, and why (slide exercise)</a><a class="sub" href="#netflix">Netflix: microservices and Chaos Monkey</a><a class="sub" href="#abi">Real-world ABI breakages</a><a class="sub" href="#heartbleed">Heartbleed: OpenSSL (2014)</a><a class="sub" href="#knight">Knight Capital (1 August 2012)</a><a class="sub" href="#techdebt">Campus Event Management app (technical debt exercise)</a><a href="#u3cases">Unit 3</a><a class="sub" href="#glasses">Augmented-reality smart glasses for navigation</a><a class="sub" href="#redis">Redis: sorted-set crash</a><a class="sub" href="#cbugs">Apple goto fail and other C incidents</a><a class="sub" href="#mars">NASA Mars Climate Orbiter</a><a class="sub" href="#disney">Disney+ launch</a><a class="sub" href="#google">Google monorepo</a><a class="sub" href="#log4shell">Log4Shell and SBOMs</a><a href="#u4cases">Unit 4</a><a class="sub" href="#av">Autonomous-vehicle software: which metrics?</a><a class="sub" href="#goodhart">Goodhart&#x27;s law cases</a><a class="sub" href="#latency">Average vs percentile latency</a><a class="sub" href="#gdpr">GDPR fines</a><a class="sub" href="#ethics">Ethics cases</a><a class="sub" href="#patents">Software patents</a><a class="sub" href="#pentest">Penetration-testing cases</a><a class="sub" href="#fuzzing">Fuzzing cases</a></div></nav><main>
+<!--title: Case studies-->
+<header class="hero"><span class="kicker">Case studies</span><h1>Case studies: every one from the slides</h1>
+<p class="lead">Every real-world case in the Unit 1–4 slides, in slide order, with the facts, figures and lessons the slides give. Citing one or two of these in a scenario answer ("as in Knight Capital, …") is an easy way to get a context mark.</p></header>
+
+<div class="box tip"><span class="h">How to use a case in the exam</span>One line of facts (who, when, the number) → what went wrong, in SE terms → the practice that would have prevented it. Don't retell the story; tie it to the point you're making.</div>
+
+<h2 id="index">At a glance</h2>
+<div class="tw"><table>
+<tr><th>Case</th><th>Unit</th><th>Key number</th><th>Cite it for</th></tr>
+<tr><td><a href="#swstats">Software everywhere (Boeing 787, Chrome, Facebook, Amazon)</a></td><td>U1</td><td>90-min Amazon outage = $2.8M</td><td>Why SE matters, scale</td></tr>
+<tr><td><a href="#boeing">Boeing 737 Max</a></td><td>U1</td><td>(title slide only)</td><td>Safety-critical software failure</td></tr>
+<tr><td><a href="#ariane">Ariane 5</a></td><td>U1, U3, U4</td><td>$370M / $400M payload; 37–39 s</td><td>Reuse, overflow, redundancy, testing principle #1, quality</td></tr>
+<tr><td><a href="#space">Zenit 3SL and CryoSat-1</a></td><td>U1</td><td>2000 / 2005</td><td>Ground and flight-control software failures</td></tr>
+<tr><td><a href="#crowdstrike">CrowdStrike</a></td><td>U1</td><td>8.5M Windows machines; Delta $550M</td><td>Testing, phased rollout, change management, SCM</td></tr>
+<tr><td><a href="#alice">Alice's team (team spirit)</a></td><td>U2</td><td>—</td><td>Team cohesion, people management</td></tr>
+<tr><td><a href="#therac">Therac-25</a></td><td>U2, U4</td><td>At least 6 incidents; 8-second race window; counter 255 → 0</td><td>Architecture, safety, usability, ethics</td></tr>
+<tr><td><a href="#patterns">Architecture pattern picks (weather, email, bank, store)</a></td><td>U2</td><td>—</td><td>Choosing an architecture style</td></tr>
+<tr><td><a href="#netflix">Netflix microservices and Chaos Monkey</a></td><td>U2, U3</td><td>Key metric: stream starts per second</td><td>Microservices, reliability testing</td></tr>
+<tr><td><a href="#abi">ABI breakages (OpenSSL 1.1.0, glibc SONAME, LLVM)</a></td><td>U2</td><td>2016</td><td>APIs vs ABIs, versioning</td></tr>
+<tr><td><a href="#heartbleed">Heartbleed (OpenSSL)</a></td><td>U2, U3</td><td>Bug lived 2+ years; 17% of HTTPS servers still exposed for weeks</td><td>Quality management, code review, fuzzing, secure coding</td></tr>
+<tr><td><a href="#knight">Knight Capital</a></td><td>U2</td><td>$460M lost in 45 minutes</td><td>Deployment, technical debt, dead code</td></tr>
+<tr><td><a href="#techdebt">Campus Event app (technical debt exercise)</a></td><td>U2</td><td>—</td><td>Technical debt</td></tr>
+<tr><td><a href="#glasses">AR smart glasses for navigation</a></td><td>U3</td><td>—</td><td>SE for AI, ML pipeline, MLOps</td></tr>
+<tr><td><a href="#redis">Redis sorted-set crash</a></td><td>U3</td><td>500,000+ lines of C</td><td>Code comprehension, debugging</td></tr>
+<tr><td><a href="#cbugs">Apple goto fail and other C incidents</a></td><td>U3</td><td>—</td><td>Secure coding, static analysis</td></tr>
+<tr><td><a href="#mars">Mars Climate Orbiter</a></td><td>U3</td><td>$327M</td><td>Type-based static analysis, units</td></tr>
+<tr><td><a href="#disney">Disney+ launch</a></td><td>U3</td><td>—</td><td>Load testing the wrong path</td></tr>
+<tr><td><a href="#google">Google monorepo</a></td><td>U3</td><td>2 billion lines; 40,000+ commits a day</td><td>SCM at scale</td></tr>
+<tr><td><a href="#log4shell">Log4Shell and SBOMs</a></td><td>U3</td><td>log4j 2.14.1</td><td>SBOM, supply chain</td></tr>
+<tr><td><a href="#av">Autonomous-vehicle software metrics</a></td><td>U4</td><td>e.g. 75% branch coverage, 90% accuracy</td><td>Metrics and their limits</td></tr>
+<tr><td><a href="#goodhart">Goodhart's law cases</a></td><td>U4</td><td>3.5M fake accounts, $3B fines</td><td>Metrics and incentives</td></tr>
+<tr><td><a href="#latency">Average vs percentile latency</a></td><td>U4</td><td>Mean 500 ms hides 30 s timeouts</td><td>Bad statistics</td></tr>
+<tr><td><a href="#gdpr">GDPR fines (Meta, Amazon, TikTok)</a></td><td>U4</td><td>€1.2B / €746M / €530M; €5.88B total</td><td>Privacy by design</td></tr>
+<tr><td><a href="#ethics">Ethics cases (VW, Therac-25, Uber, Instagram, Twitter)</a></td><td>U4</td><td>VW: up to 40× the limit, $30B</td><td>Professional ethics</td></tr>
+<tr><td><a href="#patents">Software patents (Alice v. CLS Bank and others)</a></td><td>U4</td><td>2014</td><td>Intellectual property</td></tr>
+<tr><td><a href="#pentest">Penetration-testing cases</a></td><td>U4</td><td>372 vulnerabilities; Marriott 5.2M records</td><td>Security testing</td></tr>
+<tr><td><a href="#fuzzing">Fuzzing cases (Firefox, OpenSSL, Linux)</a></td><td>U4</td><td>20 Firefox vulnerabilities (5 critical)</td><td>Security testing</td></tr>
+</table></div>
+
+<h2 id="u1cases">Unit 1</h2>
+
+<h3 id="swstats">Software everywhere: why SE matters</h3>
+<ul>
+<li>A <b>Boeing 787</b> has <b>6.5 million lines</b> of code behind its avionics and online support systems, more than the sum of all its mechanical parts including nuts and bolts.</li>
+<li><b>Google Chrome</b> runs on about <b>6.7 million lines</b> (upper estimate). <b>Facebook</b> runs on <b>62 million lines</b> (not counting the backend).</li>
+<li>A <b>90-minute outage at Amazon</b> cost about <b>$2.8 million</b> in revenue, plus lost customers.</li>
+<li>The slides also set the context with Uber (book a cab now or later, from home) and a missile launcher (ballistic missiles, moving or stationary targets anywhere in range): very different systems, all driven by software.</li>
+<li>Lesson from the slides: quality software needs customer interaction, a clear understanding of end users, domain experts, good planning, teamwork and the ability to scale. That needs many engineers working in teams.</li>
+</ul>
+
+<h3 id="boeing">Boeing 737 Max</h3>
+<p>The slide is a title slide ("Boeing 737 Max crash") used as an example of software failure in a safety-critical system. It gives no further details, so only cite it in one line alongside Ariane 5.</p>
+
+<h3 id="ariane">Ariane 5 (4 June 1996)</h3>
+<p>Ariane 5 is a European heavy-lift launch vehicle developed and operated by Arianespace for the European Space Agency. It appears in three units.</p>
+<div class="tw"><table>
+<tr><th>What happened</th><th>Why it matters</th></tr>
+<tr><td>The inaugural flight was lost, with a <b>$400 million payload</b>. It self-destructed about <b>37–39 seconds</b> after launch.</td><td>Unit 3 quotes the cost as <b>$370M</b>; Unit 4 says "half a billion dollars" in total.</td></tr>
+<tr><td>The inertial reference system was <b>reused from Ariane 4</b>.</td><td>Code was reused in a new, faster vehicle.</td></tr>
+<tr><td>Ariane 5 had a <b>higher horizontal velocity</b> than Ariane 4.</td><td>A value that always fitted before no longer fitted.</td></tr>
+<tr><td>A <b>64-bit float was converted to a 16-bit integer</b> → unhandled overflow.</td><td>A boundary/robustness case was never tested.</td></tr>
+<tr><td>The <b>backup</b> system failed first, then the <b>primary</b> hit exactly the same overflow.</td><td>Redundancy only works if failures are independent. "Two copies of the same bug are still one bug."</td></tr>
+<tr><td>Both processors failed → loss of control. Diagnostic data was then misread as valid flight data by downstream systems.</td><td>Software became a <b>single point of failure</b>.</td></tr>
+</table></div>
+<ul>
+<li><b>Unit 3 (testing principle #1):</b> it exploded despite passing all its tests. Testing shows the presence of defects, not their absence. Slide questions: which principle was violated most clearly, and which boundary/robustness tests were missing? (Boundary values on horizontal velocity, and out-of-range conversion inputs.)</li>
+<li><b>Unit 4 (quality):</b> "One variable. Wrong data type. Half a billion dollars. This is why quality matters." Quality is not "we have redundancy"; it is "we measured, tested and bounded the behaviour".</li>
+</ul>
+
+<h3 id="space">Zenit 3SL (2000) and CryoSat-1 (2005)</h3>
+<ul>
+<li><b>Zenit 3SL, 2000:</b> the launch failed because faulty <b>ground software</b> didn't close a valve in the rocket's second-stage pneumatic system.</li>
+<li><b>CryoSat-1, 2005:</b> the European Space Agency satellite was lost in a launch failure caused by a <b>missing shutdown command</b> in the flight-control system of its Rokot carrier rocket.</li>
+<li>Quote on the slide: "To err is human, but to really foul things up you need a computer." (Paul Ehrlich)</li>
+</ul>
+
+<h3 id="crowdstrike">CrowdStrike (July 2024)</h3>
+<p>The Unit 1 take-home case study. Class discussion questions: what could have gone wrong, how could it have been avoided, is it a Microsoft issue, how could the impact have been minimised, and why did the fix take so long?</p>
+<h4>Summary</h4>
+<ul>
+<li><b>Defective update released:</b> on <b>18 July 2024</b> CrowdStrike pushed a routine Falcon software update to production without adequate testing. It contained a corrupted library that crashed systems.</li>
+<li><b>Global outage:</b> the next morning more than <b>8.5 million Windows endpoints</b> failed when the update auto-applied.</li>
+<li><b>Critical services disrupted:</b> banking to healthcare went offline; airlines halted flights; 911 call centres had intermittent failures.</li>
+<li><b>Delta Air Lines:</b> cancelled more than <b>7,000 flights over five days</b>, affecting <b>1.3 million passengers</b>, with an estimated <b>$550 million</b> loss.</li>
+<li><b>Extended recovery:</b> some organisations recovered in hours, but Delta's outdated infrastructure delayed its recovery until <b>25 July</b>.</li>
+<li><b>Insurers:</b> about <b>$1.5 billion</b> in cyber-interruption claims from this one incident.</li>
+<li><b>Legal fallout:</b> a Georgia Superior Court let Delta's gross-negligence suit proceed; the US DOT and EU data-protection regulators opened investigations.</li>
+</ul>
+<div class="two">
+<div class="box trap"><span class="h">What went wrong</span>
+<b>Inadequate staging and testing:</b> minimal pre-production validation; a simple sandbox test could have caught the crash.<br>
+<b>Monolithic update deployment:</b> every customer got the update at once, so no canary or phased rollout.<br>
+<b>Poor change management:</b> no formal Change Control Board or impact-analysis workflow.<br>
+<b>Over-reliance on an upstream vendor:</b> one code library used without verifying its integrity, a single point of failure.<br>
+<b>Insufficient monitoring and alerting:</b> telemetry didn't trigger a rollback when error rates spiked; responders were alerted only after mass failures.</div>
+<div class="box key"><span class="h">How to avoid it</span>
+<b>Phased rollouts:</b> canary releases and feature flags.<br>
+<b>Automate testing and rollbacks:</b> regression, fault-injection and canary-pipeline tests; automatic rollback on threshold breaches; automated security testing in CI/CD.<br>
+<b>SCM best practice:</b> semantic versioning, separate release branches, CCB-driven impact analysis.<br>
+<b>Release-readiness gates:</b> test coverage, performance benchmarks and security scans must pass.<br>
+<b>Monitoring and incident response:</b> real-time telemetry, automated alerts, a documented runbook.<br>
+<b>Diversify dependencies:</b> mirror critical libraries; verify checksums and signatures. Put both code and parameter configs under configuration management.</div>
+</div>
+<p><b>Possible explanation in SE terms (slide):</b> SCM: no branching strategy or semantic versioning, so an untested code path reached master. CI: no automated unit/integration tests against real-world configurations. Release management: no canary or blue-green deployment. Requirements and QA: no clear release-readiness criteria (coverage, fault injection). Risk management: no risk register or mitigation plan for third-party library failures.</p>
+<p><b>Change-management lesson (slide):</b> configuration updates were treated differently from code changes, which was the critical gap. Fix: classify changes by <b>risk and impact, not type</b>; assess risk for every change; have automated rollback plans for all change types; phase high-risk changes; strengthen post-deployment monitoring.</p>
+
+<h2 id="u2cases">Unit 2</h2>
+
+<h3 id="alice">Alice's team: building team spirit</h3>
+<ul>
+<li>Alice, an experienced project manager, involves the whole group in product specification and design by having them discuss possible technology with <b>elderly members of their families</b>, and invites those relatives to meet the team.</li>
+<li>She arranges <b>monthly lunches</b>: informal time together, organisational news from Alice, a short update from each member, and a general topic such as product ideas from elderly relatives.</li>
+<li>Every few months she runs an off-site <b>"away day"</b>: two days of "technology updating" in a good hotel, where each member presents a relevant technology, with plenty of time for discussion and socialising.</li>
+<li>What makes a team effective (slide): the right <b>mix of people</b>, a <b>group organisation</b> that lets individuals contribute their best, and good <b>technical and managerial communication</b>.</li>
+</ul>
+
+<h3 id="therac">Therac-25 (1980s)</h3>
+<p>A computer-controlled radiation-therapy machine for cancer patients, with multiple treatment modes (low-energy X-ray, high-energy electron beam). The operator entered settings on a terminal. It reused code from Therac-6 and Therac-20, which had <b>physical safety interlocks</b>; on the Therac-25, software replaced most hardware safety mechanisms. It is an embedded, real-time, life-critical system. Lessons apply to medical, automotive, IoT and industrial systems.</p>
+<ul>
+<li><b>What happened:</b> massive radiation overdoses; <b>at least 6 incidents</b>, with injuries and deaths. It failed silently or with cryptic error messages.</li>
+</ul>
+<div class="two">
+<div class="box trap"><span class="h">Architectural failures (Unit 2, architecture)</span>
+<b>Tight coupling:</b> UI, control logic and machine control shared global memory.<br>
+<b>Race conditions:</b> unsafe state transitions when operators acted quickly.<br>
+<b>Reused legacy code:</b> assumed hardware interlocks would catch errors.<br>
+<b>No fault isolation:</b> no module validation or error containment.<br>
+<b>Poor observability:</b> no logging or diagnostics.<br>
+<b>Principles violated:</b> no separation of concerns; no fault-tolerant or fail-safe layers; reuse without redesign; safety-critical coding and testing standards ignored; no defensive programming or redundancy.</div>
+<div class="box trap"><span class="h">What went wrong (Unit 2, usability)</span>
+<b>Race condition:</b> operators changing settings quickly made the software misconfigure the machine, firing a high-dose electron beam without the proper hardware setup.<br>
+<b>Integer overflow / flag bug:</b> a hardware-readiness counter overflowed from <b>255 back to 0</b>, so the system thought it was safe to fire.<br>
+<b>Hardware interlocks removed:</b> safety relied on software alone.<br>
+<b>Operator overconfidence:</b> cryptic messages like <b>"Malfunction 54"</b> appeared often and could be bypassed, so operators ignored them.<br>
+<b>Inadequate testing and oversight:</b> safety checks focused on hardware; risk assessments underestimated software risk by several orders of magnitude.</div>
+</div>
+<ul>
+<li><b>Impact:</b> patients injured or killed; AECL faced lawsuits and global scrutiny; it contributed to <b>IEC 62304</b> and other medical-software safety standards. Software failures in physical systems can be lethal.</li>
+<li><b>What should have been done:</b> a modular, layered architecture with fault isolation; software interlocks and state-machine guards; defensive programming with fail-safe defaults; thorough V&amp;V; redundancy in both logic and controls.</li>
+<li><b>Unit 4 (ethics):</b> the race window was <b>8 seconds</b>. Traced to lack of bug reporting, lack of due diligence, and overconfident engineers who removed hardware locks. "The engineers knew there was a race condition. They thought it was 'unlikely' to happen. Were they negligent or just unlucky?"</li>
+</ul>
+
+<h3 id="patterns">Which architecture pattern, and why (slide exercise)</h3>
+<div class="tw"><table>
+<tr><th>System</th><th>Best pattern</th><th>Justification</th></tr>
+<tr><td>Weather app (like the Weather Channel)</td><td>Pipe and filter</td><td>One-way, sequential processing from raw sensor input to transformed output</td></tr>
+<tr><td>Email service (Outlook, Gmail)</td><td>Client–server</td><td>Persistent, two-way, protocol-based communication between clients and central stateful mail stores</td></tr>
+<tr><td>Online banking (Bank of America)</td><td>Layered</td><td>Strict one-way separation of concerns, with enforced security, validation and audit boundaries</td></tr>
+<tr><td>Multi-faceted store (Amazon)</td><td>Microservices</td><td>Independent scaling, deployment and operational boundaries across distinct business subdomains</td></tr>
+</table></div>
+
+<h3 id="netflix">Netflix: microservices and Chaos Monkey</h3>
+<ul>
+<li><b>Microservices at Netflix (U2):</b> user subscriptions, banner ads, popular shows, trending now, continue watching, My List, notifications, user management and more. Microservice examples on the slides: Amazon, Netflix, Uber.</li>
+<li><b>Why not a monolith:</b> varied computational demands; scale to millions of users worldwide; fault tolerance for a seamless experience; rapid rollout of new features.</li>
+<li><b>Moving off a monolith:</b> the Strangler pattern (a facade routes requests; features move over until the legacy system can be retired) and the Anti-Corruption Layer (translates between legacy and new semantics). See <a href="diagrams.html#fig-strangler">the Strangler diagram</a>.</li>
+<li><b>Chaos engineering (U3):</b> Netflix runs a large deployment on AWS with hundreds of updates to microservices and infrastructure a day. <b>Chaos Monkey</b> randomly takes down AWS instances or network connections, or changes config files. The key health metric is <b>stream starts per second (SPS)</b>, which measures availability. Chaos engineering = experimenting on a production system to build confidence it can withstand turbulent conditions.</li>
+</ul>
+
+<h3 id="abi">Real-world ABI breakages</h3>
+<ul>
+<li><b>OpenSSL 1.1.0 (2016):</b> changed internal data structures and removed symbols, breaking applications linked against older versions. Many downstream projects had to recompile or patch.</li>
+<li><b>glibc SONAME bump:</b> when the GNU C Library's SONAME changes (e.g. libc.so.6 → libc.so.7), binaries linked to the old SONAME can't find the library at run time until re-linked.</li>
+<li><b>LLVM and Clang tooling:</b> symbol-visibility and data-layout changes between minor releases broke plugins and tools unexpectedly.</li>
+</ul>
+
+<h3 id="heartbleed">Heartbleed: OpenSSL (2014)</h3>
+<p>Slide title: "The cost of neglecting quality management in software projects".</p>
+<ul>
+<li><b>Background:</b> OpenSSL is a widely used open-source SSL/TLS library behind web servers, mail clients and embedded devices. It was maintained by a small team of volunteers, with irregular updates and no formal release process. It is used by Apache, Nginx and curl, so any flaw spreads widely.</li>
+<li><b>Mechanism:</b> the TLS Heartbeat extension (RFC 6520) lets one peer send a keep-alive message with a payload and a length field; the receiver echoes the payload back. OpenSSL <b>did not check that the length field matched the real payload size</b>. A client could send a few bytes but ask for 64 KB back, and the server returned extra memory.</li>
+<li><b>Impact:</b> leaked private keys, session tokens and PII, completely undermining TLS confidentiality (<b>CVE-2014-0160</b>).</li>
+<li><b>Timeline:</b> the bug sat in the code for <b>more than two years</b>, unnoticed by reviews and tests. Found on <b>7 April 2014</b> by Neel Mehta of Google Security; fixed in <b>1.0.1g</b> on 7–8 April. Even so, <b>17% of HTTPS servers</b> stayed vulnerable for weeks.</li>
+</ul>
+<pre><code>/* TLS Heartbeat message handler in OpenSSL (slide) */
+unsigned char *p = /* pointer to received payload */;
+unsigned short payload_length = /* length field sent by client */;
+unsigned char *buffer = OPENSSL_malloc(payload_length);
+if (buffer == NULL) return;
+/* Vulnerability: copies payload_length bytes without checking
+   the real received payload length */
+memcpy(buffer, p, payload_length);
+/* The server responds with buffer contents, leaking extra memory */</code></pre>
+<div class="two">
+<div class="box trap"><span class="h">Quality-management failures</span>
+<b>No formal code review:</b> patches accepted without systematic peer review or documented approval.<br>
+<b>Insufficient testing:</b> no negative tests for out-of-bounds reads; no fuzzing or boundary tests.<br>
+<b>Unstructured release process:</b> no quality gates or regression suites before release.<br>
+<b>Poor documentation:</b> limited design specs, no comprehensive test plans.</div>
+<div class="box key"><span class="h">What should have been done</span>
+<b>Defined quality framework:</b> mandatory reviews, coverage thresholds, approval steps.<br>
+<b>Automated testing:</b> unit, boundary-value and fuzz tests in CI.<br>
+<b>Documentation and traceability:</b> design docs, change logs, test plans.<br>
+<b>Periodic audits:</b> security audits and peer reviews of critical modules.</div>
+</div>
+
+<h3 id="knight">Knight Capital (1 August 2012)</h3>
+<ul>
+<li>Knight Capital Group, a high-frequency trading firm, lost <b>$460 million in 45 minutes</b> because of a software deployment error, leading to near-bankruptcy.</li>
+<li>The new code was deployed to only <b>7 of 8 servers</b>. The eighth still ran outdated <b>test-mode code from 2003</b>, which sent erroneous stock orders.</li>
+<li>Knight had only <b>$365 million</b> in cash and equivalents. In 45 minutes it went from the largest trader in US equities and a major NYSE/NASDAQ market maker to bankrupt.</li>
+<li>Lessons: automated, verified deployments to every server; remove dead code and stale feature flags (technical debt); a kill switch and monitoring.</li>
+</ul>
+
+<h3 id="techdebt">Campus Event Management app (technical debt exercise)</h3>
+<p>Slide exercise: your team cut corners to meet deadlines. List three examples of technical debt. For each, give <b>the debt</b> (e.g. "no automated tests"), its <b>cause</b> ("skipped testing to meet the deadline"), its <b>potential impact</b> ("harder to debug and fix bugs later"). Then pick the most urgent, say <b>how to mitigate</b> it ("add a test-automation framework") and <b>when</b> ("before the next sprint release").</p>
+
+<h2 id="u3cases">Unit 3</h2>
+
+<h3 id="glasses">Augmented-reality smart glasses for navigation</h3>
+<p>The Unit 3 "SE for AI" case. The slides use it to show "system thinking": the ML model is one small part of a large system (Sculley et al., "Hidden technical debt in ML systems", NeurIPS 2015).</p>
+<ul>
+<li><b>Typical ML pipeline (static):</b> get labelled data (collection, cleaning, labelling) → feature engineering → split into training and evaluation sets → train → evaluate → repeat, revising features.</li>
+<li><b>In production:</b> evaluate on production data and monitor; select production data for retraining; update the model regularly (deployment).</li>
+<li><b>MLOps:</b> a specialised subset of DevOps; automation around training, evaluation, versioning and deployment.</li>
+<li><b>What changes with ML vs SE:</b> experiment-driven, data-driven, algorithm-focused, evaluated by metrics like accuracy, precision and recall instead of functional correctness.</li>
+</ul>
+
+<h3 id="redis">Redis: sorted-set crash</h3>
+<p>Code-comprehension exercise: Redis is a production database used by millions of applications (60,000+ GitHub stars, <b>500,000+ lines of C</b>, 20+ years of history, used by Netflix, GitHub and Twitter). Scenario: a production Redis instance crashes on large sorted sets. Task: understand the sorted-set implementation well enough to spot potential memory-management issues.</p>
+
+<h3 id="cbugs">Apple goto fail and other C incidents</h3>
+<ul>
+<li><b>Heartbleed (OpenSSL):</b> unchecked length → information leak.</li>
+<li><b>Apple goto fail:</b> poor error signalling.</li>
+<li>Null-dereference crashes in production.</li>
+<li>OpenSSL API misuse with mutable objects; Microsoft GDI buffer corruption; mutation causing state corruption.</li>
+</ul>
+
+<h3 id="mars">NASA Mars Climate Orbiter</h3>
+<p>The orbiter (cost <b>$327 million</b>) was lost because of a mismatch between metric units (<b>newtons</b>) and imperial units (<b>pound-force</b>). The slides use it to motivate <b>type-based static analysis</b> (unit annotations catch the mismatch at compile time).</p>
+
+<h3 id="disney">Disney+ launch</h3>
+<ul>
+<li>Lots of issues on launch day, even though Disney had planned for a traffic spike and tested massive concurrent video streaming.</li>
+<li>Slide poll: not enough servers, too many users, <b>tested the wrong thing</b>, or bad code? Answer: they tested the wrong thing.</li>
+<li>The stress was on paths other than streaming: <b>account creation, logins and authentication, browsing old titles</b>.</li>
+<li>Lesson: load-test the realistic user journey, not just the headline feature.</li>
+</ul>
+
+<h3 id="google">Google monorepo</h3>
+<p>Google manages a monorepo with <b>2 billion lines of code</b>: SCM at scale with <b>40,000+ commits a day</b>, automated testing on every commit, instant rollback, and a complete audit trail.</p>
+
+<h3 id="log4shell">Log4Shell and SBOMs</h3>
+<ul>
+<li>When a vulnerability like <b>Log4Shell</b> is announced, an SBOM tells you immediately whether your software includes the vulnerable component, including transitive dependencies.</li>
+<li>SBOMs also track licences (GPL, MIT, Apache) and answer audit questions ("which version of libxyz are we using?"). US regulators are starting to mandate them for government and critical-infrastructure software.</li>
+<li>Example CycloneDX entry from the slide: component <code>log4j</code>, version <code>2.14.1</code>, purl <code>pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1</code>, licence Apache-2.0.</li>
+<li>Standards: SPDX (Linux Foundation), CycloneDX (OWASP), SWID (ISO). Tools: Syft, Trivy, OWASP Dependency-Check, GitHub's native SBOM generation.</li>
+</ul>
+
+<h2 id="u4cases">Unit 4</h2>
+
+<h3 id="av">Autonomous-vehicle software: which metrics?</h3>
+<p>"By what metrics can we judge AV software (e.g. safety)?" The slides give four, each with a catch:</p>
+<ol>
+<li><b>Code coverage:</b> e.g. 75% branch coverage = 3 of 4 if-else outcomes executed. Coverage paradox: only low-to-moderate correlation with test effectiveness once suite size is controlled for. More tests drive both coverage and bug detection; coverage is a side effect, not the cause (correlation ≠ causation; like coffee and cancer with smoking as the confounder).</li>
+<li><b>Model accuracy:</b> e.g. 90% accuracy = object recognition right on 90% of a labelled test set.</li>
+<li><b>Failure rate:</b> crashes or fatalities per 1,000 rides, per million miles, or per month.</li>
+<li><b>Mileage.</b></li>
+</ol>
+
+<h3 id="goodhart">Goodhart's law cases</h3>
+<p>"When a measure becomes a target, it ceases to be a good measure."</p>
+<div class="tw"><table>
+<tr><th>Case</th><th>Target and incentive</th><th>Result</th></tr>
+<tr><td>Fake accounts (bank)</td><td>Number of new accounts opened; bonuses for hitting targets</td><td>Employees opened <b>3.5 million fake accounts</b>; <b>$3 billion</b> in fines plus brand damage</td></tr>
+<tr><td>Bug bounties gone wrong</td><td>Number of bugs fixed; pay per fix</td><td>Developers introduced bugs to fix later; the company switched to team-based bonuses</td></tr>
+<tr><td>Test-coverage mandate</td><td>100% coverage required to merge</td><td>Meaningless tests that don't catch bugs</td></tr>
+</table></div>
+<p>Slide question: what happens if developer bonuses depend on lines of code per day, documentation written, few reported or open bugs, many fixed bugs, or estimate accuracy? (Each one gets gamed.)</p>
+
+<h3 id="latency">Average vs percentile latency</h3>
+<p>An API's average response time is 500 ms. Ship it? 95% of requests take 200 ms, 4% take 1,000 ms, but <b>1% take 30,000 ms</b> (timeouts). The average is misleading: always look at percentiles (p50, p95, p99). See <a href="numericals.html#metrics">the worked numbers</a>.</p>
+
+<h3 id="gdpr">GDPR fines</h3>
+<div class="tw"><table>
+<tr><th>Company</th><th>Fine</th><th>Year</th><th>Violation</th></tr>
+<tr><td>Meta</td><td><b>€1.2 billion</b></td><td>May 2023</td><td>Transferred European Facebook users' data to the US without adequate safeguards, against EU court rulings. Record fine; ordered to stop the transfers or shut down European Facebook services. Meta is appealing.</td></tr>
+<tr><td>Amazon</td><td><b>€746 million</b></td><td>2021</td><td>Tracked customers for targeted advertising without proper consent. Luxembourg regulators acted after a 10,000-person complaint by a French privacy group. Second-largest GDPR fine, nearly 3× the next at the time. Amazon argued "no data breach occurred"; regulators said the whole advertising system was the violation.</td></tr>
+<tr><td>TikTok</td><td><b>€530 million</b></td><td>2025</td><td>European user data accessible to engineers in China; risks from Chinese surveillance laws not assessed. Third-largest GDPR fine; data of millions of European teenagers exposed. The Irish regulator found ByteDance couldn't guarantee "essentially equivalent" protection outside the EU.</td></tr>
+</table></div>
+<p><b>Totals:</b> €5.88 billion in GDPR fines since 2018 (as of January 2025); Ireland alone €3.5 billion. Enforcement is spreading from Big Tech into finance, healthcare and energy. Lesson: privacy violations don't need a hack; build privacy-respecting software from day one.</p>
+
+<h3 id="ethics">Ethics cases</h3>
+<div class="tw"><table>
+<tr><th>Case</th><th>Slide facts</th><th>Ethics point</th></tr>
+<tr><td>1. Volkswagen emissions</td><td>Engineers wrote code that <b>detected emissions testing</b>: clean during the test, up to <b>40× the legal limit</b> on the road. <b>$30 billion</b> in fines and settlements, criminal charges against engineers, thousands of premature deaths from pollution, VW's reputation destroyed.</td><td>Engineers are responsible for what their code does; "the boss asked" is no defence.</td></tr>
+<tr><td>2. Therac-25</td><td>Race condition → at least 6 deaths. Lack of bug reporting and due diligence; overconfident engineers removed hardware locks; an 8-second race window. They knew and thought it "unlikely".</td><td>Negligent or unlucky? Severity × probability: a "rare" lethal bug must be fixed.</td></tr>
+<tr><td>3. Uber</td><td>Slide question: if you discovered this bug, what would you do? Report it? Quit? Fix it quietly?</td><td>Report through proper channels and document it.</td></tr>
+<tr><td>4. Instagram's algorithm</td><td>Your recommendation change raised engagement by 15%. Do you investigate <b>why</b>, or celebrate?</td><td>Investigate: engagement may come from toxic content (profit vs harm).</td></tr>
+<tr><td>5. Twitter photo cropping</td><td>The engineers didn't intend a racist algorithm, but they trained it on biased data, didn't test for fairness and deployed it to millions.</td><td>Intent doesn't excuse impact; test for fairness.</td></tr>
+</table></div>
+<p><b>Algorithmic bias (slide):</b> algorithms affect where we go to school, access to money and health care, parole, bail and risk scores.</p>
+
+<h3 id="patents">Software patents</h3>
+<ul>
+<li><b>Zoosk</b> was sued over a patent covering a website that mobile devices connect to, a server collecting location and device IDs, users sending and accepting invitations, sharing profile info among "members of the same social network" and connecting nearby users. That describes most social apps, so the slides use it to show the problem of non-obviousness.</li>
+<li><b>Alice v. CLS Bank (2014):</b> the US Supreme Court held that an abstract idea implemented on a generic computer is not patent-eligible. Two-step test: (1) is the claim directed to an abstract idea? (2) does it add an inventive concept that transforms it? Step 1 yes and step 2 no → not eligible. Alice's claim (computerised risk mitigation in financial settlements) was a long-standing "fundamental economic practice" on a generic computer.</li>
+<li><b>Digitech (2014):</b> digital image processing using "device profiles": not eligible (organising information).</li>
+<li><b>buySAFE v. Google (2014):</b> online transaction performance guarantee: not eligible (creating a contractual relationship on a generic computer).</li>
+<li>Alice narrowed abstract software claims but didn't end the problem. Patent term 20 years; a US software patent costs $15,000–$45,000 before international filings. A patent only lets you <b>stop others</b>; it doesn't give you the right to sell.</li>
+</ul>
+
+<h3 id="pentest">Penetration-testing cases</h3>
+<ul>
+<li><b>Global enterprise (2023):</b> a pentest found <b>372 vulnerabilities</b> across a large manufacturer's network, which could have cost <b>$2.591M per day</b> in downtime if exploited.</li>
+<li><b>Marriott (2020):</b> attackers compromised <b>5.2 million guest records</b> (intrusion began mid-January, discovered late February 2020). Retrospectives noted a pentest might have found the hole first.</li>
+<li><b>IoT and embedded devices:</b> firmware pentests routinely find hard-coded credentials, network flaws and vulnerable third-party components.</li>
+</ul>
+
+<h3 id="fuzzing">Fuzzing cases</h3>
+<ul>
+<li><b>Mozilla Firefox (2022–23):</b> Mozilla's fuzzers found <b>20 vulnerabilities (5 critical, 15 high)</b> in Firefox 102/103, such as memory-safety bugs, before release.</li>
+<li><b>OpenSSL (2022):</b> Google's OSS-Fuzz found two critical CVEs (<b>CVE-2022-3602, CVE-2022-3786</b>), stack buffer overflows in the Punycode parser, fixed before exploitation.</li>
+<li><b>Linux kernel:</b> the Syzkaller project has found thousands of kernel bugs since 2015, many privilege escalations (e.g. CVE-2023-0386).</li>
+<li><b>AFL</b> has been used on browsers, PDF readers and media libraries, often yielding dozens of CVEs a year. Even mature software benefits; many companies now fuzz in CI. Industry example: Riscure applies the same ideas to hardware and IoT chips.</li>
+</ul>
+
+<nav class="pn"><a class="prev" href="unit4.html"><small>← Previous <kbd>[</kbd></small>Unit 4</a><a class="next" href="answers.html"><small>Next <kbd>]</kbd> →</small>Answer templates</a></nav>
+<p class="foot">Unofficial study guide built from course slides, notes and past papers (UE24CS341A, Software Engineering). Check against your own slides. Shortcuts: <kbd>/</kbd> search · <kbd>[</kbd> <kbd>]</kbd> previous/next page · <kbd>Esc</kbd> close.</p>
+</main></div>
+<button id="toTop" type="button" title="Back to top">↑</button>
+<div id="search" class="ov" hidden><div class="sbox" role="dialog" aria-label="Search"><input id="sq" type="search" placeholder="Search all pages…" autocomplete="off"><div id="sres"></div></div></div>
+<div id="zoom" class="ov" hidden><button class="zclose" type="button" aria-label="Close">✕</button><div class="zin"></div></div>
+<script src="diagrams.js"></script><script src="search-index.js"></script><script src="app.js"></script></body></html>

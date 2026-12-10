@@ -139,16 +139,7 @@ int main(void) {
 
 <h2 id="cheat">Last-day cheat sheet</h2>
 <div class="two">
-<div class="box key"><span class="h">Formulas</span>
-M = E − N + 2P = decisions + 1<br>
-COCOMO: E = a·KLOC<sup>b</sup>, T = 2.5·E<sup>d</sup>, P = E/T (organic 2.4/1.05/0.38 · semi 3.0/1.12/0.35 · embedded 3.6/1.20/0.32)<br>
-FP = Σ count × weight; effort = FP ÷ (FP per PM)<br>
-A = MTBF ÷ (MTBF + MTTR); λ = 1/MTBF<br>
-Defect leakage = UAT ÷ pre-UAT × 100<br>
-DRE = pre ÷ (pre + post) × 100<br>
-Statement % = executed/total; branch % = outcomes/(2 × decisions)<br>
-Halstead V = N log2 n<br>
-BVA: min−1, min, max, max+1; pairwise ≥ product of the two largest domains</div>
+<div class="box key fbox"><span class="h">Formulas</span><div class="fgrid"><div class="fcard"><span class="fl">Cyclomatic complexity</span>\[M = E - N + 2P = \text{decisions} + 1\]</div><div class="fcard"><span class="fl">COCOMO effort</span>\[E = a \cdot \text{KLOC}^{b}\]</div><div class="fcard"><span class="fl">COCOMO time</span>\[T = 2.5 \cdot E^{d}\]</div><div class="fcard"><span class="fl">COCOMO people</span>\[P = \dfrac{E}{T}\]</div><div class="fcard"><span class="fl">Function points</span>\[\text{FP} = \sum \text{count} \times \text{weight}\]</div><div class="fcard"><span class="fl">FP effort</span>\[\text{effort} = \dfrac{\text{FP}}{\text{FP per PM}}\]</div><div class="fcard"><span class="fl">Availability</span>\[A = \dfrac{\text{MTBF}}{\text{MTBF} + \text{MTTR}}\]</div><div class="fcard"><span class="fl">Failure rate</span>\[\lambda = \dfrac{1}{\text{MTBF}}\]</div><div class="fcard"><span class="fl">Defect leakage (%)</span>\[\dfrac{\text{UAT}}{\text{pre-UAT}} \times 100\]</div><div class="fcard"><span class="fl">DRE (%)</span>\[\dfrac{\text{pre}}{\text{pre} + \text{post}} \times 100\]</div><div class="fcard"><span class="fl">Statement coverage</span>\[\dfrac{\text{executed}}{\text{total}} \times 100\]</div><div class="fcard"><span class="fl">Branch coverage</span>\[\dfrac{\text{outcomes}}{2 \times \text{decisions}} \times 100\]</div><div class="fcard"><span class="fl">Halstead volume</span>\[V = N \log_2 n\]</div></div><p class="fnote">COCOMO constants (a / b / d): organic 2.4 / 1.05 / 0.38 · semi-detached 3.0 / 1.12 / 0.35 · embedded 3.6 / 1.20 / 0.32<br>BVA: min−1, min, max, max+1; pairwise ≥ product of the two largest domains</p></div>
 <div class="box tip"><span class="h">One-liners</span>
 Verification = built right (static); validation = right product (dynamic)<br>
 Baseline = approved, change only through the CCB<br>
